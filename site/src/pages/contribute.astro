@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GITHUB_BASE } from '../data/site';
+import { GITHUB_BASE, withBase } from '../data/site';
 ---
 
 <Base
@@ -51,7 +51,7 @@ import { GITHUB_BASE } from '../data/site';
       <h3>Peer review and status</h3>
       <p>
         A maintainer merges the item at <code>draft</code> or <code>graded</code>. Two reviewers run it on a real case
-        and log verdicts; a maintainer signs off for <code>approved</code>. See the <a href="/quality">quality ladder</a>.
+        and log verdicts; a maintainer signs off for <code>approved</code>. See the <a href={withBase('/quality')}>quality ladder</a>.
       </p>
     </li>
   </ol>

@@ -1,12 +1,24 @@
 // Site-wide constants. Update these once the repo and domain exist.
+const envBase =
+  (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
+
+/** Base path without a trailing slash, or '' when the site is served from the root. */
+export const BASE_PATH = envBase === '/' ? '' : envBase.replace(/\/+$/, '');
+
+/** Prefix a root-relative site path with the deploy base path. */
+export function withBase(path: string): string {
+  if (!BASE_PATH) return path;
+  return `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
 export const SITE = {
   name: 'pmm-commons',
   title: 'pmm-commons: the open workbench for product marketers',
   description:
     'Tested AI workflows you can fork, run in any agent, and improve in public. Skills, workflows, and stack recipes for product marketers and adjacent roles.',
   tagline: 'The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.',
-  // Placeholder until D1 (name/domain) is decided. Override at build time with SITE_URL.
-  url: process.env.SITE_URL || 'https://pmm-commons.pages.dev',
+  // Deployed to GitHub Pages at /pmm-commons. Override at build time with SITE_URL.
+  url: process.env.SITE_URL || 'https://uncnate86.github.io/pmm-commons',
   github: {
     owner: 'uncnate86',
     repo: 'pmm-commons',

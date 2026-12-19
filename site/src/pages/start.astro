@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GITHUB_BASE } from '../data/site';
+import { GITHUB_BASE, withBase } from '../data/site';
 import { loadLibrary } from '../lib/content';
 
 const items = loadLibrary();
@@ -42,7 +42,7 @@ const workflow = byId.get('launch-in-a-box');
         {
           starters.map((item) => (
             <li>
-              <a href={`/library/${item.id}`}>{item.title}</a> — {item.summary}
+              <a href={withBase(`/library/${item.id}`)}>{item.title}</a> — {item.summary}
             </li>
           ))
         }
@@ -53,7 +53,7 @@ const workflow = byId.get('launch-in-a-box');
       {
         workflow && (
           <p>
-            Open <a href={`/library/${workflow.id}`}>{workflow.title}</a> and follow its steps.
+            Open <a href={withBase(`/library/${workflow.id}`)}>{workflow.title}</a> and follow its steps.
             It chains the three starter skills with two human checkpoints: approve the positioning,
             then approve the announcement copy.
           </p>
@@ -67,14 +67,14 @@ const workflow = byId.get('launch-in-a-box');
       <h3>Tell us what broke</h3>
       <p>
         Open an issue with the item id, the agent you used, and what went wrong.
-        If you improved the item, send a pull request and move it up the <a href="/quality">quality ladder</a>.
+        If you improved the item, send a pull request and move it up the <a href={withBase('/quality')}>quality ladder</a>.
       </p>
     </li>
   </ol>
 
   <div class="btn-row" style="margin-top:24px">
-    <a class="btn btn-primary" href="/library">Browse the library</a>
-    <a class="btn" href="/contribute">Contribute an item</a>
+    <a class="btn btn-primary" href={withBase('/library')}>Browse the library</a>
+    <a class="btn" href={withBase('/contribute')}>Contribute an item</a>
     <a class="btn" href={`${GITHUB_BASE}/issues`}>Open an issue</a>
   </div>
 </Base>

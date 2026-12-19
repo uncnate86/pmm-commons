@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, GITHUB_BASE } from '../data/site';
+import { SITE, GITHUB_BASE, withBase, BASE_PATH } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,7 +8,9 @@ interface Props {
 }
 
 const { title = SITE.title, description = SITE.description } = Astro.props;
-const path = Astro.url.pathname;
+const fullPath = Astro.url.pathname;
+const path =
+  BASE_PATH && fullPath.startsWith(BASE_PATH) ? fullPath.slice(BASE_PATH.length) || '/' : fullPath;
 
 const nav = [
   { href: '/library', label: 'Library' },
@@ -27,22 +29,22 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="pmm-commons" href="/feed.xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="pmm-commons" href={withBase('/feed.xml')} />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="pmm-commons home">
+        <a class="brand" href={withBase('/')} aria-label="pmm-commons home">
           <span class="brand-mark" aria-hidden="true">◆</span>pmm-commons
         </a>
         <nav aria-label="Main" data-pagefind-ignore>
           {
             nav.map((entry) => (
               <a
-                href={entry.href}
+                href={withBase(entry.href)}
                 aria-current={path === entry.href || path.startsWith(entry.href + '/') ? 'page' : undefined}
               >
                 {entry.label}
@@ -62,7 +64,7 @@ const nav = [
         <p>
           <strong>pmm-commons</strong> · Content CC BY 4.0 · Code MIT ·
           <a href={GITHUB_BASE}>Source on GitHub</a> ·
-          <a href="/feed.xml">RSS</a>
+          <a href={withBase('/feed.xml')}>RSS</a>
         </p>
         <p class="muted">
           Community-maintained. No accounts, no tracking, no backend.

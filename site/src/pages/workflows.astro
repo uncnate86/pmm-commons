@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import { loadLibrary } from '../lib/content';
+import { withBase } from '../data/site';
 
 const items = loadLibrary();
 const workflows = items.filter((item) => item.type === 'workflow' && item.status !== 'draft');
@@ -23,7 +24,7 @@ const byId = new Map(items.map((item) => [item.id, item]));
 
   {
     workflows.length === 0 ? (
-      <p class="muted">No workflows published yet. <a href="/contribute">Contribute the first one.</a></p>
+      <p class="muted">No workflows published yet. <a href={withBase('/contribute')}>Contribute the first one.</a></p>
     ) : (
       <div class="stack" style="margin-top:24px">
         {workflows.map((workflow) => (
@@ -34,16 +35,16 @@ const byId = new Map(items.map((item) => [item.id, item]));
               <span class="muted" style="font-size:0.8rem">v{workflow.version}</span>
             </div>
             <h2 style="margin:0 0 6px">
-              <a href={`/library/${workflow.id}`} style="color:var(--ink);text-decoration:none">{workflow.title}</a>
+              <a href={withBase(`/library/${workflow.id}`)} style="color:var(--ink);text-decoration:none">{workflow.title}</a>
             </h2>
             <p class="muted">{workflow.summary}</p>
 
             <div class="chain" aria-label={`Step diagram for ${workflow.title}`}>
-              <a class="chain-node chain-workflow" href={`/library/${workflow.id}`}>{workflow.title}</a>
+              <a class="chain-node chain-workflow" href={withBase(`/library/${workflow.id}`)}>{workflow.title}</a>
               {workflow.depends_on.map((dep) => (
                 <>
                   <span class="chain-arrow" aria-hidden="true">→</span>
-                  <a class="chain-node" href={`/library/${dep}`}>
+                  <a class="chain-node" href={withBase(`/library/${dep}`)}>
                     {byId.get(dep)?.title ?? dep}
                   </a>
                 </>

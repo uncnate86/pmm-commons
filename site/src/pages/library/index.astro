@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { loadLibrary, loadTaxonomy } from '../../lib/content';
+import { withBase } from '../../data/site';
 import { ROLES, TYPES, TOOLS } from '../../content/schema';
 
 const items = loadLibrary();
@@ -28,7 +29,7 @@ const searchParam = Astro.url.searchParams.get('q') ?? '';
     </p>
   </header>
 
-  <form class="filters" id="library-filters" method="get" action="/library">
+  <form class="filters" id="library-filters" method="get" action={withBase('/library')} data-library-path={withBase('/library')}>
     <label>
       Type
       <select name="type" id="filter-type">
@@ -84,7 +85,7 @@ const searchParam = Astro.url.searchParams.get('q') ?? '';
         style="font:inherit;font-size:0.9rem;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"
       />
     </label>
-    <a class="btn" href="/library" id="filter-reset">Reset</a>
+    <a class="btn" href={withBase('/library')} id="filter-reset">Reset</a>
     <span class="filter-count" id="filter-count" aria-live="polite">{items.length} items</span>
   </form>
 
@@ -92,7 +93,7 @@ const searchParam = Astro.url.searchParams.get('q') ?? '';
     {items.map((item) => <ItemCard item={item} />)}
   </div>
 
-  <p class="muted" id="library-empty" hidden>No items match these filters. <a href="/library">Reset filters</a></p>
+  <p class="muted" id="library-empty" hidden>No items match these filters. <a href={withBase('/library')}>Reset filters</a></p>
 
   <script>
     const form = document.getElementById('library-filters') as HTMLFormElement | null;
@@ -115,6 +116,7 @@ const searchParam = Astro.url.searchParams.get('q') ?? '';
       }
       if (searchInput && params.get('q')) searchInput.value = params.get('q') ?? '';
 
+      const libraryPath = form.dataset.libraryPath || '/library';
       const apply = () => {
         const type = selects.type?.value ?? 'all';
         const job = selects.job?.value ?? 'all';
@@ -155,7 +157,7 @@ const searchParam = Astro.url.searchParams.get('q') ?? '';
         if (status !== 'live') next.set('status', status);
         if (query) next.set('q', query);
         const qs = next.toString();
-        window.history.replaceState(null, '', qs ? `/library?${qs}` : '/library');
+        window.history.replaceState(null, '', qs ? `${libraryPath}?${qs}` : libraryPath);
       };
 
       form.addEventListener('change', apply);

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadLibrary, loadTools, type LibraryItem } from '../../lib/content';
-import { GITHUB_BASE } from '../../data/site';
+import { GITHUB_BASE, withBase } from '../../data/site';
 
 export function getStaticPaths() {
   return loadLibrary().map((item) => ({
@@ -29,7 +29,7 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
     <div class="contributor-row" style="margin-top:14px">
       {
         item.authors.map((author) => (
-          <a class="contributor-chip" href={`/contributors/${author.github.toLowerCase()}`}>
+          <a class="contributor-chip" href={withBase(`/contributors/${author.github.toLowerCase()}`)}>
             <img src={`https://github.com/${author.github}.png?size=64`} alt="" width="28" height="28" loading="lazy" />
             <span>{author.name ?? author.github}</span>
           </a>
@@ -123,7 +123,7 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
           ) : (
             <p class="muted">
               No peer reviews logged yet. Status is <strong>{item.status}</strong>. See the{' '}
-              <a href="/quality">quality ladder</a> for what moves an item forward.
+              <a href={withBase('/quality')}>quality ladder</a> for what moves an item forward.
             </p>
           )
         }
@@ -192,7 +192,7 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
                 {item.depends_on.map((dep, i) => (
                   <>
                     {i > 0 && ', '}
-                    <a href={`/library/${dep}`}>{dep}</a>
+                    <a href={withBase(`/library/${dep}`)}>{dep}</a>
                   </>
                 ))}
               </li>

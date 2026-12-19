@@ -37,6 +37,11 @@ jobs:
         run: npm run grade -- --all --no-llm
 
       - name: Build site and search index
+        env:
+          # GitHub Pages project site is served at /pmm-commons/.
+          SITE_ORIGIN: https://uncnate86.github.io
+          SITE_URL: https://uncnate86.github.io/pmm-commons
+          BASE_PATH: /pmm-commons/
         run: npm run build
 
       - uses: actions/configure-pages@v5

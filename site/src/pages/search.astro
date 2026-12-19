@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../data/site';
 ---
 
 <Base title="Search · pmm-commons" description="Search every skill, workflow, and stack recipe in pmm-commons.">
@@ -11,21 +12,22 @@ import Base from '../layouts/Base.astro';
     </p>
   </header>
 
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <link rel="stylesheet" href={withBase('/pagefind/pagefind-ui.css')} />
   <div id="search"></div>
   <noscript>
     <p>
-      Search needs JavaScript. You can also browse the <a href="/library">library</a> or use the
-      filter box on the <a href="/library">library page</a> (filters need JavaScript for instant updates).
+      Search needs JavaScript. You can also browse the <a href={withBase('/library')}>library</a> or use the
+      filter box on the <a href={withBase('/library')}>library page</a> (filters need JavaScript for instant updates).
     </p>
   </noscript>
 
-  <script is:inline src="/pagefind/pagefind-ui.js"></script>
-  <script is:inline>
+  <script is:inline src={withBase('/pagefind/pagefind-ui.js')}></script>
+  <script is:inline define:vars={{ pagefindBundle: withBase('/pagefind/') }}>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.PagefindUI) {
         new window.PagefindUI({
           element: '#search',
+          bundlePath: pagefindBundle,
           showSubResults: true,
           showImages: false,
           resetStyles: false,

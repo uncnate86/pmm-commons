@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { loadContributors, loadLibrary } from '../../lib/content';
+import { withBase } from '../../data/site';
 
 export function getStaticPaths() {
   return loadContributors().map((contributor) => ({
@@ -42,5 +43,5 @@ const items = loadLibrary().filter((item) =>
     {items.map((item) => <ItemCard item={item} />)}
   </div>
 
-  <p style="margin-top:24px"><a href="/contributors">← All contributors</a></p>
+  <p style="margin-top:24px"><a href={withBase('/contributors')}>← All contributors</a></p>
 </Base>

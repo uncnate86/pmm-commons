@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadContributors, loadFoundingContributors } from '../../lib/content';
+import { withBase } from '../../data/site';
 
 const contributors = loadContributors();
 const founding = loadFoundingContributors();
@@ -36,7 +37,7 @@ const foundingContributors = contributors.filter((c) => c.founding);
             <img class="avatar" src={contributor.avatar} alt="" width="56" height="56" loading="lazy" />
             <div>
               <h3 style="margin:0">
-                <a href={`/contributors/${contributor.github.toLowerCase()}`}>
+                <a href={withBase(`/contributors/${contributor.github.toLowerCase()}`)}>
                   {contributor.name ?? contributor.github}
                 </a>
               </h3>
@@ -65,7 +66,7 @@ const foundingContributors = contributors.filter((c) => c.founding);
       Add a skill, workflow, or stack recipe through a pull request. If you do not use git, open the submit form.
     </p>
     <div class="btn-row" style="margin-bottom:0">
-      <a class="btn btn-primary" href="/contribute">How to contribute</a>
+      <a class="btn btn-primary" href={withBase('/contribute')}>How to contribute</a>
       <a class="btn" href="https://github.com/uncnate86/pmm-commons/issues/new?template=submit-skill.yml">Submit a skill form</a>
     </div>
   </div>

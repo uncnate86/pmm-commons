@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import { loadContributors, loadLibrary } from '../lib/content';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 const items = loadLibrary();
 const visible = items.filter((item) => item.status !== 'draft' && item.status !== 'deprecated');
@@ -35,22 +35,22 @@ const newsletterAction = SITE.newsletter.buttondownUsername
       The GitHub repo is the source of truth; this site browses and installs from it.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/library">Browse the library</a>
-      <a class="btn" href="/start">Start in 30 minutes</a>
-      <a class="btn" href="/contribute">Contribute a workflow</a>
+      <a class="btn btn-primary" href={withBase('/library')}>Browse the library</a>
+      <a class="btn" href={withBase('/start')}>Start in 30 minutes</a>
+      <a class="btn" href={withBase('/contribute')}>Contribute a workflow</a>
     </div>
   </section>
 
   <section class="hero-actions" aria-label="Entry paths">
-    <a class="entry-path" href="/library">
+    <a class="entry-path" href={withBase('/library')}>
       <strong>Browse by job</strong>
       <span>Positioning, competitive intel, launches, win/loss, enablement, content, and more.</span>
     </a>
-    <a class="entry-path" href="/library?role=pmm">
+    <a class="entry-path" href={withBase('/library?role=pmm')}>
       <strong>Browse by role</strong>
       <span>PMM, PM, enablement, competitive intel, content, developer relations, SE, RevOps, founder.</span>
     </a>
-    <a class="entry-path" href="/contribute">
+    <a class="entry-path" href={withBase('/contribute')}>
       <strong>Contribute</strong>
       <span>Add a folder of plain files, pass CI, and publish through a pull request.</span>
     </a>
@@ -59,7 +59,7 @@ const newsletterAction = SITE.newsletter.buttondownUsername
   <section>
     <div class="meta-row" style="display:flex;align-items:baseline;gap:12px">
       <h2>{approved.length > 0 ? 'Featured approved items' : 'Starter items'}</h2>
-      <a href="/library" style="font-size:0.9rem">See all {items.length} items →</a>
+      <a href={withBase('/library')} style="font-size:0.9rem">See all {items.length} items →</a>
     </div>
     <div class="grid">
       {featured.map((item) => <ItemCard item={item} />)}
@@ -78,13 +78,13 @@ const newsletterAction = SITE.newsletter.buttondownUsername
     <div class="contributor-row">
       {
         contributors.map((contributor) => (
-          <a class="contributor-chip" href={`/contributors/${contributor.github.toLowerCase()}`}>
+          <a class="contributor-chip" href={withBase(`/contributors/${contributor.github.toLowerCase()}`)}>
             <img src={contributor.avatar} alt="" width="28" height="28" loading="lazy" />
             <span>{contributor.name ?? contributor.github}</span>
           </a>
         ))
       }
-      <a href="/contributors">All contributors →</a>
+      <a href={withBase('/contributors')}>All contributors →</a>
     </div>
   </section>
 

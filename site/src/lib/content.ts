@@ -9,7 +9,7 @@ import {
   type ItemType,
   type Meta,
 } from '../content/schema';
-import { GITHUB_BASE, githubBlob, githubEdit } from '../data/site';
+import { GITHUB_BASE, githubBlob, githubEdit, withBase } from '../data/site';
 
 export const REPO_ROOT = process.env.PMM_ROOT
   ? path.resolve(process.env.PMM_ROOT)
@@ -143,7 +143,7 @@ export function loadLibrary(): LibraryItem[] {
         evals,
         githubUrl: githubBlob(`${folder}/${entryFile}`),
         editUrl: githubEdit(`${folder}/${entryFile}`),
-        zipUrl: `/downloads/${meta.id}.zip`,
+        zipUrl: withBase(`/downloads/${meta.id}.zip`),
         cliCommand: `npx pmm-commons add ${meta.id} --tool claude`,
         jobLabels: meta.jobs.map((job) => labels.get(job) ?? job),
       });
