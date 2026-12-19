@@ -38,15 +38,13 @@ export const DISCUSSION_CATEGORIES: DiscussionCategoryPlan[] = [
     welcomeBody:
       'Show the stack: which tools, what runs on a schedule, where the output lands, and what it costs. Remove API keys and account details before posting. Stack recipes can be contributed as folders under stacks/.',
   },
-  {
-    name: 'Office hours',
-    emoji: ':calendar:',
-    description: 'Monthly workflow teardown schedule, questions, and recordings.',
-    welcomeTitle: 'Welcome: office hours and monthly teardowns',
-    welcomeBody:
-      'Once a month, one contributor walks through one workflow: inputs, agent, human checkpoints, output, and what failed. Post questions and topic requests here. Dates and recordings will be pinned in this category.',
-  },
 ];
+
+export const GENERAL_WELCOME = {
+  title: 'Welcome to pmm-commons Discussions',
+  body:
+    'This is the place for questions, workflow teardowns, and skill requests.\n\nStart with the library (https://uncnate86.github.io/pmm-commons/library) or the first 30 minutes guide (https://uncnate86.github.io/pmm-commons/start).\n\nIf you are testing before launch, reply with the item you tried, the agent you used, and what broke.',
+};
 
 export interface SetupOptions {
   repo: string;
@@ -65,21 +63,17 @@ function graphql(query: string, variables: Record<string, string>): Record<strin
   return JSON.parse(ghApi(args)) as Record<string, unknown>;
 }
 
-interface RepoInfo {
-  id: string;
-  hasDiscussionsEnabled: boolean;
-  discussionCategories: { nodes: { id: string; name: string }[] };
-}
-
 export interface PlannedAction {
-  action: 'enable-discussions' | 'create-category' | 'create-discussion' | 'skip';
+  action: 'enable-discussions' | 'manual-category' | 'create-discussion' | 'skip';
   target: string;
   detail: string;
 }
 
 /**
  * Pure planner: given current repo state, decide what the setup script would do.
- * Exported so tests can verify the plan without touching GitHub.
+ * GitHub has no public API for creating discussion categories, so missing
+ * categories are reported as manual steps and their welcome discussions wait
+ * until a maintainer creates the category in the UI.
  */
 export function planSetup(
   state: {
@@ -97,16 +91,17 @@ export function planSetup(
     });
   }
 
-  const categoryIdByName = new Map(state.categories.map((c) => [c.name, c.id]));
+  const categoryNames = new Set(state.categories.map((c) => c.name));
   for (const category of DISCUSSION_CATEGORIES) {
-    let categoryId = categoryIdByName.get(category.name);
-    if (!categoryId) {
+    if (!categoryNames.has(category.name)) {
       actions.push({
-        action: 'create-category',
+        action: 'manual-category',
         target: category.name,
-        detail: `Create category "${category.name}" ${category.emoji}`,
+        detail: `Create category "${category.name}" ${category.emoji} in the Discussions UI (no API for categories), then rerun to seed "${category.welcomeTitle}"`,
       });
+      continue;
     }
+
     const hasWelcome = state.discussions.some(
       (d) => d.categoryName === category.name && d.title === category.welcomeTitle
     );
@@ -157,61 +152,63 @@ async function runLive(options: SetupOptions): Promise<void> {
   const first = graphql(query, { owner, name }) as unknown as GraphqlRepo;
   const repo = first.data.repository;
 
+  const existingDiscussions = repo.discussions.nodes.map((d) => ({
+    title: d.title,
+    categoryName: d.category.name,
+  }));
+
   const actions = planSetup({
     hasDiscussionsEnabled: repo.hasDiscussionsEnabled,
     categories: repo.discussionCategories.nodes,
-    discussions: repo.discussions.nodes.map((d) => ({
-      title: d.title,
-      categoryName: d.category.name,
-    })),
+    discussions: existingDiscussions,
   });
 
   const categoryIds = new Map(repo.discussionCategories.nodes.map((c) => [c.name, c.id]));
+  const createDiscussion = (categoryId: string, title: string, body: string): string => {
+    const result = graphql(
+      `mutation($repositoryId: ID!, $categoryId: ID!, $title: String!, $body: String!) {
+        createDiscussion(input: {repositoryId: $repositoryId, categoryId: $categoryId, title: $title, body: $body}) {
+          discussion { url }
+        }
+      }`,
+      {
+        repositoryId: repo.id,
+        categoryId,
+        title,
+        body,
+      }
+    ) as unknown as { data: { createDiscussion: { discussion: { url: string } } } };
+    return result.data.createDiscussion.discussion.url;
+  };
+
+  for (const action of actions) {
+    if (action.action === 'manual-category') {
+      console.warn(`MANUAL STEP: ${action.detail}`);
+    }
+  }
 
   for (const category of DISCUSSION_CATEGORIES) {
-    let categoryId = categoryIds.get(category.name);
+    const categoryId = categoryIds.get(category.name);
     if (!categoryId) {
-      const created = graphql(
-        `mutation($repositoryId: ID!, $name: String!, $emoji: String!, $description: String!) {
-          createDiscussionCategory(input: {repositoryId: $repositoryId, name: $name, emoji: $emoji, description: $description}) {
-            discussionCategory { id name }
-          }
-        }`,
-        {
-          repositoryId: repo.id,
-          name: category.name,
-          emoji: category.emoji,
-          description: category.description,
-        }
-      ) as unknown as {
-        data: { createDiscussionCategory: { discussionCategory: { id: string } } };
-      };
-      categoryId = created.data.createDiscussionCategory.discussionCategory.id;
-      categoryIds.set(category.name, categoryId);
-      console.log(`Created category: ${category.name}`);
+      console.log(`Pending category: ${category.name} (create it in the Discussions UI, then rerun)`);
+      continue;
     }
-
     const needsWelcome = actions.some(
       (a) => a.action === 'create-discussion' && a.target.startsWith(`${category.name} / `)
     );
     if (needsWelcome) {
-      graphql(
-        `mutation($repositoryId: ID!, $categoryId: ID!, $title: String!, $body: String!) {
-          createDiscussion(input: {repositoryId: $repositoryId, categoryId: $categoryId, title: $title, body: $body}) {
-            discussion { url }
-          }
-        }`,
-        {
-          repositoryId: repo.id,
-          categoryId,
-          title: category.welcomeTitle,
-          body: category.welcomeBody,
-        }
-      );
-      console.log(`Created discussion: ${category.name} / ${category.welcomeTitle}`);
+      const url = createDiscussion(categoryId, category.welcomeTitle, category.welcomeBody);
+      console.log(`Created discussion: ${category.name} / ${category.welcomeTitle} (${url})`);
     } else {
       console.log(`Skipped existing discussion: ${category.name} / ${category.welcomeTitle}`);
     }
+  }
+
+  // Seed one general welcome discussion so Discussions is not empty on day one.
+  const generalId = categoryIds.get('General');
+  if (generalId && !existingDiscussions.some((d) => d.title === GENERAL_WELCOME.title)) {
+    const url = createDiscussion(generalId, GENERAL_WELCOME.title, GENERAL_WELCOME.body);
+    console.log(`Created general welcome discussion: ${url}`);
   }
 }
 
@@ -243,6 +240,7 @@ async function main(): Promise<void> {
     for (const action of actions) {
       console.log(`- [${action.action}] ${action.target}: ${action.detail}`);
     }
+    console.log(`- [create-discussion] General / ${GENERAL_WELCOME.title}: Seed a general welcome discussion`);
     return;
   }
 

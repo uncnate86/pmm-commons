@@ -8,7 +8,7 @@ A monthly livestream or written teardown where one contributor walks through one
 - **Format:** 30-minute walkthrough plus 15 minutes of questions, or a written post with screenshots and the same outline if a live slot is hard to schedule.
 - **Host:** Nathan or a rotating maintainer.
 - **Guest:** one contributor per episode.
-- **Where it lives:** announced in GitHub Discussions under "Office hours"; recording or post linked from the item page or the discussion.
+- **Where it lives:** announced in GitHub Discussions under "Show your workflow"; recording or post linked from the item page or the discussion.
 
 ## Episode 1 plan: Launch in a Box
 
@@ -27,12 +27,12 @@ Item: `launch-in-a-box` (chains `positioning-canvas`, `launch-brief`, `messaging
 
 - [ ] Confirm the guest and that their example data is fictional or public.
 - [ ] Ask the guest to open a PR with one improvement discovered during the run.
-- [ ] Create a Discussion thread in "Office hours" for questions.
+- [ ] Create a Discussion thread in "Show your workflow" for questions.
 - [ ] Test the screen share and the company context file.
 
 ### After the episode
 
-- [ ] Post the recording or written teardown in the "Office hours" discussion.
+- [ ] Post the recording or written teardown in the "Show your workflow" discussion.
 - [ ] Link the teardown from the item's Discussion or PR if the guest suggested a change.
 - [ ] Add one eval case from the episode to the item folder through a PR.
 - [ ] Note the guest as a potential reviewer for future items.

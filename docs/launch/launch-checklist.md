@@ -7,7 +7,8 @@ Ordered steps to take the repo from local-only to public. Items marked **[Nathan
 - [x] Repo created and `main` pushed: https://github.com/uncnate86/pmm-commons (public, personal account `uncnate86`, name `pmm-commons`). D1/D2 now live.
 - [x] GitHub Pages enabled with Source = GitHub Actions and deployed: https://uncnate86.github.io/pmm-commons/ (site builds with `SITE_URL=https://uncnate86.github.io/pmm-commons`, `SITE_ORIGIN=https://uncnate86.github.io`, `BASE_PATH=/pmm-commons/` in `deploy.yml`).
 - [x] GitHub Discussions enabled; one welcome discussion exists in General: https://github.com/uncnate86/pmm-commons/discussions/1
-- [ ] **[Nathan]** Create the four Discussions categories in the GitHub UI (Discussions tab → edit categories pencil icon), exact names: "Show your workflow", "Skill requests", "Tool setups", "Office hours". GitHub has no API for category creation. Then rerun `GH_TOKEN=$(gh auth token) npx tsx tools/setup-github.ts --repo uncnate86/pmm-commons` (or the "setup discussions" workflow) to seed one welcome discussion in each.
+- [x] Three Discussions categories created in the GitHub UI: "Show your workflow", "Skill requests", "Tool setups". "Office hours" was dropped as a category; monthly teardowns will be posted under "Show your workflow".
+- [x] Welcome discussions seeded: one per category plus the General welcome post. (GitHub has no API for category creation, so the categories themselves were made in the web UI.)
 - [ ] **[Nathan]** Review D3/D4/D5/D6 in `implementation-notes.md`: content license (placeholder CC BY 4.0), employer boundary, adjacent roles at launch, agentic-pmm.ai relationship. D4 currently: no Sinch names in the repo, seed content, or launch drafts.
 - [ ] **[Nathan]** Register a domain if D1 changes from the placeholder. If a custom domain replaces GitHub Pages, set `SITE_ORIGIN`, `SITE_URL`, and clear `BASE_PATH` in `deploy.yml` (base `/`).
 - [ ] **[Nathan]** Create the Buttondown account. Put the username in `site/src/data/site.ts` (`newsletter.buttondownUsername`); the form posts to Buttondown's embed endpoint. Current value `pmm-commons` is a placeholder.
@@ -19,7 +20,7 @@ Ordered steps to take the repo from local-only to public. Items marked **[Nathan
 - [x] The `validate` workflow passes on `main` (typecheck, unit tests, item validation, link check).
 - [x] The `deploy` workflow deploys the site. Live checks: `/`, `/library`, `/library/positioning-canvas`, `/workflows`, `/contributors`, `/quality`, `/start`, `/search`, `/feed.xml`, `/downloads/positioning-canvas.zip`, and `/pagefind/pagefind-ui.js` all return 200; library filter and Pagefind UI load in a browser.
 - [x] Test PR #2 edited `skills/positioning-canvas/README.md`: `validate` and `grade` both passed and the grader posted a sticky comment (`positioning-canvas 100/100`, per-check rows). PR closed without merging and branch deleted. Fork PRs still get the report as a workflow artifact only.
-- [ ] One Discussion exists in each of the four categories (blocked on the manual category step in A).
+- [x] One Discussion exists in each of the three categories (Show your workflow, Skill requests, Tool setups), plus the General welcome post.
 - [x] Launch and outreach drafts updated with live repo and site URLs.
 
 ## C. Founding contributors

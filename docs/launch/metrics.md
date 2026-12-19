@@ -44,6 +44,6 @@ npm run metrics -- --stars --repo uncnate86/pmm-commons
 
 ## Review cadence
 
-- Monthly: run `npm run metrics -- --stars` and record the numbers in a note or the "Office hours" Discussion.
+- Monthly: run `npm run metrics -- --stars` and record the numbers in a note or the "Show your workflow" Discussion.
 - After each launch activity (teardown, community post), note which items moved status or gained contributors.
 - At day 90, compare against targets and adjust; the numbers are a starting point, not a commitment.

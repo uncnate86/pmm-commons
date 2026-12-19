@@ -10,7 +10,7 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - Phase 2: built and verified.
 - Phase 3: built and verified locally, including a clean-clone build; GitHub Pages deploy and the issue-to-PR workflow cannot run until a remote exists.
 - Phase 4: built and verified locally; PR comment posting, live Discussions creation, and live Buttondown signup need a remote/account and remain unverified.
-- Phase 5: launch assets drafted (checklist, LinkedIn post, community posts, teardown plan, metrics); repo pushed public, GitHub Pages deployed, Discussions enabled with a General welcome post, PR grader comment verified on a test PR. Remaining: four Discussions categories (manual UI), Buttondown, CLI publish, founding-contributor recruiting, public posts.
+- Phase 5: launch assets drafted (checklist, LinkedIn post, community posts, teardown plan, metrics); repo pushed public, GitHub Pages deployed, Discussions enabled with three categories (Show your workflow, Skill requests, Tool setups) and welcome posts, PR grader comment verified on a test PR. Remaining: Buttondown, CLI publish, founding-contributor recruiting, public posts.
 
 ## Placeholder answers for open decisions
 
@@ -48,16 +48,16 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - **Founding contributors are config-driven.** `site/src/data/founding-contributors.yaml` holds handles (empty placeholder); the contributors page adds a "Founding contributor" badge and top-line credit once handles are added.
 - **Launch assets live under `docs/launch/`** and mark Nathan-only steps with **[Nathan]**. No outreach was sent and no public post was published.
 - **GitHub Pages project site is served under `/pmm-commons/`.** `astro.config.mjs` takes `BASE_PATH` (default `/`) and `SITE_ORIGIN`; `SITE_URL` drives feed links; `site/src/data/site.ts` exposes `withBase()` used by every internal link, zip URL, feed link, and Pagefind path. `deploy.yml` sets `SITE_ORIGIN=https://uncnate86.github.io`, `SITE_URL=https://uncnate86.github.io/pmm-commons`, `BASE_PATH=/pmm-commons/`.
-- **Discussion categories cannot be created through GitHub's public API.** `createDiscussionCategory` is not in the GraphQL Mutation type. `tools/setup-github.ts` now enables Discussions via REST, reports the four categories that need manual creation in the UI, seeds welcome discussions only for categories that exist, and creates one `General` welcome discussion so Discussions is not empty. After the categories exist, rerun the script to seed their welcome threads.
+- **Discussion categories cannot be created through GitHub's public API.** `createDiscussionCategory` is not in the GraphQL Mutation type. `tools/setup-github.ts` enables Discussions via REST, reports missing categories that need manual creation in the UI, seeds welcome discussions for categories that exist, and creates one `General` welcome discussion. Three categories exist (Show your workflow, Skill requests, Tool setups); Office hours was dropped at Nathan's request, and monthly teardowns now post under Show your workflow.
 - **GitHub Actions versions bumped to current majors** (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) to clear the Node 20 deprecation annotations.
 
 ## Repo setup (live)
 
 - Repo: https://github.com/uncnate86/pmm-commons (public, default branch `main`, topics: product-marketing, ai-agents, agent-skills, workflows, competitive-intelligence, launch; homepage points at the Pages site).
 - Site: https://uncnate86.github.io/pmm-commons/ — GitHub Pages with Source = GitHub Actions. Verified 200 on `/`, `/library`, `/library/positioning-canvas`, `/feed.xml`, `/downloads/positioning-canvas.zip`, `/pagefind/pagefind-ui.js`, `/search/`.
-- Discussions: enabled; welcome discussion seeded in General (https://github.com/uncnate86/pmm-commons/discussions/1). Four planned categories still need manual creation in the Discussions UI, then rerun `tools/setup-github.ts`.
+- Discussions: enabled with three categories (Show your workflow, Skill requests, Tool setups) and a welcome discussion in each, plus the General welcome post (https://github.com/uncnate86/pmm-commons/discussions/1).
 - PR grading verified on throwaway PR #2 (`grade` and `validate` both SUCCESS; sticky grader comment posted with `positioning-canvas 100/100`); PR closed and branch deleted.
-- Remaining Nathan steps: see `docs/launch/launch-checklist.md` sections A and C–D (categories, Buttondown, CLI publish, D3/D4/D5/D6 review, founding contributors, public posts).
+- Remaining Nathan steps: see `docs/launch/launch-checklist.md` sections A and C–D (Buttondown, CLI publish, D3/D4/D5/D6 review, founding contributors, public posts).
 
 ## Phase log
 
@@ -126,7 +126,7 @@ Built:
 - `.github/workflows/grade.yml` + `tools/pr-comment.ts`: grades changed item folders on a PR, writes a markdown report, posts or updates one sticky PR comment; fork PRs get the report as a workflow artifact.
 - `site/src/lib/feed.ts`, `site/src/pages/feed.xml.ts`, Base layout RSS discovery link and footer link: static `/feed.xml` of public items.
 - Buttondown embed form on `/` driven by `SITE.newsletter.buttondownUsername` (placeholder `pmm-commons`).
-- `tools/setup-github.ts` + `.github/workflows/setup-github.yml`: enable Discussions, create four categories, seed one welcome discussion each; `--dry-run` support.
+- `tools/setup-github.ts` + `.github/workflows/setup-github.yml`: enable Discussions, seed one welcome discussion per existing category, and report missing categories for manual creation; `--dry-run` support.
 - `cli/` package (`pmm-commons` bin): `add <id> --tool claude|codex|hermes|chatgpt|gemini|generic`, `--dir`, `--source`, `--force`; CLI details updated in `site/src/data/tools.yaml` and item pages.
 - `site/src/data/founding-contributors.yaml` and "Founding contributor" badges on contributors pages.
 - Tests: `tests/pr-comment.test.ts`, `tests/feed.test.ts`, `tests/setup-github.test.ts`.
@@ -138,7 +138,7 @@ Verified:
 - `npm run build` → 19 pages, Pagefind indexed 19 pages, 10 zips; `/feed.xml` parses with Python XML parser (10 items, valid links/guid/pubDate).
 - `tools/pr-comment.ts --dirs skills/positioning-canvas,README.md --no-llm` → writes report with 100/100 score and per-check rows; `--base origin/main` tested on a temporary branch in a scratch clone (one modified item graded).
 - CLI tested locally against `site/public/downloads`: `add positioning-canvas --tool claude --dir <scratch>` installed 6 files; `--tool chatgpt` printed the prompt body; invalid id exits 1 with readable error.
-- `tools/setup-github.ts --dry-run` → prints enable + 4 categories + 4 welcome discussions.
+- `tools/setup-github.ts --dry-run` → prints enable + 3 categories + 3 welcome discussions.
 - Home page HTML contains the Buttondown embed action and `/feed.xml` link.
 
 Not verified:

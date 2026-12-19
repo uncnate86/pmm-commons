@@ -85,7 +85,7 @@ Deployment is configured for GitHub Pages in `.github/workflows/deploy.yml`. Cha
 - `docs/launch/monthly-teardown.md`: format and episode 1 plan for the monthly workflow teardown.
 - `docs/launch/metrics.md`: 90-day targets and how to measure them.
 - `site/src/data/founding-contributors.yaml`: handles credited as founding contributors.
-- `tools/setup-github.ts`: enables GitHub Discussions and seeds welcome discussions for the four categories once a maintainer creates them in the UI (GitHub has no API for creating categories); also runnable as the "setup discussions" workflow.
+- `tools/setup-github.ts`: enables GitHub Discussions and seeds welcome discussions for the three categories once a maintainer creates them in the UI (GitHub has no API for creating categories); also runnable as the "setup discussions" workflow.
 
 ## Layout
 
