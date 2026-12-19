@@ -125,7 +125,7 @@ Verified:
 - `npm run typecheck` → clean.
 - `npm run validate` → 10 items + 3 templates, no errors.
 - `npm run build` → 19 pages, Pagefind indexed 19 pages, 10 zips; `/feed.xml` parses with Python XML parser (10 items, valid links/guid/pubDate).
-- `tools/pr-comment.ts --dirs skills/positioning-canvas,README.md --no-llm` → writes report with 100/100 score and per-check rows.
+- `tools/pr-comment.ts --dirs skills/positioning-canvas,README.md --no-llm` → writes report with 100/100 score and per-check rows; `--base origin/main` tested on a temporary branch in a scratch clone (one modified item graded).
 - CLI tested locally against `site/public/downloads`: `add positioning-canvas --tool claude --dir <scratch>` installed 6 files; `--tool chatgpt` printed the prompt body; invalid id exits 1 with readable error.
 - `tools/setup-github.ts --dry-run` → prints enable + 4 categories + 4 welcome discussions.
 - Home page HTML contains the Buttondown embed action and `/feed.xml` link.
