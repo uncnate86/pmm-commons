@@ -1,0 +1,18 @@
+id: partner-gtm-play
+title: Partner Go-to-Market Play
+summary: Plan a co-marketing or channel partnership, shape the joint launch, and score the metrics that show whether it worked.
+inputs:
+  - label: "1. Who is the partner, and what kind of partnership is this?"
+    placeholder: "Partner name, partnership type (integration, channel, co-sell, joint launch), business objective, and audience."
+  - label: "2. What evidence and contributions do both sides bring?"
+    placeholder: "Audience overlap, mutual value, partner capability, each party's contribution, approved claims, budget, and dates."
+  - label: "3. How will you launch it, and what does success look like?"
+    placeholder: "Shared offer, channels, launch window, owners/approvers at both parties, constraints, and the one shared success metric."
+outputs:
+  - Partner plan with objective, evidence labels, joint narrative claim status, offer, distribution, assets, approvals, and measures
+  - Joint launch plan with release tier, audience and KPIs, channel mix, timeline gates, assets, and post-launch reviews
+  - PMM metrics scorecard with North Star, input metrics, 8 to 16 scorecard rows, sprawl check, and review cadence
+skills:
+  - partner-marketing
+  - launch-strategy
+  - pmm-metrics

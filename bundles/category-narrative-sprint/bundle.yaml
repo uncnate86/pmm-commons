@@ -1,0 +1,18 @@
+id: category-narrative-sprint
+title: Category Narrative Sprint
+summary: Build a category point of view, turn it into a message house, and audit the house against its own requirements.
+inputs:
+  - label: "1. What product are you positioning, and what category do buyers use today?"
+    placeholder: "Product, audience roles, company size, and the labels or alternatives buyers compare."
+  - label: "2. What problem do practitioners feel, and what does it cost leaders?"
+    placeholder: "Daily workarounds, exact customer phrases, revenue/risk/margin stakes, and what changed in the market."
+  - label: "3. What proof, customer language, and claims constraints do you have?"
+    placeholder: "Approved proof, customer quotes, existing content, channels, and words or claims to avoid."
+outputs:
+  - Category point of view with problem to own, market shift, label audit, category strategy, narrative, content pillars, measurement, and pressure tests
+  - Message house with approved roof fields, up to three pillars, and marked gaps
+  - Output quality check with PASS, FAIL, and UNVERIFIABLE rows and fixes
+skills:
+  - category-point-of-view
+  - message-house
+  - output-quality-check
