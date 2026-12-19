@@ -11,15 +11,15 @@ test('the four required discussion categories are configured with one welcome di
   }
 });
 
-test('planSetup enables discussions and creates missing categories and discussions', () => {
+test('planSetup enables discussions and marks missing categories as manual steps', () => {
   const actions = planSetup({
     hasDiscussionsEnabled: false,
     categories: [{ id: 'cat-1', name: 'Show your workflow' }],
     discussions: [],
   });
   assert.equal(actions.filter((a) => a.action === 'enable-discussions').length, 1);
-  assert.equal(actions.filter((a) => a.action === 'create-category').length, 3);
-  assert.equal(actions.filter((a) => a.action === 'create-discussion').length, 4);
+  assert.equal(actions.filter((a) => a.action === 'manual-category').length, 3);
+  assert.equal(actions.filter((a) => a.action === 'create-discussion').length, 1);
 });
 
 test('planSetup skips existing categories and welcome discussions', () => {
@@ -33,7 +33,7 @@ test('planSetup skips existing categories and welcome discussions', () => {
     categories,
     discussions,
   });
-  assert.equal(actions.filter((a) => a.action === 'create-category').length, 0);
+  assert.equal(actions.filter((a) => a.action === 'manual-category').length, 0);
   assert.equal(actions.filter((a) => a.action === 'create-discussion').length, 0);
   assert.equal(actions.filter((a) => a.action === 'skip').length, 4);
 });

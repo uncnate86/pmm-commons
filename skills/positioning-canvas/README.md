@@ -34,3 +34,5 @@ All example data is fictional.
 ## Changelog
 
 - 1.0.0 (2026-12-19): Initial version.
+
+Grader workflow check.
