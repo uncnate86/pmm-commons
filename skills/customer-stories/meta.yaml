@@ -1,0 +1,28 @@
+id: customer-stories
+type: skill
+title: Customer Stories
+summary: Turn a customer win into a sourced case study with a customer review pack and quality gate.
+version: 1.0.0
+status: graded
+roles: [pmm, content]
+jobs: [content-production]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Customer name, notes, call transcript, and survey comments
+  - Approved stats and quotes with sources
+  - Permitted uses, cannot-say list, and contact roles
+outputs:
+  - Customer story at the chosen depth (short, standard, or deep)
+  - Source packet, interview questions, and customer review pack
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from stefanoskarakasis/Product-Marketing-Skills (MIT), copyright Stefanos Karakasis"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

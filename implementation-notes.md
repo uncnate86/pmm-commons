@@ -40,6 +40,7 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - **Extra issue templates and parser script.** Added `submit-skill.yml` (the non-developer submission form), `skill-request.yml`, `bug.yml`, `review.yml`, plus `tools/issue-to-pr.ts` and `.github/workflows/issue-to-pr.yml`. The action triggers when a `submission` issue gets the `accepted` label.
 - **Site URL placeholder** is `https://pmm-commons.pages.dev` in `astro.config.mjs`; override with `SITE_URL` at build time. GitHub links in `site/src/data/site.ts` point to `uncnate86/pmm-commons`, which does not exist yet.
 - **Home page featured items fall back to curated starter skills** when no item is `approved` yet.
+- **Added optional `credit` field to `meta.yaml` for adapted content.** Adapted items keep `license: MIT`, name their upstream repo and copyright in `credit`, credit the source in `README.md`, and list the source repos with MIT notices in `THIRD_PARTY_NOTICES.md`. The site shows the credit line on item pages.
 - **`grade.yml` updates one sticky comment (`<!-- pmm-commons-grader -->`) instead of posting a new comment on every push.** Fork pull requests receive a read-only token, so the report is uploaded as a workflow artifact there and the comment step runs only for same-repo PRs.
 - **RSS feed is a static Astro endpoint (`site/src/pages/feed.xml.ts`) generated at build time**, limited to 50 public items (drafts and deprecated excluded), with type/status/job categories. XML builder lives in `site/src/lib/feed.ts` and is unit-tested.
 - **Newsletter uses the Buttondown embed POST endpoint with placeholder username `pmm-commons`.** The form action is derived from `site/src/data/site.ts`; create the Buttondown account or change the username before launch.
@@ -50,6 +51,23 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - **GitHub Pages project site is served under `/pmm-commons/`.** `astro.config.mjs` takes `BASE_PATH` (default `/`) and `SITE_ORIGIN`; `SITE_URL` drives feed links; `site/src/data/site.ts` exposes `withBase()` used by every internal link, zip URL, feed link, and Pagefind path. `deploy.yml` sets `SITE_ORIGIN=https://uncnate86.github.io`, `SITE_URL=https://uncnate86.github.io/pmm-commons`, `BASE_PATH=/pmm-commons/`.
 - **Discussion categories cannot be created through GitHub's public API.** `createDiscussionCategory` is not in the GraphQL Mutation type. `tools/setup-github.ts` enables Discussions via REST, reports missing categories that need manual creation in the UI, seeds welcome discussions for categories that exist, and creates one `General` welcome discussion. Three categories exist (Show your workflow, Skill requests, Tool setups); Office hours was dropped at Nathan's request, and monthly teardowns now post under Show your workflow.
 - **GitHub Actions versions bumped to current majors** (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) to clear the Node 20 deprecation annotations.
+
+## Prepopulation from open-source repos (2026-12-19)
+
+Eight skills were adapted from MIT-licensed public repos and added under `skills/`, bringing the library to 18 items (16 skills, 1 workflow, 1 stack):
+
+| Item | Source repo | Upstream copyright | Jobs covered |
+|---|---|---|---|
+| `icp-and-buyer-personas` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | icp-persona |
+| `pricing-strategy` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | pricing-packaging |
+| `launch-readiness-check` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | gtm-launch |
+| `objection-intelligence` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | sales-enablement |
+| `pmm-metrics` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | measurement-reporting |
+| `customer-stories` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | content-production |
+| `voice-of-customer-synthesis` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | customer-research |
+| `ai-pmm-reviewer` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | ai-ops, content-production |
+
+Each adapted item was rewritten into the pmm-commons format (meta.yaml, README, examples input/output, eval), scored 100/100 by the static grader, and set to `graded`. Upstream credits and MIT notices live in `THIRD_PARTY_NOTICES.md`.
 
 ## Repo setup (live)
 

@@ -4,6 +4,8 @@ The open-source workbench for product marketers: tested AI workflows you can for
 
 Live site: https://uncnate86.github.io/pmm-commons/ · Repo: https://github.com/uncnate86/pmm-commons
 
+Items adapted from other open-source repos keep their MIT license and credit in `meta.yaml` and `README.md`; see `THIRD_PARTY_NOTICES.md`.
+
 Every contribution is a folder of plain files in this repo. A build step turns those folders into the website, and CI checks every pull request. No database, no login, no backend.
 
 ## What lives here

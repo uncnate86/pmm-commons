@@ -1,0 +1,28 @@
+id: voice-of-customer-synthesis
+type: skill
+title: Voice of Customer Synthesis
+summary: Turn customer notes into pains, triggers, exact language, objections, and messaging implications.
+version: 1.0.0
+status: graded
+roles: [pmm, ci, pm]
+jobs: [customer-research]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Customer notes, call transcripts, win/loss notes, or survey comments
+  - Target segment and buying roles, if known
+  - Downstream use (positioning, messaging, launch, enablement, or customer story)
+outputs:
+  - VoC synthesis with separated quotes, inferences, and gaps
+  - Messaging implications ranked by confidence
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from adam-lagerhausen/b2b-marketing-skills (MIT), copyright Adam Lagerhausen"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

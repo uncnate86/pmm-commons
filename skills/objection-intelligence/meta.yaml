@@ -1,0 +1,28 @@
+id: objection-intelligence
+type: skill
+title: Objection Intelligence
+summary: Build a sourced, prioritized library of recurring buyer objections from sales and customer evidence.
+version: 1.0.0
+status: graded
+roles: [pmm, enablement, se]
+jobs: [sales-enablement]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Call notes, win/loss notes, CRM notes, or review feedback
+  - Persona, segment, and funnel stage for each record when known
+  - Current approved responses and proof points, if any
+outputs:
+  - Objection library table with evidence, category, frequency, severity, and confidence
+  - Prioritization rationale, conflicts, gaps, and handoffs
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

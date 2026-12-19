@@ -1,0 +1,28 @@
+id: ai-pmm-reviewer
+type: skill
+title: AI PMM Reviewer
+summary: Review an AI-assisted B2B marketing draft for strategy, proof, plain English, and AI tells.
+version: 1.0.0
+status: graded
+roles: [pmm, content, pm]
+jobs: [ai-ops, content-production]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Draft asset, channel, and intended reader
+  - Positioning, messaging, or company context
+  - Customer proof, quotes, and competitive notes when available
+outputs:
+  - Scored review with issues by layer and quoted lines
+  - Rewrite of lines where the fix is clear, plus evidence gaps
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from adam-lagerhausen/b2b-marketing-skills (MIT), copyright Adam Lagerhausen"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

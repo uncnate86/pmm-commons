@@ -1,0 +1,29 @@
+id: pricing-strategy
+type: skill
+title: Pricing Strategy
+summary: Recommend a value metric, tier structure, price range, and validation plan for SaaS pricing.
+version: 1.0.0
+status: graded
+roles: [pmm, founder, pm]
+jobs: [pricing-packaging]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Business model, current pricing, and target market
+  - Value delivered, alternatives, and competitor pricing
+  - Current conversion, ARPU, churn, and pricing feedback
+  - Growth goal (growth, revenue, or profit) and market direction
+outputs:
+  - Pricing recommendation with value metric and tiers
+  - Price range evidence, risks, pricing page inputs, and validation plan
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

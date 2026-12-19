@@ -105,6 +105,7 @@ export function createMetaSchema(taxonomy: { jobs: string[] }) {
       context_file: z.boolean().default(false),
       authors: z.array(authorSchema).min(1, 'must list at least one author'),
       depends_on: z.array(z.string().regex(ID_RE, 'must be a kebab-case item id')).default([]),
+      credit: z.string().min(1).max(240).optional(),
       license: z.enum(LICENSES).default('CC-BY-4.0'),
       created: dateString,
       updated: dateString,

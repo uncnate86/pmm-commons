@@ -14,12 +14,12 @@ Targets for the first 90 days after the public launch, and how to measure each o
 
 ## Baseline (recorded 2026-12-19)
 
-- 10 items: 8 skills, 1 workflow, 1 stack.
-- All 10 at `graded`, `grader_score: 100`. No `peer-tested` or `approved` items yet.
-- 1 contributor (`uncnate86`).
+- 18 items: 16 skills, 1 workflow, 1 stack (8 seed skills plus 8 skills adapted from open-source repos).
+- All 18 at `graded`, `grader_score: 100`.
+- 1 contributor handle (`uncnate86`); upstream authors are credited per item in `meta.yaml` and `THIRD_PARTY_NOTICES.md`.
 - GitHub repo is live at https://github.com/uncnate86/pmm-commons (0 stars at setup).
 - 0 newsletter subscribers (Buttondown account not created yet).
-- LinkedIn launch post body: 1,599 characters, hook 65 characters, no URLs in the body (draft checked 2026-12-19).
+- LinkedIn launch post body: 1,590 characters, hook 65 characters, no URLs in the body (draft checked 2026-12-19).
 
 ## Commands
 

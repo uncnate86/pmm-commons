@@ -178,6 +178,7 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
           <li><strong>Status</strong>{item.status}{item.grader_score !== undefined ? ` (grader ${item.grader_score}/100)` : ''}</li>
           <li><strong>Updated</strong>{item.updated}</li>
           <li><strong>License</strong><a href={`${GITHUB_BASE}/blob/main/${item.folder}/meta.yaml`}>{item.license}</a></li>
+          {item.credit && <li><strong>Credit</strong>{item.credit}</li>}
           <li><strong>Context file</strong>{item.context_file ? 'Reads company-context.md first' : 'Not required'}</li>
           <li>
             <strong>Jobs</strong>

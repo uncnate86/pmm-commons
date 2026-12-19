@@ -18,7 +18,7 @@ It's a GitHub repo where every contribution is a folder of plain files: a skill,
 
 First release:
 
-- 8 skills, including positioning canvas, competitive teardown, launch brief, win/loss synthesizer, and battlecard refresh
+- 16 skills, including positioning canvas, pricing strategy, customer stories, ICP personas, and launch readiness
 - Launch in a Box, a workflow that chains three skills with two human checkpoints
 - A competitive intel stack recipe built on RSS and an agent
 - A static site that browses and installs every item

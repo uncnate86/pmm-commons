@@ -1,0 +1,29 @@
+id: pmm-metrics
+type: skill
+title: PMM Metrics Scorecard
+summary: Define a North Star metric and a focused 8 to 16 metric scorecard for product marketing.
+version: 1.0.0
+status: graded
+roles: [pmm, revops]
+jobs: [measurement-reporting]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Business model and how customers get value
+  - Current metrics being tracked, if any
+  - Reporting cadence and audience
+  - Known targets and current values
+outputs:
+  - North Star metric and 3 to 5 input metrics
+  - Capped 8 to 16 metric scorecard with owners, targets, and cadence
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from stefanoskarakasis/Product-Marketing-Skills (MIT), copyright Stefanos Karakasis"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

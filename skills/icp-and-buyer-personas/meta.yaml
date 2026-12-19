@@ -1,0 +1,28 @@
+id: icp-and-buyer-personas
+type: skill
+title: ICP and Buyer Personas
+summary: Define an ICP, buyer personas, a buying committee, and an anti-persona from real evidence.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, founder]
+jobs: [icp-persona]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Product description and current ICP, if any
+  - Customer evidence (interview notes, CRM data, win/loss notes, or surveys)
+  - Target market or segment notes
+outputs:
+  - Persona message map
+  - Persona profiles, buying committee map, anti-persona, and validation plan
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100
