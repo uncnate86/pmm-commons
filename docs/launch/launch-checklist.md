@@ -9,6 +9,8 @@ Ordered steps to take the repo from local-only to public. Items marked **[Nathan
 - [x] GitHub Discussions enabled; one welcome discussion exists in General: https://github.com/uncnate86/pmm-commons/discussions/1
 - [x] Three Discussions categories created in the GitHub UI: "Show your workflow", "Skill requests", "Tool setups". "Office hours" was dropped as a category; monthly teardowns will be posted under "Show your workflow".
 - [x] Welcome discussions seeded: one per category plus the General welcome post. (GitHub has no API for category creation, so the categories themselves were made in the web UI.)
+- [x] Library populated with 30 items (28 skills, 1 workflow, 1 stack), all `graded` at 100/100 on the static grader.
+- [x] `v1.0.0` GitHub release and tag published with notes in `docs/launch/release-notes-v1.0.0.md`.
 - [ ] **[Nathan]** Review D3/D4/D5/D6 in `implementation-notes.md`: content license (placeholder CC BY 4.0), employer boundary, adjacent roles at launch, agentic-pmm.ai relationship. D4 currently: no Sinch names in the repo, seed content, or launch drafts.
 - [ ] **[Nathan]** Register a domain if D1 changes from the placeholder. If a custom domain replaces GitHub Pages, set `SITE_ORIGIN`, `SITE_URL`, and clear `BASE_PATH` in `deploy.yml` (base `/`).
 - [ ] **[Nathan]** Create the Buttondown account. Put the username in `site/src/data/site.ts` (`newsletter.buttondownUsername`); the form posts to Buttondown's embed endpoint. Current value `pmm-commons` is a placeholder.
