@@ -1,0 +1,222 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import { GITHUB_BASE, withBase } from '../data/site';
+
+const root = process.cwd();
+const read = (relativePath: string) => fs.readFileSync(path.join(root, relativePath), 'utf8');
+const stripFrontmatter = (markdown: string) =>
+  markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+
+const workflowBody = stripFrontmatter(read('workflows/launch-in-a-box/WORKFLOW.md'));
+const skillTitles: Record<string, string> = {
+  'positioning-canvas': 'Positioning Canvas',
+  'launch-brief': 'Launch Brief',
+  'messaging-house-check': 'Messaging House Check',
+};
+const skillIds = ['positioning-canvas', 'launch-brief', 'messaging-house-check'];
+const skills = skillIds.map((id) => ({
+  id,
+  title: skillTitles[id],
+  body: stripFrontmatter(read(`skills/${id}/SKILL.md`)),
+}));
+
+const playData = {
+  workflow: { id: 'launch-in-a-box', title: 'Launch in a Box', body: workflowBody },
+  skills,
+};
+
+const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/output.md')) as string;
+---
+
+<Base
+  title="Launch in a Box · pmm-commons"
+  description="Answer three questions and get a filled Launch in a Box prompt pack for Claude, Codex, Hermes, ChatGPT, or Gemini. Returns a positioning canvas, launch brief, announcement copy, messaging audit, and readiness checklist."
+>
+  <header class="hero">
+    <p class="eyebrow">Play · Launch in a Box</p>
+    <h1>A launch-ready positioning canvas and brief in 30 minutes.</h1>
+    <p class="lede">
+      Answer three questions. Get a filled prompt pack you can paste into the agent you already use.
+      The workflow runs seven steps with two human checkpoints and returns one launch pack.
+    </p>
+    <p class="muted">
+      Workflow v1.0.0 · 7 steps · 2 human checkpoints · runs in Claude, Codex, Hermes, ChatGPT, and Gemini
+    </p>
+  </header>
+
+  <div class="play-layout">
+    <section class="panel">
+      <h2 style="margin-top:0">Three inputs</h2>
+      <form id="launch-pack-form" class="play-form">
+        <div class="field">
+          <label for="play-product">1. What are you launching, and when?</label>
+          <textarea
+            id="play-product"
+            name="product"
+            rows="4"
+            required
+            placeholder="Feature or product, launch date, hard deadlines. Example: Weekly NRR digest, launching 2027-02-10, board season starts 2027-02-18."
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="play-audience">2. Who is it for, and what do they use today?</label>
+          <textarea
+            id="play-audience"
+            name="audience"
+            rows="4"
+            required
+            placeholder="Buyer role, company size, trigger, and the alternatives or competitors you know. Example: VP Finance and Head of RevOps at B2B SaaS companies, 50 to 500 employees; they use a RevOps spreadsheet; Acme Insights is the enterprise alternative."
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="play-proof">3. What proof or notes can you use?</label>
+          <textarea
+            id="play-proof"
+            name="proof"
+            rows="4"
+            required
+            placeholder="Cleared customer proof, links, numbers, team constraints, and what you cannot say. Unknowns are fine and will be marked [to verify]."
+          ></textarea>
+        </div>
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn btn-primary" type="submit">Build my launch pack prompt</button>
+        </div>
+        <p class="muted form-note">
+          Nothing is sent anywhere. This page builds the prompt in your browser from the public workflow and skill files.
+        </p>
+        <p id="play-error" class="play-error" role="alert" hidden>Fill in all three fields to build the prompt pack.</p>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2 style="margin-top:0">What you get</h2>
+      <p class="muted">One markdown file, <code>launch-pack-&lt;id&gt;.md</code>, with five sections:</p>
+      <ol class="output-list">
+        <li><strong>Positioning canvas</strong> with buyer, trigger, category, wedge, statement, and proof table.</li>
+        <li><strong>Launch brief</strong> with tier, core message, channels, owners, dates, risks, and open decisions.</li>
+        <li><strong>Announcement copy</strong> drafted from the brief and approved proof.</li>
+        <li><strong>Messaging audit</strong> with the five-point scorecard and fixed lines.</li>
+        <li><strong>Readiness checklist</strong> with status, owner, and due date for every item.</li>
+      </ol>
+      <p class="muted" style="margin-top:14px">
+        Human checkpoints: approve the positioning before the brief, then approve the copy before publish.
+      </p>
+    </aside>
+  </div>
+
+  <section id="result" class="panel play-result" hidden>
+    <div class="result-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom:4px">Prompt pack ready</p>
+        <h2 style="margin:0">Paste this into your agent</h2>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn btn-primary" type="button" id="copy-prompt">Copy prompt</button>
+        <button class="btn" type="button" id="download-prompt">Download .md</button>
+      </div>
+    </div>
+    <p class="muted" id="prompt-meta"></p>
+    <label class="skip-link" for="prompt-output">Generated launch pack prompt</label>
+    <textarea id="prompt-output" class="prompt-output" rows="18" readonly></textarea>
+    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+
+    <div class="next-steps">
+      <h3>Run it now</h3>
+      <p>
+        Paste the prompt into Claude, Codex, Hermes, ChatGPT, or Gemini. No install is needed for this run.
+        The agent will stop twice for your approval.
+      </p>
+      <h3>Install the workflow for repeat use</h3>
+      <div class="btn-row">
+        <a class="btn" href={withBase('/library/launch-in-a-box')}>Workflow page and install tabs</a>
+        <a class="btn" href={withBase('/downloads/launch-in-a-box.zip')} download>Download workflow zip</a>
+        <a class="btn" href={`${GITHUB_BASE}/tree/main/workflows/launch-in-a-box`}>View on GitHub</a>
+      </div>
+      <p class="muted">
+        Skills this workflow chains:
+        <a href={withBase('/library/positioning-canvas')}>Positioning Canvas</a>,
+        <a href={withBase('/library/launch-brief')}>Launch Brief</a>, and
+        <a href={withBase('/library/messaging-house-check')}>Messaging House Check</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>See a finished launch pack</h2>
+    <p class="muted">
+      Fictional example: Harbor Metrics Weekly NRR Digest. This is the shape and depth of the output the workflow returns.
+    </p>
+    <p class="muted">
+      <a href={`${GITHUB_BASE}/blob/main/workflows/launch-in-a-box/examples/output.md`}>View the example on GitHub</a> ·
+      <a href={withBase('/library/launch-in-a-box')}>Open the workflow page</a>
+    </p>
+    <div class="panel example-output prose" set:html={exampleOutput} />
+  </section>
+
+  <script type="application/json" id="play-data" set:html={JSON.stringify(playData).replace(/</g, '\\u003c')}></script>
+  <script>
+    import { buildPrompt } from '../lib/launch-play';
+    const dataEl = document.getElementById('play-data');
+    const form = document.getElementById('launch-pack-form');
+    const errorEl = document.getElementById('play-error');
+    const resultEl = document.getElementById('result');
+    const outputEl = document.getElementById('prompt-output');
+    const metaEl = document.getElementById('prompt-meta');
+    const statusEl = document.getElementById('copy-status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const product = String(formData.get('product') || '').trim();
+      const audience = String(formData.get('audience') || '').trim();
+      const proof = String(formData.get('proof') || '').trim();
+      if (!product || !audience || !proof) {
+        errorEl.hidden = false;
+        resultEl.hidden = true;
+        return;
+      }
+      errorEl.hidden = true;
+      const data = JSON.parse(dataEl.textContent || '{}');
+      const prompt = buildPrompt(data, product, audience, proof);
+      outputEl.value = prompt;
+      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the workflow and 3 skill instructions`;
+      statusEl.textContent = '';
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('copy-prompt').addEventListener('click', async () => {
+      const text = outputEl.value;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          outputEl.focus();
+          outputEl.select();
+          document.execCommand('copy');
+        }
+        statusEl.textContent = 'Copied. Paste it into your agent to start the workflow.';
+      } catch {
+        outputEl.focus();
+        outputEl.select();
+        statusEl.textContent = 'Select the text above and copy it with Cmd/Ctrl+C.';
+      }
+    });
+
+    document.getElementById('download-prompt').addEventListener('click', () => {
+      const blob = new Blob([outputEl.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'launch-in-a-box-prompt.md';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      statusEl.textContent = 'Downloaded launch-in-a-box-prompt.md.';
+    });
+  </script>
+</Base>

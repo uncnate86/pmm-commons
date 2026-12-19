@@ -1,6 +1,8 @@
 # pmm-commons
 
-The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.
+Launch-ready PMM workflows you can run in any agent, fork, and improve in public.
+
+**Run Launch in a Box:** https://uncnate86.github.io/pmm-commons/launch-in-a-box — answer three questions, get a filled prompt pack for Claude, Codex, Hermes, ChatGPT, or Gemini.
 
 Live site: https://uncnate86.github.io/pmm-commons/ · Repo: https://github.com/uncnate86/pmm-commons
 

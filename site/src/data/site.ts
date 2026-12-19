@@ -13,10 +13,10 @@ export function withBase(path: string): string {
 
 export const SITE = {
   name: 'pmm-commons',
-  title: 'pmm-commons: the open workbench for product marketers',
+  title: 'pmm-commons: launch-ready PMM workflows in any agent',
   description:
-    'Tested AI workflows you can fork, run in any agent, and improve in public. Skills, workflows, and stack recipes for product marketers and adjacent roles.',
-  tagline: 'The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.',
+    'Fill three fields and get a filled Launch in a Box prompt pack for Claude, Codex, Hermes, ChatGPT, or Gemini. Open-source skills, workflows, and stack recipes for product marketers, with an example, an eval, and versioning for every item.',
+  tagline: 'Launch-ready PMM workflows you can run in any agent, fork, and improve in public.',
   // Deployed to GitHub Pages at /pmm-commons. Override at build time with SITE_URL.
   url: process.env.SITE_URL || 'https://uncnate86.github.io/pmm-commons',
   github: {

@@ -28,27 +28,27 @@ const newsletterAction = SITE.newsletter.buttondownUsername
 
 <Base>
   <section class="hero">
-    <p class="eyebrow">Open-source workbench for product marketers</p>
-    <h1>Tested AI workflows you can fork, run in any agent, and improve in public.</h1>
+    <p class="eyebrow">Launch in a Box · open-source PMM play</p>
+    <h1>A launch-ready positioning canvas and launch brief in 30 minutes — in the agent you already use.</h1>
     <p class="lede">
-      Skills, workflows, and stack recipes for product marketers and adjacent roles.
-      The GitHub repo is the source of truth; this site browses and installs from it.
+      Fill three fields and get a filled prompt pack for the launch you are working on. Paste it into Claude, Codex,
+      Hermes, ChatGPT, or Gemini. Every workflow is in a public repo, versioned, forkable, and free.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={withBase('/library')}>Browse the library</a>
+      <a class="btn btn-primary" href={withBase('/launch-in-a-box')}>Run Launch in a Box</a>
+      <a class="btn" href={withBase('/library')}>Browse the {items.length}-item library</a>
       <a class="btn" href={withBase('/start')}>Start in 30 minutes</a>
-      <a class="btn" href={withBase('/contribute')}>Contribute a workflow</a>
     </div>
   </section>
 
   <section class="hero-actions" aria-label="Entry paths">
+    <a class="entry-path" href={withBase('/launch-in-a-box')}>
+      <strong>Run the launch play</strong>
+      <span>Three inputs → a filled prompt pack → positioning canvas, launch brief, announcement copy, and readiness checklist.</span>
+    </a>
     <a class="entry-path" href={withBase('/library')}>
       <strong>Browse by job</strong>
       <span>Positioning, competitive intel, launches, win/loss, enablement, content, and more.</span>
-    </a>
-    <a class="entry-path" href={withBase('/library?role=pmm')}>
-      <strong>Browse by role</strong>
-      <span>PMM, PM, enablement, competitive intel, content, developer relations, SE, RevOps, founder.</span>
     </a>
     <a class="entry-path" href={withBase('/contribute')}>
       <strong>Contribute</strong>
