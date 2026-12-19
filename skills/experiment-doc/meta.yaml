@@ -1,0 +1,28 @@
+id: experiment-doc
+type: skill
+title: Experiment Doc
+summary: Turn a growth test idea into a scored experiment brief with sample size, success criteria, and stop rules.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, revops]
+jobs: [measurement-reporting]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Test idea, exact metric, baseline, and expected change
+  - Audience size and weekly traffic per variant
+  - Evidence for the causal mechanism and prior tests
+outputs:
+  - "Rigor score and a decision: approve the brief or reject with fixes"
+  - Experiment brief with sample size, duration, metrics, guardrails, and stop rules
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [pmm-metrics]
+credit: "Adapted from stefanoskarakasis/Product-Marketing-Skills (MIT), copyright Stefanos Karakasis"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

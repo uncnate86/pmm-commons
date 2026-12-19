@@ -1,0 +1,28 @@
+id: partner-marketing
+type: skill
+title: Partner Marketing
+summary: Plan a co-marketing or channel partnership with joint value, claim approvals, assets, and measures.
+version: 1.0.0
+status: graded
+roles: [pmm, devrel, founder]
+jobs: [content-production, gtm-launch]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Partnership type, objective, partner name, and audience
+  - Evidence of audience overlap, mutual value, capability, and contributions
+  - Approved claims from each party, approvers, budget, dates, and constraints
+outputs:
+  - Joint value and narrative brief with claim status for each party
+  - Activation plan, approvals, owners, measurement, risks, and evidence gaps
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

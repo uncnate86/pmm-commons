@@ -1,0 +1,28 @@
+id: market-entry-brief
+type: skill
+title: Market Entry Brief
+summary: Score a new segment or region and return a go, explore, or pass call with sized market and entry risks.
+version: 1.0.0
+status: graded
+roles: [pmm, founder, pm]
+jobs: [gtm-launch, icp-persona]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Current market and the candidate segment, region, or both
+  - Goal, timeline, and what makes entry worth it
+  - Sourced market figures, CRM counts, pricing, and constraints
+outputs:
+  - One-line Go, Explore, or Pass recommendation with sized TAM, SAM, and SOM
+  - Buyer delta, constraints, top entry risks, and validation tests
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

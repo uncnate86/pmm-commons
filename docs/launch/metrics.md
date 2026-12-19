@@ -14,8 +14,8 @@ Targets for the first 90 days after the public launch, and how to measure each o
 
 ## Baseline (recorded 2026-12-19)
 
-- 26 items: 24 skills, 1 workflow, 1 stack (8 seed skills plus 16 skills adapted from open-source repos).
-- All 26 at `graded`, `grader_score: 100`.
+- 30 items: 28 skills, 1 workflow, 1 stack (8 seed skills plus 20 skills adapted from open-source repos).
+- All 30 at `graded`, `grader_score: 100`.
 - 1 contributor handle (`uncnate86`); upstream authors are credited per item in `meta.yaml` and `THIRD_PARTY_NOTICES.md`.
 - GitHub repo is live at https://github.com/uncnate86/pmm-commons (0 stars at setup).
 - 0 newsletter subscribers (Buttondown account not created yet).

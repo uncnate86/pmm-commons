@@ -2,7 +2,7 @@
 
 Status: draft, not published. Repo is live at https://github.com/uncnate86/pmm-commons and the site at https://uncnate86.github.io/pmm-commons/; confirm D4/D6 before posting.
 
-Voice: first person, plain declaratives, no invented scenes. Facts used: Nathan is a product marketer; he uses ChatGPT, Codex, Claude, and Hermes; the repo's first release has 26 items (24 skills, 1 workflow, 1 stack); CI validates and grades pull requests; items carry evidence-backed statuses. Do not add user counts or contributor names until they exist.
+Voice: first person, plain declaratives, no invented scenes. Facts used: Nathan is a product marketer; he uses ChatGPT, Codex, Claude, and Hermes; the repo's first release has 30 items (28 skills, 1 workflow, 1 stack); CI validates and grades pull requests; items carry evidence-backed statuses. Do not add user counts or contributor names until they exist.
 
 ## Post body
 
@@ -18,7 +18,7 @@ It's a GitHub repo where every contribution is a folder of plain files: a skill,
 
 First release:
 
-- 24 skills, including positioning canvas, pricing strategy, customer stories, ICP personas, and launch readiness
+- 28 skills, including positioning canvas, pricing strategy, customer stories, ICP personas, and launch readiness
 - Launch in a Box, a workflow that chains three skills with two human checkpoints
 - A competitive intel stack recipe built on RSS and an agent
 - A static site that browses and installs every item

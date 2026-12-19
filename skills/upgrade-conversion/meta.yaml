@@ -1,0 +1,28 @@
+id: upgrade-conversion
+type: skill
+title: Upgrade Conversion
+summary: Design in-app paywalls, upgrade screens, and feature gates that convert after the user sees value.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, founder]
+jobs: [pricing-packaging]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Upgrade context, plan limits, and approved pricing and packaging
+  - User journey moment, feature, or limit that triggers the prompt
+  - Current conversion data and user feedback when available
+outputs:
+  - Upgrade moment brief with trigger, value proof, screen copy, and escape hatch
+  - Measurement plan, test or rollout plan, and risk notes
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [pricing-strategy]
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

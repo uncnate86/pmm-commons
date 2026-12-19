@@ -54,7 +54,7 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 
 ## Prepopulation from open-source repos (2026-12-19)
 
-Sixteen skills were adapted from MIT-licensed public repos and added under `skills/`, bringing the library to 26 items (24 skills, 1 workflow, 1 stack):
+Twenty skills were adapted from MIT-licensed public repos and added under `skills/`, bringing the library to 30 items (28 skills, 1 workflow, 1 stack):
 
 | Item | Source repo | Upstream copyright | Jobs covered |
 |---|---|---|---|
@@ -74,6 +74,10 @@ Sixteen skills were adapted from MIT-licensed public repos and added under `skil
 | `ai-pmm-reviewer` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | ai-ops, content-production |
 | `category-point-of-view` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | positioning-messaging, content-production |
 | `sales-narrative-deck` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | sales-enablement |
+| `upgrade-conversion` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | pricing-packaging |
+| `market-entry-brief` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | gtm-launch, icp-persona |
+| `partner-marketing` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | content-production, gtm-launch |
+| `experiment-doc` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | measurement-reporting |
 
 Each adapted item was rewritten into the pmm-commons format (meta.yaml, README, examples input/output, eval), scored 100/100 by the static grader, and set to `graded`. Upstream credits and MIT notices live in `THIRD_PARTY_NOTICES.md`.
 
