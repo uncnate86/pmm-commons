@@ -26,11 +26,23 @@ Your board asks for weekly net revenue retention. Starting 2027-02-10, Finance a
 One 140-person SaaS company cut monthly close reporting from nine days to two. `[to verify]` Add a digest-specific customer proof before publish.
 
 ## Messaging audit
-- Reader named: Pass.
-- Problem stated: Pass (board request for weekly NRR).
+**Verdict: Needs fixes.** The copy is scoped and has one action, but the digest-specific proof is missing and the monthly close case study needs its scope label.
+
+### Claim map
+
+| Claim | Proof source or `[to verify]` | Owner | Status |
+|---|---|---|---|
+| Weekly NRR arrives Monday at 7am for Finance and Admin users on Growth and Enterprise plans | Product notes and canvas | PMM | Approved |
+| Built from billing and CRM exports customers already use | Canvas proof | PMM | Approved |
+| Monthly close reporting cut from nine days to two | Public case study; monthly close only | Customer success | Approved, monthly close only |
+| A digest-specific customer result | No source | Customer success | `[to verify]` before publish |
+
+### Scorecard
+- Reader named: Pass (Finance and Admin users on Growth and Enterprise plans).
+- Problem stated: Pass (board asks for weekly NRR).
 - Wedge clear: Pass (finance-owned, from existing exports).
 - Proof present: Weak; only monthly close proof exists.
-- Call to action: Pass (choose recipients).
+- Call to action: Pass ("Choose recipients under Reports > Delivery").
 - Issues fixed: removed "dashboard" framing; replaced "seamless" with named setup inputs; added rollout timing.
 
 ## Readiness checklist
@@ -39,7 +51,7 @@ One 140-person SaaS company cut monthly close reporting from nine days to two. `
 |---|---|---|---|
 | Approved positioning canvas | Pass | PMM lead | 2026-12-19 |
 | Approved launch brief | Pass | PMM lead | 2026-12-19 |
-| Audited announcement copy | Pass | PMM | 2027-02-10 |
+| Audited announcement copy | Open: Needs fixes, approval pending | PMM lead | 2027-02-10 |
 | Digest-specific customer proof | Open | Customer success | 2027-01-22 |
 | Sales enablement briefing | Open | Enablement | 2027-02-03 |
 | Tier packaging decision | Open | Product and PMM | 2027-01-15 |

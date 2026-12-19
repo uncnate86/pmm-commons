@@ -31,4 +31,5 @@ All example data is fictional.
 
 ## Changelog
 
+- 1.1.0 (2026-12-19): Evidence-backed upgrade: approved canvas gate, readback, proof-backed points, readiness handoff, scheduling checks.
 - 1.0.0 (2026-12-19): Initial version.

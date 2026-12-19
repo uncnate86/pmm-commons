@@ -33,4 +33,5 @@ All example data is fictional.
 
 ## Changelog
 
+- 1.1.0 (2026-12-19): Evidence-backed upgrade: required inputs, readback, evidence per field, 3-attribute cap, 35-word statement, risk named, banned words.
 - 1.0.0 (2026-12-19): Initial version.

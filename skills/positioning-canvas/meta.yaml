@@ -2,7 +2,7 @@ id: positioning-canvas
 type: skill
 title: Positioning Canvas
 summary: Turn product and competitor research into a one-page positioning canvas.
-version: 1.0.0
+version: 1.1.0
 status: graded
 roles: [pmm, pm, founder]
 jobs: [positioning-messaging]

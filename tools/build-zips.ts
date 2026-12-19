@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { zipSync, strToU8 } from 'fflate';
 import { parse as parseYaml } from 'yaml';
 import { TYPES, TYPE_DIRS } from '../site/src/content/schema.js';
+import { buildBundleEntries, loadBundles } from './bundles.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(REPO_ROOT, 'site', 'public', 'downloads');
@@ -46,7 +47,15 @@ function main(): void {
       count += 1;
     }
   }
-  console.log(`Generated ${count} zip file${count === 1 ? '' : 's'} in site/public/downloads`);
+  let bundleCount = 0;
+  for (const bundle of loadBundles(REPO_ROOT)) {
+    const entries = buildBundleEntries(REPO_ROOT, bundle);
+    fs.writeFileSync(path.join(OUT_DIR, `${bundle.id}-bundle.zip`), zipSync(entries, { level: 6 }));
+    bundleCount += 1;
+  }
+  console.log(
+    `Generated ${count} zip file${count === 1 ? '' : 's'} and ${bundleCount} bundle zip${bundleCount === 1 ? '' : 's'} in site/public/downloads`
+  );
 }
 
 main();

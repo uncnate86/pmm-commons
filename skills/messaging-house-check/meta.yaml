@@ -2,7 +2,7 @@ id: messaging-house-check
 type: skill
 title: Messaging House Check
 summary: Audit draft messaging against positioning and proof, then rewrite weak lines.
-version: 1.0.0
+version: 1.1.0
 status: graded
 roles: [pmm, content, pm]
 jobs: [positioning-messaging]

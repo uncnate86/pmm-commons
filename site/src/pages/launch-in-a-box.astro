@@ -43,9 +43,29 @@ const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/outp
       The workflow runs seven steps with two human checkpoints and returns one launch pack.
     </p>
     <p class="muted">
-      Workflow v1.0.0 · 7 steps · 2 human checkpoints · runs in Claude, Codex, Hermes, ChatGPT, and Gemini
+      Workflow v1.1.0 · 7 steps · 2 human checkpoints · runs in Claude, Codex, Hermes, ChatGPT, and Gemini
     </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase('/downloads/launch-in-a-box-bundle.zip')} download>Download one-install bundle</a>
+      <a class="btn" href={withBase('/library/launch-in-a-box')}>Open the workflow page</a>
+    </div>
   </header>
+
+  <section class="panel" style="margin-top:8px">
+    <h2 style="margin-top:0">Install once: one zip, one folder</h2>
+    <p>
+      The one-install bundle carries the workflow and all three skill instructions inside one <code>launch-in-a-box/</code> folder.
+      Download it and unzip into your agent's skills folder:
+    </p>
+    <pre class="install-command"><code>unzip launch-in-a-box-bundle.zip -d ~/.claude/skills/</code></pre>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase('/downloads/launch-in-a-box-bundle.zip')} download>Download launch-in-a-box-bundle.zip</a>
+      <a class="btn" href={`${GITHUB_BASE}/tree/main/bundles/launch-in-a-box`}>Bundle source on GitHub</a>
+    </div>
+    <p class="muted">
+      For Codex, Hermes, or another Agent Skills tool, unzip into that agent's skills directory. No install needed to run the prompt pack below.
+    </p>
+  </section>
 
   <div class="play-layout">
     <section class="panel">
@@ -131,8 +151,9 @@ const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/outp
       </p>
       <h3>Install the workflow for repeat use</h3>
       <div class="btn-row">
+        <a class="btn btn-primary" href={withBase('/downloads/launch-in-a-box-bundle.zip')} download>Download one-install bundle</a>
         <a class="btn" href={withBase('/library/launch-in-a-box')}>Workflow page and install tabs</a>
-        <a class="btn" href={withBase('/downloads/launch-in-a-box.zip')} download>Download workflow zip</a>
+        <a class="btn" href={withBase('/downloads/launch-in-a-box.zip')} download>Workflow folder zip</a>
         <a class="btn" href={`${GITHUB_BASE}/tree/main/workflows/launch-in-a-box`}>View on GitHub</a>
       </div>
       <p class="muted">

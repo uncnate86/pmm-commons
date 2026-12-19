@@ -1,6 +1,7 @@
 # Public proof run: Launch in a Box
 
 **Run date:** 2026-12-19
+**Note:** this run used skills v1.0.0, before the evidence upgrade to v1.1.0 later that day. The raw outputs are preserved as run; a rerun against v1.1.0 is the next proof step.
 **Dataset:** fictional Harbor Metrics Weekly NRR Digest, taken from `workflows/launch-in-a-box/examples/input.md`
 **Prompt:** [`prompt.md`](prompt.md) (the same prompt pack the `/launch-in-a-box` page generates, plus a one-paragraph proof-run note)
 **Raw outputs:** [`outputs/claude.md`](outputs/claude.md), [`outputs/codex.md`](outputs/codex.md), [`outputs/hermes.md`](outputs/hermes.md)

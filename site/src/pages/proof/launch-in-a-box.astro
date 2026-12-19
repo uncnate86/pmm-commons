@@ -156,6 +156,7 @@ const outputs = [
       <li><strong>Single reviewer, self-review risk.</strong> Hermes Agent scored the outputs, including its own. Treat scores as a first pass and check the raw outputs against the rubric.</li>
       <li><strong>One run per agent, no retries.</strong> Run-to-run variance is not measured.</li>
       <li><strong>Model confound.</strong> Codex and Hermes used the same model; Claude used a different one. This tests the harness and prompt as much as the model.</li>
+      <li><strong>Skill version.</strong> This run used the v1.0.0 skills, before the evidence upgrade to v1.1.0 on the same day. Raw outputs are preserved as run; a rerun against v1.1.0 is the next step.</li>
     </ul>
     <p class="muted">
       To rerun: open <a href={withBase('/launch-in-a-box')}>Launch in a Box</a>, fill the Harbor Metrics example, prepend the proof-run note from the

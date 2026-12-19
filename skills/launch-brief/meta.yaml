@@ -2,7 +2,7 @@ id: launch-brief
 type: skill
 title: Launch Brief
 summary: Write a launch brief with tier, audience, message, channels, timeline, and risks.
-version: 1.0.0
+version: 1.1.0
 status: graded
 roles: [pmm, pm, enablement]
 jobs: [gtm-launch]
