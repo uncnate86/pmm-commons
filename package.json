@@ -12,6 +12,8 @@
     "grade": "tsx tools/grade.ts",
     "new": "tsx tools/new.ts",
     "zips": "tsx tools/build-zips.ts",
+    "cli": "node cli/bin/pmm-commons.mjs",
+    "metrics": "tsx tools/metrics.ts",
     "build": "npm run zips && astro build && pagefind --site site/dist",
     "dev": "astro dev",
     "preview": "astro preview"

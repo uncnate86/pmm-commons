@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { loadContributors } from '../../lib/content';
+import { loadContributors, loadFoundingContributors } from '../../lib/content';
 
 const contributors = loadContributors();
+const founding = loadFoundingContributors();
+const foundingContributors = contributors.filter((c) => c.founding);
 ---
 
 <Base
@@ -14,8 +16,16 @@ const contributors = loadContributors();
     <h1>Built in public by practitioners</h1>
     <p class="lede">
       Every author listed in an item's <code>meta.yaml</code> appears here. Avatars come from GitHub.
-      Founding contributors are credited here at launch.
     </p>
+    {
+      founding.length > 0 ? (
+        <p class="muted">
+          Founding contributors: {foundingContributors.map((c) => c.name ?? c.github).join(', ')}
+        </p>
+      ) : (
+        <p class="muted">Founding contributors are credited here at launch.</p>
+      )
+    }
   </header>
 
   <div class="grid" style="margin-top:24px">
@@ -30,7 +40,10 @@ const contributors = loadContributors();
                   {contributor.name ?? contributor.github}
                 </a>
               </h3>
-              <p style="margin:2px 0 0">@{contributor.github}</p>
+              <p style="margin:2px 0 0">
+                @{contributor.github}
+                {contributor.founding && <span class="badge" style="margin-left:6px">Founding contributor</span>}
+              </p>
             </div>
           </div>
           <p>

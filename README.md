@@ -55,6 +55,8 @@ Then open a pull request. The PR template lists what reviewers check.
 | `npm run grade -- --all` | Static grader for every item (pass mark 80/100) |
 | `npm run grade -- skills/<id>` | Grade one item with per-criterion notes |
 | `npm run new -- <skill\|workflow\|stack> <id>` | Scaffold a new item from `templates/` |
+| `npm run metrics` | Items, statuses, contributors, and progress against 90-day launch targets |
+| `npm run cli -- add <id> --tool claude` | Run the install CLI from this checkout (needs `--source` before the site is live) |
 | `npm run build` | Generate item zips, build the Astro site, and build the Pagefind index |
 | `npm run dev` | Local dev server for the website |
 | `npm run preview` | Serve the built site locally |
@@ -68,8 +70,20 @@ The Astro site lives in `site/` but builds from the repo root. `npm run build` w
 - Tool install paths live in `site/src/data/tools.yaml`. Repo owner and site constants live in `site/src/data/site.ts` (placeholder owner `uncnate86`, repo `pmm-commons`).
 - Item zips are generated into `site/public/downloads/<id>.zip` during the build.
 - Search is static via Pagefind. Filters on `/library` use a small vanilla script and mirror to query params (`?job=competitive-intel&role=pmm`).
+- `/feed.xml` is an RSS 2.0 feed of public items (drafts and deprecated items excluded).
+- Newsletter signup on `/` posts to the Buttondown embed endpoint (username in `site/src/data/site.ts`).
+- The install CLI lives in `cli/` (`pmm-commons add <id> --tool claude`); it is not published to npm yet.
 
 Deployment is configured for GitHub Pages in `.github/workflows/deploy.yml`. Change hosting (for example Cloudflare Pages) in that file if you pick a different host.
+
+## Launch and community
+
+- `docs/launch/launch-checklist.md`: ordered steps from local repo to public launch, with the items that need Nathan.
+- `docs/launch/linkedin-launch-post.md`, `docs/launch/community-posts.md`: launch and outreach drafts.
+- `docs/launch/monthly-teardown.md`: format and episode 1 plan for the monthly workflow teardown.
+- `docs/launch/metrics.md`: 90-day targets and how to measure them.
+- `site/src/data/founding-contributors.yaml`: handles credited as founding contributors.
+- `tools/setup-github.ts`: enables GitHub Discussions, creates the four categories, and seeds one welcome discussion in each (also runnable as the "setup discussions" workflow).
 
 ## Layout
 
@@ -81,7 +95,9 @@ templates/           starter folders and company-context.md
 skills/              skill items
 workflows/           workflow items
 stacks/              stack recipes
-tools/               validate.ts, grade.ts, new.ts, build-zips.ts, issue-to-pr.ts
+tools/               validate.ts, grade.ts, new.ts, build-zips.ts, issue-to-pr.ts, pr-comment.ts, setup-github.ts, metrics.ts
+cli/                 pmm-commons install CLI (unpublished npm package)
+docs/launch/         launch checklist, post drafts, teardown plan, metrics
 site/                Astro website, content schema, content loader, pages
 ```
 

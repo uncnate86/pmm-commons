@@ -5,13 +5,15 @@ export const SITE = {
   description:
     'Tested AI workflows you can fork, run in any agent, and improve in public. Skills, workflows, and stack recipes for product marketers and adjacent roles.',
   tagline: 'The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.',
+  // Placeholder until D1 (name/domain) is decided. Override at build time with SITE_URL.
+  url: process.env.SITE_URL || 'https://pmm-commons.pages.dev',
   github: {
     owner: 'uncnate86',
     repo: 'pmm-commons',
   },
   newsletter: {
-    // Buttondown embed URL goes here in Phase 4. Empty string shows the placeholder note.
-    action: '',
+    // Buttondown username (the part after buttondown.com/). Placeholder until the account exists.
+    buttondownUsername: 'pmm-commons',
     note: 'Weekly workflow teardown. No spam, unsubscribe anytime.',
   },
 };

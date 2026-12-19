@@ -1,0 +1,55 @@
+name: grade
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Grade changed items
+        run: npx tsx tools/pr-comment.ts --base "origin/${{ github.base_ref }}" --out grade-comment.md
+        env:
+          # Forks never receive repository secrets, so the LLM pass is skipped there.
+          GRADER_API_KEY: ${{ secrets.GRADER_API_KEY }}
+          GRADER_API_URL: ${{ vars.GRADER_API_URL }}
+          GRADER_MODEL: ${{ vars.GRADER_MODEL }}
+
+      - name: Upload grade report
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-comment
+          path: grade-comment.md
+
+      - name: Post or update PR comment
+        # Fork PRs get a read-only token by default; the report is still in the artifact above.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          BODY="$(cat grade-comment.md)"
+          EXISTING_ID=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq '.[] | select(.body | contains("<!-- pmm-commons-grader -->")) | .id' | head -1)
+          if [ -n "$EXISTING_ID" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${EXISTING_ID}" -f body="$BODY"
+          else
+            gh pr comment "$PR_NUMBER" --body "$BODY"
+          fi

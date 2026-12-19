@@ -21,6 +21,9 @@ const featured = (
 ).slice(0, 3);
 const newest = visible.slice(0, 6);
 const contributors = loadContributors();
+const newsletterAction = SITE.newsletter.buttondownUsername
+  ? `https://buttondown.com/api/emails/embed-subscribe/${SITE.newsletter.buttondownUsername}`
+  : '';
 ---
 
 <Base>
@@ -89,14 +92,16 @@ const contributors = loadContributors();
     <h2 style="margin-top:0">Monthly workflow teardown</h2>
     <p class="muted">{SITE.newsletter.note}</p>
     {
-      SITE.newsletter.action ? (
-        <form class="newsletter" action={SITE.newsletter.action} method="post" target="_blank">
+      newsletterAction ? (
+        <form class="newsletter" action={newsletterAction} method="post" target="_blank">
+          <input type="hidden" name="embed" value="1" />
+          <input type="hidden" name="tag" value="website" />
           <label class="skip-link" for="newsletter-email">Email address</label>
           <input id="newsletter-email" type="email" name="email" placeholder="you@company.com" required />
           <button class="btn btn-primary" type="submit">Subscribe</button>
         </form>
       ) : (
-        <p class="muted"><em>Newsletter signup opens in Phase 4 (Buttondown embed).</em></p>
+        <p class="muted"><em>Newsletter signup opens once the Buttondown account is connected.</em></p>
       )
     }
   </section>

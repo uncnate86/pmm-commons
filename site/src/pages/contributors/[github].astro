@@ -31,6 +31,7 @@ const items = loadLibrary().filter((item) =>
           {[contributor.role, contributor.company].filter(Boolean).length > 0 && (
             <> · {[contributor.role, contributor.company].filter(Boolean).join(' · ')}</>
           )}
+          {contributor.founding && <span class="badge" style="margin-left:6px">Founding contributor</span>}
         </p>
       </div>
     </div>

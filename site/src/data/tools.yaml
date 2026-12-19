@@ -23,7 +23,7 @@
 
 - id: generic
   name: CLI
-  heading: CLI (Phase 4)
+  heading: CLI
   install: npx pmm-commons add <id> --tool claude
-  path: Coming in Phase 4
-  note: Planned command; not available yet.
+  path: Installs to ~/.claude/skills/<id>/ (override with --dir)
+  note: Package source lives in cli/. Publish it to npm before using npx outside this repo; until then run node cli/bin/pmm-commons.mjs add <id> --tool claude.

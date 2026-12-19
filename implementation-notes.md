@@ -8,9 +8,9 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - Phase 0: open decisions answered with placeholders (below).
 - Phase 1: built and verified.
 - Phase 2: built and verified.
-- Phase 3: built and verified locally; GitHub Pages deploy and the issue-to-PR workflow cannot run until a remote exists.
-- Phase 4: not started.
-- Phase 5: not started (needs Nathan; blocked on no-remote rule and recruiting).
+- Phase 3: built and verified locally, including a clean-clone build; GitHub Pages deploy and the issue-to-PR workflow cannot run until a remote exists.
+- Phase 4: built and verified locally; PR comment posting, live Discussions creation, and live Buttondown signup need a remote/account and remain unverified.
+- Phase 5: launch assets drafted (checklist, LinkedIn post, community posts, teardown plan, metrics); recruiting, posting, and live Discussions/Pages setup need Nathan.
 
 ## Placeholder answers for open decisions
 
@@ -19,9 +19,9 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 | D1 | Name and domain | `pmm-commons`; domain not registered | Rename repo, package.json name, docs, `site/src/data/site.ts` |
 | D2 | Owner account | Personal `uncnate86` | Transfer repo to an org later (GitHub redirects old URLs) |
 | D3 | Content license | MIT for code; content defaults to `CC-BY-4.0` | Change schema `LICENSES` default and template metas |
-| D4 | Lane and employer boundary | Personal side project; Sinch not named in author lines or seed content; no Sinch-confidential material | Edit author entries and examples before launch |
+| D4 | Lane and employer boundary | Personal side project; Sinch not named in author lines, seed content, or launch drafts; no Sinch-confidential material | Edit author entries and examples before launch |
 | D5 | Adjacent roles at launch | `roles` field supports all roles from day one; messaging PMM-first | Copy on home page and README |
-| D6 | Relationship to agentic-pmm.ai | Not contacted yet; no copied content | Nathan to reach out before launch |
+| D6 | Relationship to agentic-pmm.ai | Not contacted yet; no copied content; not named in launch drafts | Nathan to reach out before launch |
 
 ## Deviations
 
@@ -40,6 +40,13 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - **Extra issue templates and parser script.** Added `submit-skill.yml` (the non-developer submission form), `skill-request.yml`, `bug.yml`, `review.yml`, plus `tools/issue-to-pr.ts` and `.github/workflows/issue-to-pr.yml`. The action triggers when a `submission` issue gets the `accepted` label.
 - **Site URL placeholder** is `https://pmm-commons.pages.dev` in `astro.config.mjs`; override with `SITE_URL` at build time. GitHub links in `site/src/data/site.ts` point to `uncnate86/pmm-commons`, which does not exist yet.
 - **Home page featured items fall back to curated starter skills** when no item is `approved` yet.
+- **`grade.yml` updates one sticky comment (`<!-- pmm-commons-grader -->`) instead of posting a new comment on every push.** Fork pull requests receive a read-only token, so the report is uploaded as a workflow artifact there and the comment step runs only for same-repo PRs.
+- **RSS feed is a static Astro endpoint (`site/src/pages/feed.xml.ts`) generated at build time**, limited to 50 public items (drafts and deprecated excluded), with type/status/job categories. XML builder lives in `site/src/lib/feed.ts` and is unit-tested.
+- **Newsletter uses the Buttondown embed POST endpoint with placeholder username `pmm-commons`.** The form action is derived from `site/src/data/site.ts`; create the Buttondown account or change the username before launch.
+- **Discussions setup is scripted, not run.** `tools/setup-github.ts` plus the manual `setup discussions` workflow enable Discussions, create the four categories, and seed one welcome discussion each. Idempotent: existing categories and welcome discussions are skipped. Only the dry-run plan and unit tests have executed here.
+- **CLI lives in `cli/` as an unpublished package named `pmm-commons`.** It downloads the item zip from the site (or a local downloads folder via `--source`), unzips with fflate, and for chat tools prints the entry body. Not on npm yet; npx works only after Nathan publishes.
+- **Founding contributors are config-driven.** `site/src/data/founding-contributors.yaml` holds handles (empty placeholder); the contributors page adds a "Founding contributor" badge and top-line credit once handles are added.
+- **Launch assets live under `docs/launch/`** and mark Nathan-only steps with **[Nathan]**. No outreach was sent and no public post was published.
 
 ## Phase log
 
@@ -82,7 +89,7 @@ Verified:
 Built:
 - `astro.config.mjs`, `site/src/lib/content.ts` (build-time loader), `site/src/data/site.ts`, `site/src/data/tools.yaml`, `site/src/layouts/Base.astro`, `site/src/styles/global.css`, `site/src/components/ItemCard.astro`.
 - Pages: `/`, `/library`, `/library/[id]`, `/workflows`, `/contributors`, `/contributors/[github]`, `/contribute`, `/quality`, `/start`, `/search`.
-- Install sections per item (Claude, Codex/Hermes, ChatGPT copy-prompt, CLI placeholder), zip download, GitHub view/edit links, changelog, reviews.
+- Install sections per item (Claude, Codex/Hermes, ChatGPT copy-prompt, CLI), zip download, GitHub view/edit links, changelog, reviews.
 - Library filters (type, job, role, tool, status, search text) with query-param mirroring; default hides draft/deprecated; core browse works with JS disabled.
 - Workflow step diagrams from `depends_on`.
 - `tools/build-zips.ts` (fflate) writing `site/public/downloads/<id>.zip`; `npm run build` runs zips → Astro build → Pagefind index.
@@ -90,26 +97,68 @@ Built:
 - `tests/issue-to-pr.test.ts` (4 tests).
 
 Verified:
-- `npm run build` → 19 pages built; Pagefind indexed 19 pages (1,318 words); 10 zips generated.
-- `npm test` → 41 pass, 0 fail.
+- `npm run build` → 19 pages built; Pagefind indexed 19 pages; 10 zips generated.
+- `npm test` → 41 pass, 0 fail (at end of Phase 3).
 - `npm run typecheck` → clean.
 - `npm run validate` → 10 items + 3 templates, no errors.
 - Preview checked in browser: home, `/library?job=competitive-intel` (DOM shows 3 matching cards, others hidden), `/library/positioning-canvas` (install sections, links, download).
-- Clean-clone build: see "Clean-clone verification" below.
+- Clean clone (`git clone` → `npm ci` → `npm run build`): 10 zips generated, 19 pages built, Pagefind indexed 19 pages, validate passed, 41 tests passed.
 
-Not yet verified:
+Not verified:
 - Lighthouse score (no Lighthouse run in this environment).
-- GitHub Actions workflows (no remote yet).
+- Live GitHub Actions runs (no remote).
 - Issue-to-PR action end to end (unit-tested parser and folder creation only).
 
 ### Phase 4: Community loop
 
-Not started.
+Built:
+- `.github/workflows/grade.yml` + `tools/pr-comment.ts`: grades changed item folders on a PR, writes a markdown report, posts or updates one sticky PR comment; fork PRs get the report as a workflow artifact.
+- `site/src/lib/feed.ts`, `site/src/pages/feed.xml.ts`, Base layout RSS discovery link and footer link: static `/feed.xml` of public items.
+- Buttondown embed form on `/` driven by `SITE.newsletter.buttondownUsername` (placeholder `pmm-commons`).
+- `tools/setup-github.ts` + `.github/workflows/setup-github.yml`: enable Discussions, create four categories, seed one welcome discussion each; `--dry-run` support.
+- `cli/` package (`pmm-commons` bin): `add <id> --tool claude|codex|hermes|chatgpt|gemini|generic`, `--dir`, `--source`, `--force`; CLI details updated in `site/src/data/tools.yaml` and item pages.
+- `site/src/data/founding-contributors.yaml` and "Founding contributor" badges on contributors pages.
+- Tests: `tests/pr-comment.test.ts`, `tests/feed.test.ts`, `tests/setup-github.test.ts`.
+
+Verified:
+- `npm test` → 51 pass, 0 fail.
+- `npm run typecheck` → clean.
+- `npm run validate` → 10 items + 3 templates, no errors.
+- `npm run build` → 19 pages, Pagefind indexed 19 pages, 10 zips; `/feed.xml` parses with Python XML parser (10 items, valid links/guid/pubDate).
+- `tools/pr-comment.ts --dirs skills/positioning-canvas,README.md --no-llm` → writes report with 100/100 score and per-check rows.
+- CLI tested locally against `site/public/downloads`: `add positioning-canvas --tool claude --dir <scratch>` installed 6 files; `--tool chatgpt` printed the prompt body; invalid id exits 1 with readable error.
+- `tools/setup-github.ts --dry-run` → prints enable + 4 categories + 4 welcome discussions.
+- Home page HTML contains the Buttondown embed action and `/feed.xml` link.
+
+Not verified:
+- Posting a real PR comment on GitHub and the sticky-comment update path (needs a remote PR).
+- Live Discussions setup (needs a remote repo with Discussions write token).
+- Live Buttondown subscription (account does not exist; username is a placeholder).
+- Publishing `pmm-commons` to npm so bare `npx pmm-commons` works.
+- Lighthouse.
 
 ### Phase 5: Launch
 
-Not started (needs Nathan; also blocked on no-remote rule).
+Built (drafts and tooling; nothing sent or published):
+- `docs/launch/launch-checklist.md`: ordered pre-launch, remote verification, founding contributor, launch day, and 90-day steps; Nathan-only items marked.
+- `docs/launch/linkedin-launch-post.md`: launch post draft in Nathan's voice (1,599 characters, 65-character hook, links in first comment, no URLs in body), grounded in the repo's real first-release contents and Nathan's verified tool history.
+- `docs/launch/community-posts.md`: PMA community post, short Slack posts for product marketing and competitive intel/RevOps rooms, founding contributor DM/email invite, follow-up steps.
+- `docs/launch/monthly-teardown.md`: cadence, episode 1 plan (Launch in a Box), run of show, before/after checklists, written outline, first three episode candidates.
+- `docs/launch/metrics.md` and `tools/metrics.ts` (+ `tests/metrics.test.ts`): baseline metrics at build time, `npm run metrics`, optional `--stars` via `gh api`, 90-day targets.
+- `site/src/data/founding-contributors.yaml` ready to credit founding contributors on `/contributors`.
+
+Verified:
+- `npm run metrics` → 10 items (8 skill, 1 workflow, 1 stack), 10 graded, 0 approved, 1 contributor; star and subscriber counts correctly reported as unmeasured/unavailable.
+- LinkedIn draft body measured: 1,599 characters, hook 65 characters, no URL in body.
+- `npm test` → 51 pass, 0 fail (after `tests/metrics.test.ts`).
+
+Not done (needs Nathan):
+- Recruiting 5–10 founding contributors (message drafted, not sent).
+- Publishing the LinkedIn post and PMA/Slack posts.
+- Creating the GitHub repo/org, pushing, enabling Pages, running the Discussions setup workflow, creating the Buttondown account, publishing the CLI.
+- Booking or recording the first monthly teardown.
+- Success metrics are targets only; no post-launch numbers exist.
 
 ## Clean-clone verification
 
-(Recorded after the Phase 3 commit; see next section update if absent.)
+Cloned the local repo into `~/.hermes/cache/scratch/pmm-clean-clone`, ran `npm ci`, `npm run build`, `npm run validate`, `npm test`: 10 zips, 19 pages, Pagefind indexed 19 pages, validation clean, 41 tests passed.

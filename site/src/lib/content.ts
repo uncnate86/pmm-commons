@@ -57,6 +57,7 @@ export interface Contributor {
   role?: string;
   company?: string;
   avatar: string;
+  founding: boolean;
   items: { id: string; title: string; type: ItemType; summary: string }[];
 }
 
@@ -170,7 +171,18 @@ export function loadTools(): ToolInfo[] {
   return Array.isArray(raw) ? raw : [];
 }
 
+export function loadFoundingContributors(): string[] {
+  const file = path.join(REPO_ROOT, 'site', 'src', 'data', 'founding-contributors.yaml');
+  if (!fs.existsSync(file)) return [];
+  const raw = parseYaml(readText(file)) as { handles?: unknown } | null;
+  if (!raw || !Array.isArray(raw.handles)) return [];
+  return raw.handles
+    .filter((handle): handle is string => typeof handle === 'string')
+    .map((handle) => handle.toLowerCase());
+}
+
 export function loadContributors(): Contributor[] {
+  const founding = new Set(loadFoundingContributors());
   const byHandle = new Map<string, Contributor>();
   for (const item of loadLibrary()) {
     for (const author of item.authors) {
@@ -181,6 +193,7 @@ export function loadContributors(): Contributor[] {
         role: author.role,
         company: author.company,
         avatar: `https://github.com/${author.github}.png?size=160`,
+        founding: founding.has(github),
         items: [],
       };
       if (!existing.name && author.name) existing.name = author.name;
