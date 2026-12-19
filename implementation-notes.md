@@ -10,14 +10,14 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - Phase 2: built and verified.
 - Phase 3: built and verified locally, including a clean-clone build; GitHub Pages deploy and the issue-to-PR workflow cannot run until a remote exists.
 - Phase 4: built and verified locally; PR comment posting, live Discussions creation, and live Buttondown signup need a remote/account and remain unverified.
-- Phase 5: launch assets drafted (checklist, LinkedIn post, community posts, teardown plan, metrics); recruiting, posting, and live Discussions/Pages setup need Nathan.
+- Phase 5: launch assets drafted (checklist, LinkedIn post, community posts, teardown plan, metrics); repo pushed public, GitHub Pages deployed, Discussions enabled with a General welcome post, PR grader comment verified on a test PR. Remaining: four Discussions categories (manual UI), Buttondown, CLI publish, founding-contributor recruiting, public posts.
 
 ## Placeholder answers for open decisions
 
 | ID | Decision | Placeholder | How to change |
 |---|---|---|---|
-| D1 | Name and domain | `pmm-commons`; domain not registered | Rename repo, package.json name, docs, `site/src/data/site.ts` |
-| D2 | Owner account | Personal `uncnate86` | Transfer repo to an org later (GitHub redirects old URLs) |
+| D1 | Name and domain | `pmm-commons`; repo live under that name; no custom domain | Register a domain and set `SITE_ORIGIN`/`SITE_URL`/`BASE_PATH` in `deploy.yml`, or rename the repo |
+| D2 | Owner account | Personal `uncnate86` (live) | Transfer repo to an org later (GitHub redirects old URLs) |
 | D3 | Content license | MIT for code; content defaults to `CC-BY-4.0` | Change schema `LICENSES` default and template metas |
 | D4 | Lane and employer boundary | Personal side project; Sinch not named in author lines, seed content, or launch drafts; no Sinch-confidential material | Edit author entries and examples before launch |
 | D5 | Adjacent roles at launch | `roles` field supports all roles from day one; messaging PMM-first | Copy on home page and README |
@@ -47,6 +47,17 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 - **CLI lives in `cli/` as an unpublished package named `pmm-commons`.** It downloads the item zip from the site (or a local downloads folder via `--source`), unzips with fflate, and for chat tools prints the entry body. Not on npm yet; npx works only after Nathan publishes.
 - **Founding contributors are config-driven.** `site/src/data/founding-contributors.yaml` holds handles (empty placeholder); the contributors page adds a "Founding contributor" badge and top-line credit once handles are added.
 - **Launch assets live under `docs/launch/`** and mark Nathan-only steps with **[Nathan]**. No outreach was sent and no public post was published.
+- **GitHub Pages project site is served under `/pmm-commons/`.** `astro.config.mjs` takes `BASE_PATH` (default `/`) and `SITE_ORIGIN`; `SITE_URL` drives feed links; `site/src/data/site.ts` exposes `withBase()` used by every internal link, zip URL, feed link, and Pagefind path. `deploy.yml` sets `SITE_ORIGIN=https://uncnate86.github.io`, `SITE_URL=https://uncnate86.github.io/pmm-commons`, `BASE_PATH=/pmm-commons/`.
+- **Discussion categories cannot be created through GitHub's public API.** `createDiscussionCategory` is not in the GraphQL Mutation type. `tools/setup-github.ts` now enables Discussions via REST, reports the four categories that need manual creation in the UI, seeds welcome discussions only for categories that exist, and creates one `General` welcome discussion so Discussions is not empty. After the categories exist, rerun the script to seed their welcome threads.
+- **GitHub Actions versions bumped to current majors** (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) to clear the Node 20 deprecation annotations.
+
+## Repo setup (live)
+
+- Repo: https://github.com/uncnate86/pmm-commons (public, default branch `main`, topics: product-marketing, ai-agents, agent-skills, workflows, competitive-intelligence, launch; homepage points at the Pages site).
+- Site: https://uncnate86.github.io/pmm-commons/ — GitHub Pages with Source = GitHub Actions. Verified 200 on `/`, `/library`, `/library/positioning-canvas`, `/feed.xml`, `/downloads/positioning-canvas.zip`, `/pagefind/pagefind-ui.js`, `/search/`.
+- Discussions: enabled; welcome discussion seeded in General (https://github.com/uncnate86/pmm-commons/discussions/1). Four planned categories still need manual creation in the Discussions UI, then rerun `tools/setup-github.ts`.
+- PR grading verified on throwaway PR #2 (`grade` and `validate` both SUCCESS; sticky grader comment posted with `positioning-canvas 100/100`); PR closed and branch deleted.
+- Remaining Nathan steps: see `docs/launch/launch-checklist.md` sections A and C–D (categories, Buttondown, CLI publish, D3/D4/D5/D6 review, founding contributors, public posts).
 
 ## Phase log
 

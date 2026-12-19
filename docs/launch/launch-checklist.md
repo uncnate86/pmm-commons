@@ -1,25 +1,26 @@
 # Launch checklist
 
-Ordered steps to take the repo from local-only to public. Items marked **[Nathan]** need his account, approval, or judgment. Nothing in this repo has been pushed or published yet.
+Ordered steps to take the repo from local-only to public. Items marked **[Nathan]** need his account, approval, or judgment. The repo and site are live; remaining steps are marked below.
 
-## A. Decisions and accounts (before any public link)
+## A. Decisions and accounts
 
-- [ ] **[Nathan]** Answer D1–D6 in `implementation-notes.md`: name/domain, owner account/org, content license, employer boundary, adjacent roles at launch, agentic-pmm.ai relationship.
-- [ ] **[Nathan]** Register the domain if D1 changes from the placeholder; update `astro.config.mjs` / `SITE_URL` and `site/src/data/site.ts`.
-- [ ] **[Nathan]** Create the GitHub repo (or org) and push `main`. Update `site/src/data/site.ts` (`github.owner`, `github.repo`) and `GITHUB_BASE` links in `GOVERNANCE.md`, `CONTRIBUTING.md`, issue templates, and `docs/launch/*` if the owner/repo differs from `uncnate86/pmm-commons`.
-- [ ] **[Nathan]** Enable GitHub Pages with Source = GitHub Actions. The `deploy.yml` workflow builds and deploys `site/dist`.
-- [ ] **[Nathan]** Run the "setup discussions" workflow (`.github/workflows/setup-github.yml`) once. It enables Discussions, creates "Show your workflow", "Skill requests", "Tool setups", and "Office hours", and seeds one welcome discussion in each. Local dry run: `npx tsx tools/setup-github.ts --dry-run`.
-- [ ] **[Nathan]** Create the Buttondown account. Put the username in `site/src/data/site.ts` (`newsletter.buttondownUsername`); the form posts to Buttondown's embed endpoint.
+- [x] Repo created and `main` pushed: https://github.com/uncnate86/pmm-commons (public, personal account `uncnate86`, name `pmm-commons`). D1/D2 now live.
+- [x] GitHub Pages enabled with Source = GitHub Actions and deployed: https://uncnate86.github.io/pmm-commons/ (site builds with `SITE_URL=https://uncnate86.github.io/pmm-commons`, `SITE_ORIGIN=https://uncnate86.github.io`, `BASE_PATH=/pmm-commons/` in `deploy.yml`).
+- [x] GitHub Discussions enabled; one welcome discussion exists in General: https://github.com/uncnate86/pmm-commons/discussions/1
+- [ ] **[Nathan]** Create the four Discussions categories in the GitHub UI (Discussions tab → edit categories pencil icon), exact names: "Show your workflow", "Skill requests", "Tool setups", "Office hours". GitHub has no API for category creation. Then rerun `GH_TOKEN=$(gh auth token) npx tsx tools/setup-github.ts --repo uncnate86/pmm-commons` (or the "setup discussions" workflow) to seed one welcome discussion in each.
+- [ ] **[Nathan]** Review D3/D4/D5/D6 in `implementation-notes.md`: content license (placeholder CC BY 4.0), employer boundary, adjacent roles at launch, agentic-pmm.ai relationship. D4 currently: no Sinch names in the repo, seed content, or launch drafts.
+- [ ] **[Nathan]** Register a domain if D1 changes from the placeholder. If a custom domain replaces GitHub Pages, set `SITE_ORIGIN`, `SITE_URL`, and clear `BASE_PATH` in `deploy.yml` (base `/`).
+- [ ] **[Nathan]** Create the Buttondown account. Put the username in `site/src/data/site.ts` (`newsletter.buttondownUsername`); the form posts to Buttondown's embed endpoint. Current value `pmm-commons` is a placeholder.
 - [ ] **[Nathan]** Optional: publish the CLI. See `cli/README.md` (npm name check, `npm pack --dry-run`, `npm publish --access public`).
 - [ ] **[Nathan]** Optional: add `GRADER_API_KEY` as a repo secret to turn on the LLM safety veto in `grade.yml`. Without it the static grader still runs; forked PRs never receive the secret.
 
 ## B. Verify on the remote
 
-- [ ] The `validate` workflow passes on `main` (typecheck, unit tests, item validation, link check).
-- [ ] The `deploy` workflow deploys the site; open the Pages URL and check `/`, `/library`, an item page, `/workflows`, `/contributors`, `/quality`, `/start`, `/search`, and `/feed.xml`.
-- [ ] Open a test PR that edits one seed item slightly. Confirm the `grade` workflow posts one grader comment and updates it on later pushes instead of adding a second comment. (Same-repo PRs get the comment; fork PRs get the report as a workflow artifact only.)
-- [ ] Confirm one Discussion exists in each of the four categories.
-- [ ] Add the site and repo URLs to `docs/launch/linkedin-launch-post.md` and `docs/launch/community-posts.md`.
+- [x] The `validate` workflow passes on `main` (typecheck, unit tests, item validation, link check).
+- [x] The `deploy` workflow deploys the site. Live checks: `/`, `/library`, `/library/positioning-canvas`, `/workflows`, `/contributors`, `/quality`, `/start`, `/search`, `/feed.xml`, `/downloads/positioning-canvas.zip`, and `/pagefind/pagefind-ui.js` all return 200; library filter and Pagefind UI load in a browser.
+- [x] Test PR #2 edited `skills/positioning-canvas/README.md`: `validate` and `grade` both passed and the grader posted a sticky comment (`positioning-canvas 100/100`, per-check rows). PR closed without merging and branch deleted. Fork PRs still get the report as a workflow artifact only.
+- [ ] One Discussion exists in each of the four categories (blocked on the manual category step in A).
+- [x] Launch and outreach drafts updated with live repo and site URLs.
 
 ## C. Founding contributors
 

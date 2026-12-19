@@ -1,6 +1,6 @@
 # LinkedIn launch post (draft for Nathan)
 
-Status: draft, not published. Placeholder links (repo and domain) go in the first comment once D1 and D2 are settled and the repo is live.
+Status: draft, not published. Repo is live at https://github.com/uncnate86/pmm-commons and the site at https://uncnate86.github.io/pmm-commons/; confirm D4/D6 before posting.
 
 Voice: first person, plain declaratives, no invented scenes. Facts used: Nathan is a product marketer; he uses ChatGPT, Codex, Claude, and Hermes; the repo's first release has 10 items (8 skills, 1 workflow, 1 stack); CI validates and grades pull requests; items carry evidence-backed statuses. Do not add user counts or contributor names until they exist.
 
@@ -30,15 +30,14 @@ I'm looking for five to ten founding contributors before launch. If you're a PMM
 
 Try the starter set, open an issue, or tell me which job it should cover next. Links are in the first comment.
 
-## First comment (placeholder links)
+## First comment
 
 Repo: https://github.com/uncnate86/pmm-commons
-Site: https://pmm-commons.pages.dev
-Start here: https://pmm-commons.pages.dev/start
+Site: https://uncnate86.github.io/pmm-commons/
+Start here: https://uncnate86.github.io/pmm-commons/start
 
 ## Notes before posting
 
-- Confirm D1/D2/D4/D6 in `implementation-notes.md` (name, owner account, employer boundary, agentic-pmm.ai stance).
-- Replace placeholder links with the real repo and domain.
-- Keep links out of the post body; put them in the first comment.
+- Confirm D3/D4/D6 in `implementation-notes.md` (content license, employer boundary, agentic-pmm.ai stance).
+- Keep links out of the post body; they are in the first comment above.
 - Character count of the post body is recorded in `docs/launch/metrics.md` after the final edit.

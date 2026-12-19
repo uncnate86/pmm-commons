@@ -1,6 +1,6 @@
 # Community posts and contributor outreach (drafts for Nathan)
 
-None of these are sent. Edit to match the room before posting. All point at the repo and site, so replace placeholders first (`uncnate86/pmm-commons`, `https://pmm-commons.pages.dev`).
+None of these are sent. Edit to match the room before posting. Live links: repo https://github.com/uncnate86/pmm-commons and site https://uncnate86.github.io/pmm-commons/.
 
 ## Product Marketing Alliance (PMA) community post
 

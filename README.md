@@ -2,6 +2,8 @@
 
 The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.
 
+Live site: https://uncnate86.github.io/pmm-commons/ · Repo: https://github.com/uncnate86/pmm-commons
+
 Every contribution is a folder of plain files in this repo. A build step turns those folders into the website, and CI checks every pull request. No database, no login, no backend.
 
 ## What lives here
@@ -83,7 +85,7 @@ Deployment is configured for GitHub Pages in `.github/workflows/deploy.yml`. Cha
 - `docs/launch/monthly-teardown.md`: format and episode 1 plan for the monthly workflow teardown.
 - `docs/launch/metrics.md`: 90-day targets and how to measure them.
 - `site/src/data/founding-contributors.yaml`: handles credited as founding contributors.
-- `tools/setup-github.ts`: enables GitHub Discussions, creates the four categories, and seeds one welcome discussion in each (also runnable as the "setup discussions" workflow).
+- `tools/setup-github.ts`: enables GitHub Discussions and seeds welcome discussions for the four categories once a maintainer creates them in the UI (GitHub has no API for creating categories); also runnable as the "setup discussions" workflow.
 
 ## Layout
 
