@@ -99,6 +99,7 @@ export function buildItemFromIssue(
   if (!authorGithub) {
     throw new Error('Author GitHub handle is required');
   }
+  const authorLinkedin = (fields['Author LinkedIn URL (optional)'] ?? '').trim();
 
   const licenseRaw = (fields['License'] ?? '').trim();
   const license = (LICENSES as readonly string[]).includes(licenseRaw) ? licenseRaw : 'CC-BY-4.0';
@@ -117,7 +118,7 @@ export function buildItemFromIssue(
     inputs: toLines(fields['Inputs']),
     outputs: toLines(fields['Outputs']),
     context_file: (fields['Context file'] ?? '').trim() === 'true',
-    authors: [{ github: authorGithub }],
+    authors: [{ github: authorGithub, ...(authorLinkedin ? { linkedin: authorLinkedin } : {}) }],
     depends_on: [],
     license,
     created: date,

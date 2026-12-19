@@ -85,6 +85,10 @@ Check that three options are returned and no metrics are invented.
 
 octocat
 
+### Author LinkedIn URL (optional)
+
+https://www.linkedin.com/in/octocat/
+
 ### License
 
 CC-BY-4.0
@@ -110,6 +114,7 @@ test('parseIssueForm maps headings to fields', () => {
   assert.equal(fields['Type'], 'skill');
   assert.equal(fields['Item id'], 'issue-skill');
   assert.match(fields['Entry file content'], /When to use this/);
+  assert.equal(fields['Author LinkedIn URL (optional)'], 'https://www.linkedin.com/in/octocat/');
   assert.equal(fields['License'], 'CC-BY-4.0');
 });
 
@@ -122,6 +127,8 @@ test('buildItemFromIssue creates a valid item folder', (t) => {
 
   const entry = fs.readFileSync(path.join(root, result.relDir, 'SKILL.md'), 'utf8');
   assert.match(entry, /^---\nname: issue-skill\ndescription:/);
+  const meta = fs.readFileSync(path.join(root, result.relDir, 'meta.yaml'), 'utf8');
+  assert.match(meta, /linkedin: https:\/\/www\.linkedin\.com\/in\/octocat\//);
 
   const validation = validateRepo(root);
   assert.deepEqual(validation.issues, []);

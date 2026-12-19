@@ -683,6 +683,22 @@ details.example summary {
   border-radius: 50%;
 }
 
+.contributor-chip a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contributor-chip a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.contributor-chip a.linkedin-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
 /* Newsletter */
 .newsletter {
   display: flex;

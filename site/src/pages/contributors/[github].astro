@@ -28,7 +28,15 @@ const items = loadLibrary().filter((item) =>
         <p class="eyebrow" style="margin-bottom:4px">Contributor</p>
         <h1 style="margin:0">{contributor.name ?? contributor.github}</h1>
         <p class="muted" style="margin:4px 0 0">
-          <a href={`https://github.com/${contributor.github}`}>@{contributor.github}</a>
+          <a href={`https://github.com/${contributor.github}`} target="_blank" rel="noopener">@{contributor.github}</a>
+          {contributor.linkedin && (
+            <>
+              {' · '}
+              <a href={contributor.linkedin} target="_blank" rel="noopener me" aria-label={`${contributor.name ?? contributor.github} on LinkedIn`}>
+                LinkedIn ↗
+              </a>
+            </>
+          )}
           {[contributor.role, contributor.company].filter(Boolean).length > 0 && (
             <> · {[contributor.role, contributor.company].filter(Boolean).join(' · ')}</>
           )}

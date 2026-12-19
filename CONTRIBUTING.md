@@ -25,7 +25,7 @@ Every item is a folder of plain files. You do not need to touch the website code
 
    Pass `workflow` or `stack` instead of `skill` for the other types. The folder name becomes the item `id`; it must be kebab-case and unique across the repo.
 
-4. Fill in `meta.yaml` (every field is documented in the schema at `site/src/content/schema.ts`).
+4. Fill in `meta.yaml` (every field is documented in the schema at `site/src/content/schema.ts`). Add your LinkedIn profile URL to `authors[].linkedin` if you want it shown next to your name on item and contributor pages.
 5. Write the entry file (`SKILL.md`, `WORKFLOW.md`, or `STACK.md`). Rules:
    - Say when to use the item and when not to.
    - List inputs and outputs.

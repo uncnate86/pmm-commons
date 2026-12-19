@@ -19,6 +19,7 @@ context_file: true
 authors:
   - github: uncnate86
     name: Nathan Neely
+    linkedin: https://www.linkedin.com/in/nathan-neely/
     role: Product Marketing Manager
 depends_on: []
 credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"

@@ -66,11 +66,18 @@ const dateString = z.preprocess(
   z.string().regex(DATE_RE, 'must be a date in YYYY-MM-DD form')
 );
 
+export const LINKEDIN_RE =
+  /^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/(?:in|company)\/[A-Za-z0-9._%\-]+\/?$/;
+
 export const authorSchema = z.object({
   github: z.string().min(1, 'must be a GitHub handle'),
   name: z.string().min(1).optional(),
   role: z.string().min(1).optional(),
   company: z.string().min(1).optional(),
+  linkedin: z
+    .string()
+    .regex(LINKEDIN_RE, 'must be a LinkedIn URL like https://www.linkedin.com/in/your-handle/')
+    .optional(),
 });
 
 export const reviewSchema = z.object({

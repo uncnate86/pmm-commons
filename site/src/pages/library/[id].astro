@@ -29,10 +29,17 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
     <div class="contributor-row" style="margin-top:14px">
       {
         item.authors.map((author) => (
-          <a class="contributor-chip" href={withBase(`/contributors/${author.github.toLowerCase()}`)}>
+          <span class="contributor-chip">
             <img src={`https://github.com/${author.github}.png?size=64`} alt="" width="28" height="28" loading="lazy" />
-            <span>{author.name ?? author.github}</span>
-          </a>
+            <a href={withBase(`/contributors/${author.github.toLowerCase()}`)}>
+              {author.name ?? author.github}
+            </a>
+            {author.linkedin && (
+              <a class="linkedin-link" href={author.linkedin} target="_blank" rel="noopener me" aria-label={`${author.name ?? author.github} on LinkedIn`}>
+                LinkedIn ↗
+              </a>
+            )}
+          </span>
         ))
       }
     </div>

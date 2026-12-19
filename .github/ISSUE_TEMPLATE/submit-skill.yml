@@ -133,6 +133,12 @@ body:
       placeholder: your-handle
     validations:
       required: true
+  - type: input
+    id: linkedin-url
+    attributes:
+      label: Author LinkedIn URL (optional)
+      description: "Profile URL shown next to your name on item and contributor pages."
+      placeholder: https://www.linkedin.com/in/your-handle/
   - type: dropdown
     id: license
     attributes:

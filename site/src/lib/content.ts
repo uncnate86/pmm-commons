@@ -56,6 +56,7 @@ export interface Contributor {
   name?: string;
   role?: string;
   company?: string;
+  linkedin?: string;
   avatar: string;
   founding: boolean;
   items: { id: string; title: string; type: ItemType; summary: string }[];
@@ -192,6 +193,7 @@ export function loadContributors(): Contributor[] {
         name: author.name,
         role: author.role,
         company: author.company,
+        linkedin: author.linkedin,
         avatar: `https://github.com/${author.github}.png?size=160`,
         founding: founding.has(github),
         items: [],
@@ -199,6 +201,7 @@ export function loadContributors(): Contributor[] {
       if (!existing.name && author.name) existing.name = author.name;
       if (!existing.role && author.role) existing.role = author.role;
       if (!existing.company && author.company) existing.company = author.company;
+      if (!existing.linkedin && author.linkedin) existing.linkedin = author.linkedin;
       if (!existing.items.some((i) => i.id === item.id)) {
         existing.items.push({
           id: item.id,

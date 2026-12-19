@@ -42,7 +42,15 @@ const foundingContributors = contributors.filter((c) => c.founding);
                 </a>
               </h3>
               <p style="margin:2px 0 0">
-                @{contributor.github}
+                <a href={`https://github.com/${contributor.github}`} target="_blank" rel="noopener">@{contributor.github}</a>
+                {contributor.linkedin && (
+                  <>
+                    {' · '}
+                    <a href={contributor.linkedin} target="_blank" rel="noopener me" aria-label={`${contributor.name ?? contributor.github} on LinkedIn`}>
+                      LinkedIn ↗
+                    </a>
+                  </>
+                )}
                 {contributor.founding && <span class="badge" style="margin-left:6px">Founding contributor</span>}
               </p>
             </div>

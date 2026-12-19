@@ -127,6 +127,20 @@ test('a valid item passes', (t) => {
   expectClean(validateRepo(root));
 });
 
+test('author linkedin URL is optional and must be a LinkedIn profile URL', (t) => {
+  const good = makeRepo(t);
+  writeItem(good, {
+    meta: { authors: [{ github: 'alice', name: 'Alice', linkedin: 'https://www.linkedin.com/in/alice/' }] },
+  });
+  expectClean(validateRepo(good));
+
+  const bad = makeRepo(t);
+  writeItem(bad, {
+    meta: { authors: [{ github: 'alice', name: 'Alice', linkedin: 'https://example.com/alice' }] },
+  });
+  expectIssue(validateRepo(bad), /authors\.0\.linkedin:/);
+});
+
 test('missing required field fails with the field name', (t) => {
   const root = makeRepo(t);
   writeItem(root, { meta: { title: undefined } });
