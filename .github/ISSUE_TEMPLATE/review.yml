@@ -1,0 +1,48 @@
+name: Peer review
+description: Log that you ran an item on a real case. Reviewers listed in REVIEWERS.yaml can log a verdict in meta.yaml.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item id
+      placeholder: positioning-canvas
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer GitHub handle
+      description: Must be listed under reviewers in REVIEWERS.yaml.
+      placeholder: your-handle
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - pass
+        - fail
+    validations:
+      required: true
+  - type: textarea
+    id: how-run
+    attributes:
+      label: How you ran it
+      description: Describe the real case and the agent you used. Do not include customer names or private data.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What worked, what failed, and what should change.
+    validations:
+      required: true
+  - type: input
+    id: notes-url
+    attributes:
+      label: Link to public notes
+      description: Optional. Link to a public write-up of the review.

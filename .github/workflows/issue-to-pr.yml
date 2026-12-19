@@ -1,0 +1,50 @@
+name: issue to pull request
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  convert:
+    if: github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Create item from issue form
+        run: npx tsx tools/issue-to-pr.ts --event "$GITHUB_EVENT_PATH" --root .
+
+      - name: Validate the new item
+        run: npm run validate
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "pmm-commons bot"
+          git config user.email "actions@users.noreply.github.com"
+          BRANCH="submission/issue-${ISSUE_NUMBER}"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "Add item from issue #${ISSUE_NUMBER}"
+          git push origin "HEAD:$BRANCH"
+          gh pr create \
+            --head "$BRANCH" \
+            --base main \
+            --title "Add item from issue #${ISSUE_NUMBER}" \
+            --body "Automated pull request from submission issue #${ISSUE_NUMBER}." \
+            --label submission
+          gh issue comment "$ISSUE_NUMBER" --body "Pull request opened from this submission."

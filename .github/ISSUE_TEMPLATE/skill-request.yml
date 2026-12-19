@@ -1,0 +1,46 @@
+name: Skill or workflow request
+description: Ask for a skill, workflow, or stack recipe you wish existed.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What should it be?
+      options:
+        - skill
+        - workflow
+        - stack
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job to be done
+      description: "Pick from taxonomy.yaml. Example: competitive-intel, gtm-launch, measurement-reporting"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: "What do you do today, and where does it break?"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs you have
+      placeholder: |
+        - Competitor pricing page
+        - Last quarter's win/loss notes
+  - type: textarea
+    id: output
+    attributes:
+      label: Output you want
+      placeholder: "A one-page brief with dated evidence and three actions."
+  - type: textarea
+    id: tools
+    attributes:
+      label: Agents or tools you use
+      placeholder: "Claude, Codex, Hermes, ChatGPT, Gemini"

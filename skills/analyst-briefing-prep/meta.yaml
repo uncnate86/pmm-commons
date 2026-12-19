@@ -1,0 +1,27 @@
+id: analyst-briefing-prep
+type: skill
+title: Analyst Briefing Prep
+summary: Prepare an analyst briefing pack with narrative, demo plan, proof, and likely questions.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, founder]
+jobs: [analyst-relations, positioning-messaging]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Analyst or firm name and briefing date (public info only)
+  - Briefing topic and recent product news
+  - Positioning canvas and available proof points
+outputs:
+  - Briefing prep document in markdown
+  - Questions to prepare and follow-up list
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [positioning-canvas]
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

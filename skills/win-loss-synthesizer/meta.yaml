@@ -1,0 +1,27 @@
+id: win-loss-synthesizer
+type: skill
+title: Win/Loss Interview Synthesizer
+summary: Synthesize win/loss interview notes into patterns, quotes, and actions.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, ci, revops]
+jobs: [customer-research]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Five or more anonymized win/loss interview notes
+  - Deal outcome for each (won or lost)
+  - Competitor involved, if known
+outputs:
+  - Win/loss synthesis in markdown
+  - Action list with owners
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

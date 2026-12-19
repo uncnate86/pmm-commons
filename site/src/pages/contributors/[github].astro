@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { loadContributors, loadLibrary } from '../../lib/content';
+
+export function getStaticPaths() {
+  return loadContributors().map((contributor) => ({
+    params: { github: contributor.github.toLowerCase() },
+    props: { contributor },
+  }));
+}
+
+const { contributor } = Astro.props;
+const items = loadLibrary().filter((item) =>
+  item.authors.some((author) => author.github.toLowerCase() === contributor.github.toLowerCase())
+);
+---
+
+<Base
+  title={`${contributor.name ?? contributor.github} · Contributors · pmm-commons`}
+  description={`Items contributed by ${contributor.name ?? contributor.github} to pmm-commons.`}
+>
+  <header>
+    <div class="contributor-row">
+      <img class="avatar" src={contributor.avatar} alt="" width="72" height="72" />
+      <div>
+        <p class="eyebrow" style="margin-bottom:4px">Contributor</p>
+        <h1 style="margin:0">{contributor.name ?? contributor.github}</h1>
+        <p class="muted" style="margin:4px 0 0">
+          <a href={`https://github.com/${contributor.github}`}>@{contributor.github}</a>
+          {[contributor.role, contributor.company].filter(Boolean).length > 0 && (
+            <> · {[contributor.role, contributor.company].filter(Boolean).join(' · ')}</>
+          )}
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <h2>{contributor.name ?? contributor.github} contributed {items.length} item{items.length === 1 ? '' : 's'}</h2>
+  <div class="grid">
+    {items.map((item) => <ItemCard item={item} />)}
+  </div>
+
+  <p style="margin-top:24px"><a href="/contributors">← All contributors</a></p>
+</Base>

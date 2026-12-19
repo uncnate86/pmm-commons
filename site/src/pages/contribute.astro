@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { GITHUB_BASE } from '../data/site';
+---
+
+<Base
+  title="Contribute · pmm-commons"
+  description="The five-step path to contributing a skill, workflow, or stack recipe to pmm-commons."
+>
+  <header>
+    <p class="eyebrow">Contribute</p>
+    <h1>Share a workflow in five steps</h1>
+    <p class="lede">
+      One item per pull request. Every item is a folder of plain files; you never touch the site code.
+      CI checks your pull request and posts a grader score.
+    </p>
+  </header>
+
+  <ol class="steps" style="margin-top:26px">
+    <li>
+      <h3>Scaffold or copy a template</h3>
+      <p>
+        Run <code>npm run new -- skill my-skill-id</code> (or <code>workflow</code> / <code>stack</code>),
+        or copy a folder from the <a href={`${GITHUB_BASE}/tree/main/templates`}>templates folder</a> in the GitHub web UI.
+        The folder name becomes the item <code>id</code>.
+      </p>
+    </li>
+    <li>
+      <h3>Fill in <code>meta.yaml</code> and the entry file</h3>
+      <p>
+        Set title, summary, roles, jobs, tools, inputs, and outputs. Write <code>SKILL.md</code>,
+        <code>WORKFLOW.md</code>, or <code>STACK.md</code> with a "When to use this" section and ordered steps.
+        If <code>context_file: true</code>, tell the agent to read <code>company-context.md</code> first.
+      </p>
+    </li>
+    <li>
+      <h3>Add an example and an eval</h3>
+      <p>
+        Put one example input and output in <code>examples/</code> and one test case in <code>evals/</code>.
+        Use fictional or public data only. No secrets, emails, or phone numbers in examples.
+      </p>
+    </li>
+    <li>
+      <h3>Open a pull request</h3>
+      <p>
+        Run <code>npm run validate && npm test</code> locally, then open a PR and complete the template checklist.
+        CI runs the schema, safety checks, link checks, and the grader, and posts the score as a comment.
+      </p>
+    </li>
+    <li>
+      <h3>Peer review and status</h3>
+      <p>
+        A maintainer merges the item at <code>draft</code> or <code>graded</code>. Two reviewers run it on a real case
+        and log verdicts; a maintainer signs off for <code>approved</code>. See the <a href="/quality">quality ladder</a>.
+      </p>
+    </li>
+  </ol>
+
+  <div class="panel" style="margin-top:28px">
+    <h2 style="margin-top:0">Not a git user?</h2>
+    <p class="muted">
+      Use the submit form. Fill in the fields that map to <code>meta.yaml</code>. When a maintainer labels the issue
+      <code>accepted</code>, an action opens a pull request for you.
+    </p>
+    <div class="btn-row" style="margin-bottom:0">
+      <a class="btn btn-primary" href={`${GITHUB_BASE}/issues/new?template=submit-skill.yml`}>Submit a skill form</a>
+      <a class="btn" href={`${GITHUB_BASE}/issues/new?template=skill-request.yml`}>Request a skill</a>
+      <a class="btn" href={`${GITHUB_BASE}/blob/main/CONTRIBUTING.md`}>Full guide (CONTRIBUTING.md)</a>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2 style="margin-top:0">What CI checks</h2>
+    <ul>
+      <li><code>meta.yaml</code> matches the schema and the job taxonomy.</li>
+      <li><code>id</code> equals the folder name and is unique.</li>
+      <li>Required files exist for the type.</li>
+      <li>Status evidence: <code>graded</code> needs a score of 80+; <code>peer-tested</code> needs two passing reviews; <code>approved</code> needs a maintainer sign-off.</li>
+      <li>No secrets anywhere; no emails or phone numbers under <code>examples/</code>.</li>
+      <li>Links in item markdown resolve.</li>
+    </ul>
+  </div>
+</Base>

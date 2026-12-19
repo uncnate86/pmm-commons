@@ -1,0 +1,166 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { loadLibrary, loadTaxonomy } from '../../lib/content';
+import { ROLES, TYPES, TOOLS } from '../../content/schema';
+
+const items = loadLibrary();
+const taxonomy = loadTaxonomy();
+
+const statusParam = Astro.url.searchParams.get('status') ?? 'live';
+const typeParam = Astro.url.searchParams.get('type') ?? 'all';
+const jobParam = Astro.url.searchParams.get('job') ?? 'all';
+const roleParam = Astro.url.searchParams.get('role') ?? 'all';
+const toolParam = Astro.url.searchParams.get('tool') ?? 'all';
+const searchParam = Astro.url.searchParams.get('q') ?? '';
+---
+
+<Base
+  title="Library · pmm-commons"
+  description="Browse tested AI skills, workflows, and stack recipes for product marketers by job, role, type, tool, and quality status."
+>
+  <header>
+    <p class="eyebrow">Library</p>
+    <h1>Workflows, skills, and stacks</h1>
+    <p class="lede">
+      Every item is a folder in the public repo. Drafts and deprecated items are hidden by default.
+      Filters update the URL so you can share a filtered view.
+    </p>
+  </header>
+
+  <form class="filters" id="library-filters" method="get" action="/library">
+    <label>
+      Type
+      <select name="type" id="filter-type">
+        <option value="all" selected={typeParam === 'all'}>All types</option>
+        {TYPES.map((type) => <option value={type} selected={typeParam === type}>{type}</option>)}
+      </select>
+    </label>
+    <label>
+      Job
+      <select name="job" id="filter-job">
+        <option value="all" selected={jobParam === 'all'}>All jobs</option>
+        {
+          taxonomy.map((job) => (
+            <option value={job.id} selected={jobParam === job.id}>{job.label}</option>
+          ))
+        }
+      </select>
+    </label>
+    <label>
+      Role
+      <select name="role" id="filter-role">
+        <option value="all" selected={roleParam === 'all'}>All roles</option>
+        {ROLES.map((role) => <option value={role} selected={roleParam === role}>{role}</option>)}
+      </select>
+    </label>
+    <label>
+      Tool
+      <select name="tool" id="filter-tool">
+        <option value="all" selected={toolParam === 'all'}>All tools</option>
+        {TOOLS.map((tool) => <option value={tool} selected={toolParam === tool}>{tool}</option>)}
+      </select>
+    </label>
+    <label>
+      Status
+      <select name="status" id="filter-status">
+        <option value="live" selected={statusParam === 'live'}>Live (hide drafts)</option>
+        <option value="graded" selected={statusParam === 'graded'}>Graded</option>
+        <option value="peer-tested" selected={statusParam === 'peer-tested'}>Peer tested</option>
+        <option value="approved" selected={statusParam === 'approved'}>Approved</option>
+        <option value="draft" selected={statusParam === 'draft'}>Draft</option>
+        <option value="deprecated" selected={statusParam === 'deprecated'}>Deprecated</option>
+        <option value="all" selected={statusParam === 'all'}>All statuses</option>
+      </select>
+    </label>
+    <label>
+      Search
+      <input
+        type="search"
+        name="q"
+        id="filter-q"
+        value={searchParam}
+        placeholder="Title or summary"
+        style="font:inherit;font-size:0.9rem;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"
+      />
+    </label>
+    <a class="btn" href="/library" id="filter-reset">Reset</a>
+    <span class="filter-count" id="filter-count" aria-live="polite">{items.length} items</span>
+  </form>
+
+  <div class="grid" id="library-grid">
+    {items.map((item) => <ItemCard item={item} />)}
+  </div>
+
+  <p class="muted" id="library-empty" hidden>No items match these filters. <a href="/library">Reset filters</a></p>
+
+  <script>
+    const form = document.getElementById('library-filters') as HTMLFormElement | null;
+    const grid = document.getElementById('library-grid');
+    const count = document.getElementById('filter-count');
+    const empty = document.getElementById('library-empty');
+
+    if (form && grid && count) {
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>('.library-card'));
+      const fields = ['type', 'job', 'role', 'tool', 'status'] as const;
+      const selects: Record<string, HTMLSelectElement | null> = {};
+      for (const field of fields) selects[field] = document.getElementById(`filter-${field}`) as HTMLSelectElement | null;
+      const searchInput = document.getElementById('filter-q') as HTMLInputElement | null;
+
+      // Apply URL params on load.
+      const params = new URLSearchParams(window.location.search);
+      for (const field of fields) {
+        const value = params.get(field);
+        if (value && selects[field]) selects[field]!.value = value;
+      }
+      if (searchInput && params.get('q')) searchInput.value = params.get('q') ?? '';
+
+      const apply = () => {
+        const type = selects.type?.value ?? 'all';
+        const job = selects.job?.value ?? 'all';
+        const role = selects.role?.value ?? 'all';
+        const tool = selects.tool?.value ?? 'all';
+        const status = selects.status?.value ?? 'live';
+        const query = (searchInput?.value ?? '').trim().toLowerCase();
+
+        let shown = 0;
+        for (const card of cards) {
+          const cardType = card.dataset.type ?? '';
+          const cardStatus = card.dataset.status ?? '';
+          const matchesType = type === 'all' || cardType === type;
+          const matchesJob = job === 'all' || (card.dataset.jobs ?? '').split(' ').includes(job);
+          const matchesRole = role === 'all' || (card.dataset.roles ?? '').split(' ').includes(role);
+          const matchesTool = tool === 'all' || (card.dataset.tools ?? '').split(' ').includes(tool);
+          const matchesStatus =
+            status === 'all'
+              ? true
+              : status === 'live'
+                ? cardStatus !== 'draft' && cardStatus !== 'deprecated'
+                : cardStatus === status;
+          const text = (card.textContent ?? '').toLowerCase();
+          const matchesQuery = query === '' || text.includes(query);
+          const show = matchesType && matchesJob && matchesRole && matchesTool && matchesStatus && matchesQuery;
+          card.hidden = !show;
+          if (show) shown += 1;
+        }
+
+        count.textContent = `${shown} item${shown === 1 ? '' : 's'}`;
+        if (empty) empty.hidden = shown !== 0;
+
+        const next = new URLSearchParams();
+        if (type !== 'all') next.set('type', type);
+        if (job !== 'all') next.set('job', job);
+        if (role !== 'all') next.set('role', role);
+        if (tool !== 'all') next.set('tool', tool);
+        if (status !== 'live') next.set('status', status);
+        if (query) next.set('q', query);
+        const qs = next.toString();
+        window.history.replaceState(null, '', qs ? `/library?${qs}` : '/library');
+      };
+
+      form.addEventListener('change', apply);
+      if (searchInput) searchInput.addEventListener('input', apply);
+      apply();
+    }
+  </script>
+</Base>

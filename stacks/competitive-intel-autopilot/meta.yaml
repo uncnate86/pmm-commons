@@ -1,0 +1,27 @@
+id: competitive-intel-autopilot
+type: stack
+title: Competitive Intel on Autopilot
+summary: Monitor competitor feeds with RSS, summarize with an agent, and deliver a weekly brief.
+version: 1.0.0
+status: graded
+roles: [pmm, ci]
+jobs: [competitive-intel, ai-ops]
+tools: [claude, codex, hermes]
+inputs:
+  - Competitor names and public feed sources
+  - Company context file
+  - Preferred delivery channel and schedule
+outputs:
+  - Weekly competitive intel brief
+  - Log of source changes with dates
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

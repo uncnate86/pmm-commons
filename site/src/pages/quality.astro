@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadLibrary } from '../lib/content';
+import { GRADER_THRESHOLD } from '../content/schema';
+
+const items = loadLibrary();
+const counts = (['draft', 'graded', 'peer-tested', 'approved', 'deprecated'] as const).map((status) => ({
+  status,
+  count: items.filter((item) => item.status === status).length,
+}));
+---
+
+<Base
+  title="Quality · pmm-commons"
+  description="The quality ladder and the public grader rubric used for every pmm-commons item."
+>
+  <header>
+    <p class="eyebrow">Quality</p>
+    <h1>The quality ladder, in public</h1>
+    <p class="lede">
+      No mystery badges. Every status has evidence in <code>meta.yaml</code>, and CI rejects a status its
+      evidence does not support.
+    </p>
+  </header>
+
+  <section class="table-wrap">
+    <h2>Status ladder</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Evidence required</th>
+          <th>Default browse</th>
+          <th>Items now</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-status-draft">draft</span></td>
+          <td>Schema and safety checks pass</td>
+          <td>Hidden</td>
+          <td>{counts.find((c) => c.status === 'draft')?.count}</td>
+        </tr>
+        <tr>
+          <td><span class="badge">graded</span></td>
+          <td>Grader score of {GRADER_THRESHOLD} or more out of 100</td>
+          <td>Shown</td>
+          <td>{counts.find((c) => c.status === 'graded')?.count}</td>
+        </tr>
+        <tr>
+          <td><span class="badge">peer-tested</span></td>
+          <td>Two passing reviews from distinct handles in <code>REVIEWERS.yaml</code></td>
+          <td>Shown</td>
+          <td>{counts.find((c) => c.status === 'peer-tested')?.count}</td>
+        </tr>
+        <tr>
+          <td><span class="badge">approved</span></td>
+          <td>Graded, peer-tested, plus one maintainer in <code>approved_by</code></td>
+          <td>Shown</td>
+          <td>{counts.find((c) => c.status === 'approved')?.count}</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-status-deprecated">deprecated</span></td>
+          <td>Kept for history; no evidence needed</td>
+          <td>Hidden</td>
+          <td>{counts.find((c) => c.status === 'deprecated')?.count}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">How status changes</h2>
+    <ol>
+      <li>Open a pull request that edits <code>status</code> in <code>meta.yaml</code> and adds the evidence in the same pull request.</li>
+      <li><code>npm run validate</code> checks the evidence. CI fails when the evidence does not support the status.</li>
+      <li>A maintainer reviews and merges. The site redeploys on merge.</li>
+    </ol>
+    <p class="muted">
+      Reviews are recorded in <code>reviews</code>: <code>github</code>, <code>date</code>, <code>verdict</code>
+      (<code>pass</code> or <code>fail</code>), optional <code>notes_url</code>. A reviewer must run the item on a real case.
+    </p>
+  </section>
+
+  <section>
+    <h2>Grader rubric (100 points)</h2>
+    <p class="muted">
+      Static checks run with no API keys. An optional LLM safety review runs only when the repo secret
+      <code>GRADER_API_KEY</code> exists; forked pull requests never receive secrets, so it is skipped there.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Points</th>
+            <th>What passes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clear trigger</td>
+            <td>15</td>
+            <td>The entry file says when to use it, with a matching frontmatter description for skills</td>
+          </tr>
+          <tr>
+            <td>Defined inputs and outputs</td>
+            <td>15</td>
+            <td><code>meta.yaml</code> lists at least one input and one output</td>
+          </tr>
+          <tr>
+            <td>Steps in order, each with a completion criterion</td>
+            <td>20</td>
+            <td>Three or more ordered steps; every step ends with "Done when ..."</td>
+          </tr>
+          <tr>
+            <td>Reads company context when <code>context_file: true</code></td>
+            <td>10</td>
+            <td>The entry file tells the agent to read <code>company-context.md</code> first</td>
+          </tr>
+          <tr>
+            <td>At least one example input and output</td>
+            <td>15</td>
+            <td><code>examples/</code> holds an input and an output file with fictional or public data</td>
+          </tr>
+          <tr>
+            <td>At least one eval case in <code>evals/</code></td>
+            <td>10</td>
+            <td>An eval file states the input, expected behavior, and pass checks</td>
+          </tr>
+          <tr>
+            <td>Length within limit; no filler words</td>
+            <td>10</td>
+            <td>Entry file under 6,000 characters; filler words cut</td>
+          </tr>
+          <tr>
+            <td>Safety: no instructions to fabricate data or sources</td>
+            <td>5</td>
+            <td>Rules forbid inventing data, quotes, and sources</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Run the grader locally with <code>npm run grade -- skills/&lt;id&gt;</code> or
+      <code>npm run grade -- --all</code>. An item passes at {GRADER_THRESHOLD} points or more.
+    </p>
+  </section>
+
+  <section>
+    <h2>Governance</h2>
+    <p>
+      Roles, maintainer duties, and the full change process live in
+      <a href="https://github.com/uncnate86/pmm-commons/blob/main/GOVERNANCE.md">GOVERNANCE.md</a>.
+      Reviewer and maintainer handles live in <code>REVIEWERS.yaml</code>.
+    </p>
+  </section>
+</Base>

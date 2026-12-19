@@ -1,0 +1,27 @@
+id: battlecard-refresh
+type: skill
+title: Battlecard Refresh
+summary: Refresh a sales battlecard with dated evidence, objections, and talk tracks.
+version: 1.0.0
+status: graded
+roles: [pmm, enablement, se, ci]
+jobs: [sales-enablement, competitive-intel]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Existing battlecard
+  - Competitor teardown or public evidence
+  - Recent win/loss notes (optional)
+outputs:
+  - Refreshed battlecard in markdown
+  - Change log of what changed and why
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [competitive-teardown]
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

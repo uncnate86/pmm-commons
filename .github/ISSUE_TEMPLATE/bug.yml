@@ -1,0 +1,32 @@
+name: Bug or problem with an item
+description: Report something broken or unclear in an existing skill, workflow, stack, or the site.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item id
+      description: The id in meta.yaml, or "site" for a website problem.
+      placeholder: positioning-canvas
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent or tool
+      description: Which agent and version did you use?
+      placeholder: Claude Code, Codex, Hermes
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the prompt you used and the output you got, with any private data removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

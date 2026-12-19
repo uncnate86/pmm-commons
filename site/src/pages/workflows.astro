@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { loadLibrary } from '../lib/content';
+
+const items = loadLibrary();
+const workflows = items.filter((item) => item.type === 'workflow' && item.status !== 'draft');
+const byId = new Map(items.map((item) => [item.id, item]));
+---
+
+<Base
+  title="Workflows · pmm-commons"
+  description="Chains of skills and human checkpoints, with a step diagram built from each workflow's depends_on list."
+>
+  <header>
+    <p class="eyebrow">Workflows</p>
+    <h1>Chains that get a job done</h1>
+    <p class="lede">
+      A workflow connects skills with human checkpoints. The diagram for each workflow is built from its
+      <code>depends_on</code> list in <code>meta.yaml</code>.
+    </p>
+  </header>
+
+  {
+    workflows.length === 0 ? (
+      <p class="muted">No workflows published yet. <a href="/contribute">Contribute the first one.</a></p>
+    ) : (
+      <div class="stack" style="margin-top:24px">
+        {workflows.map((workflow) => (
+          <article class="panel">
+            <div class="meta-row" style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+              <span class="badge badge-type">workflow</span>
+              <span class={`badge badge-status-${workflow.status}`}>{workflow.status}</span>
+              <span class="muted" style="font-size:0.8rem">v{workflow.version}</span>
+            </div>
+            <h2 style="margin:0 0 6px">
+              <a href={`/library/${workflow.id}`} style="color:var(--ink);text-decoration:none">{workflow.title}</a>
+            </h2>
+            <p class="muted">{workflow.summary}</p>
+
+            <div class="chain" aria-label={`Step diagram for ${workflow.title}`}>
+              <a class="chain-node chain-workflow" href={`/library/${workflow.id}`}>{workflow.title}</a>
+              {workflow.depends_on.map((dep) => (
+                <>
+                  <span class="chain-arrow" aria-hidden="true">→</span>
+                  <a class="chain-node" href={`/library/${dep}`}>
+                    {byId.get(dep)?.title ?? dep}
+                  </a>
+                </>
+              ))}
+            </div>
+            <p class="muted" style="font-size:0.85rem;margin-bottom:0">
+              {workflow.depends_on.length} linked skill{workflow.depends_on.length === 1 ? '' : 's'} ·
+              {' '}Jobs: {workflow.jobLabels.join(', ')} ·
+              {' '}Inputs: {workflow.inputs.length} · Outputs: {workflow.outputs.length}
+            </p>
+          </article>
+        ))}
+      </div>
+    )
+  }
+
+  <section>
+    <h2>All published workflows</h2>
+    <div class="grid">
+      {workflows.map((workflow) => <ItemCard item={workflow} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+id: launch-brief
+type: skill
+title: Launch Brief
+summary: Write a launch brief with tier, audience, message, channels, timeline, and risks.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, enablement]
+jobs: [gtm-launch]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Feature or product description
+  - Positioning canvas
+  - Launch date and any hard deadlines
+outputs:
+  - Launch brief in markdown
+  - Open decisions list
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [positioning-canvas]
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

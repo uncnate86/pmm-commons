@@ -1,0 +1,153 @@
+name: Submit a skill
+description: Submit a skill, workflow, or stack recipe without using git. A maintainer reviews it; an accepted issue becomes a pull request.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in every field. Use fictional or public data only. No customer names, secrets, emails, or phone numbers.
+        A maintainer labels the issue `accepted` to open a pull request automatically.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - skill
+        - workflow
+        - stack
+    validations:
+      required: true
+  - type: input
+    id: item-id
+    attributes:
+      label: Item id
+      description: "Kebab-case, lowercase. Example: positioning-canvas"
+      placeholder: my-item-id
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Positioning Canvas
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: "One sentence, 140 characters or fewer, saying what it does and when to use it."
+    validations:
+      required: true
+  - type: textarea
+    id: roles
+    attributes:
+      label: Roles
+      description: "Comma-separated. Options: pmm, pm, enablement, ci, content, devrel, se, revops, founder"
+      placeholder: "pmm, pm"
+    validations:
+      required: true
+  - type: textarea
+    id: jobs
+    attributes:
+      label: Jobs
+      description: "Comma-separated ids from taxonomy.yaml. Example: positioning-messaging, gtm-launch, competitive-intel"
+      placeholder: positioning-messaging
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools
+      description: "Comma-separated. Options: claude, codex, chatgpt, hermes, gemini, generic"
+      placeholder: "claude, codex, hermes"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: "One per line. What must the user supply?"
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Outputs
+      description: "One per line. What does it produce?"
+    validations:
+      required: true
+  - type: dropdown
+    id: context-file
+    attributes:
+      label: Context file
+      description: "Does the item tell the agent to read company-context.md first?"
+      options:
+        - "true"
+        - "false"
+    validations:
+      required: true
+  - type: textarea
+    id: entry
+    attributes:
+      label: Entry file content
+      description: 'Paste the full SKILL.md, WORKFLOW.md, or STACK.md content. Include a "When to use this" section and ordered steps with "Done when" criteria.'
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: readme
+    attributes:
+      label: README content
+      description: "Describe the problem, inputs, outputs, and how to run it."
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: example-input
+    attributes:
+      label: Example input
+      description: "Fictional or public data only."
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: example-output
+    attributes:
+      label: Example output
+      description: "Fictional or public data only."
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: eval-case
+    attributes:
+      label: Eval case
+      description: "Input, expected behavior, and pass checks."
+      render: markdown
+  - type: input
+    id: github-handle
+    attributes:
+      label: Author GitHub handle
+      placeholder: your-handle
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      options:
+        - CC-BY-4.0
+        - MIT
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: "This item uses fictional or public data only and contains no customer data, secrets, emails, or phone numbers."
+          required: true
+        - label: "This item does not tell the agent to invent data, quotes, or sources."
+          required: true

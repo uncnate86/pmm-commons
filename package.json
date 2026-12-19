@@ -10,9 +10,17 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "grade": "tsx tools/grade.ts",
-    "new": "tsx tools/new.ts"
+    "new": "tsx tools/new.ts",
+    "zips": "tsx tools/build-zips.ts",
+    "build": "npm run zips && astro build && pagefind --site site/dist",
+    "dev": "astro dev",
+    "preview": "astro preview"
   },
   "dependencies": {
+    "astro": "^7.5.2",
+    "fflate": "^0.8.4",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
     "yaml": "^2.6.1",
     "zod": "^4.6.7"
   },

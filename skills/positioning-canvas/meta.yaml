@@ -1,0 +1,27 @@
+id: positioning-canvas
+type: skill
+title: Positioning Canvas
+summary: Turn product and competitor research into a one-page positioning canvas.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, founder]
+jobs: [positioning-messaging]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Product description
+  - Three competitor names or descriptions
+  - One or more customer proof points
+outputs:
+  - Positioning canvas in markdown
+  - List of claims that need proof
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

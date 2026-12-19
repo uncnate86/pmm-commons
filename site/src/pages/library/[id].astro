@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadLibrary, loadTools, type LibraryItem } from '../../lib/content';
+import { GITHUB_BASE } from '../../data/site';
+
+export function getStaticPaths() {
+  return loadLibrary().map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: LibraryItem };
+const tools = loadTools();
+const installTools = tools.filter((tool) => tool.id !== 'generic');
+const cliTool = tools.find((tool) => tool.id === 'generic');
+---
+
+<Base title={`${item.title} · pmm-commons`} description={item.summary}>
+  <header class="item-header">
+    <div class="badges">
+      <span class="badge badge-type">{item.type}</span>
+      <span class={`badge badge-status-${item.status}`}>{item.status}</span>
+      <span class="badge badge-type">v{item.version}</span>
+      {item.context_file && <span class="badge">reads company context</span>}
+    </div>
+    <h1>{item.title}</h1>
+    <p class="lede">{item.summary}</p>
+    <div class="contributor-row" style="margin-top:14px">
+      {
+        item.authors.map((author) => (
+          <a class="contributor-chip" href={`/contributors/${author.github.toLowerCase()}`}>
+            <img src={`https://github.com/${author.github}.png?size=64`} alt="" width="28" height="28" loading="lazy" />
+            <span>{author.name ?? author.github}</span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="btn-row">
+      <a class="btn" href={item.githubUrl}>View on GitHub</a>
+      <a class="btn" href={item.editUrl}>Suggest an edit</a>
+      <a class="btn" href={item.zipUrl} download>Download zip</a>
+    </div>
+  </header>
+
+  <div class="item-layout">
+    <div>
+      <section class="prose" set:html={item.readmeHtml} />
+
+      <section>
+        <h2>Entry file: {item.entryFile}</h2>
+        <p class="muted">
+          This is the file your agent reads. Copy the body for chat tools, or copy the folder for Agent Skills tools.
+        </p>
+        <article class="prose" set:html={item.entryHtml} />
+      </section>
+
+      {
+        item.examples.length > 0 && (
+          <section>
+            <h2>Examples</h2>
+            <p class="muted">Fictional or public data only.</p>
+            {item.examples.map((example) => (
+              <details class="example">
+                <summary>{example.name}</summary>
+                <article class="prose" set:html={example.html} />
+              </details>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        item.evals.length > 0 && (
+          <section>
+            <h2>Evals</h2>
+            <p class="muted">Run these checks after editing the item.</p>
+            {item.evals.map((evaluation) => (
+              <details class="example">
+                <summary>{evaluation.name}</summary>
+                <article class="prose" set:html={evaluation.html} />
+              </details>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        item.changelogHtml && (
+          <section>
+            <h2>Changelog</h2>
+            <div class="prose" set:html={item.changelogHtml} />
+          </section>
+        )
+      }
+
+      <section>
+        <h2>Peer reviews</h2>
+        {
+          item.reviews.length > 0 ? (
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reviewer</th>
+                    <th>Date</th>
+                    <th>Verdict</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {item.reviews.map((review) => (
+                    <tr>
+                      <td><a href={`https://github.com/${review.github}`}>{review.github}</a></td>
+                      <td>{review.date}</td>
+                      <td>{review.verdict}</td>
+                      <td>{review.notes_url ? <a href={review.notes_url}>Notes</a> : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p class="muted">
+              No peer reviews logged yet. Status is <strong>{item.status}</strong>. See the{' '}
+              <a href="/quality">quality ladder</a> for what moves an item forward.
+            </p>
+          )
+        }
+      </section>
+    </div>
+
+    <aside class="side stack">
+      <div class="panel">
+        <h2 style="margin:0 0 10px;font-size:1.05rem">Install</h2>
+        {
+          installTools.map((tool, index) => (
+            <details class="install" open={index === 0}>
+              <summary>{tool.heading}</summary>
+              <div class="install-body">
+                <p>{tool.install.replaceAll('<id>', item.id)}</p>
+                <p><code>{tool.path.replaceAll('<id>', item.id)}</code></p>
+                {tool.id === 'chatgpt' && (
+                  <div class="copy-row">
+                    <button class="btn btn-primary" type="button" id="copy-prompt" data-copy-source="prompt-body">
+                      Copy prompt
+                    </button>
+                    <span class="copy-status" id="copy-status" aria-live="polite"></span>
+                  </div>
+                )}
+                <p class="muted" style="font-size:0.82rem;margin-top:8px">{tool.note}</p>
+              </div>
+            </details>
+          ))
+        }
+        {
+          cliTool && (
+            <details class="install">
+              <summary>{cliTool.heading}</summary>
+              <div class="install-body">
+                <p><code>{item.cliCommand}</code></p>
+                <p class="muted" style="font-size:0.82rem">{cliTool.note}</p>
+              </div>
+            </details>
+          )
+        }
+        <p style="margin:8px 0 0;font-size:0.86rem">
+          <a href={item.zipUrl} download>Download zip</a> ·
+          <a href={item.githubUrl}>Raw folder on GitHub</a>
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-size:1.05rem">Details</h2>
+        <ul class="kv">
+          <li><strong>Type</strong>{item.type}</li>
+          <li><strong>Version</strong>{item.version}</li>
+          <li><strong>Status</strong>{item.status}{item.grader_score !== undefined ? ` (grader ${item.grader_score}/100)` : ''}</li>
+          <li><strong>Updated</strong>{item.updated}</li>
+          <li><strong>License</strong><a href={`${GITHUB_BASE}/blob/main/${item.folder}/meta.yaml`}>{item.license}</a></li>
+          <li><strong>Context file</strong>{item.context_file ? 'Reads company-context.md first' : 'Not required'}</li>
+          <li>
+            <strong>Jobs</strong>
+            {item.jobLabels.join(', ')}
+          </li>
+          <li><strong>Roles</strong>{item.roles.join(', ')}</li>
+          <li><strong>Tools tested</strong>{item.tools.join(', ')}</li>
+          {
+            item.depends_on.length > 0 && (
+              <li>
+                <strong>Depends on</strong>
+                {item.depends_on.map((dep, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={`/library/${dep}`}>{dep}</a>
+                  </>
+                ))}
+              </li>
+            )
+          }
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-size:1.05rem">Inputs</h2>
+        <ul>
+          {item.inputs.map((input) => <li>{input}</li>)}
+        </ul>
+        <h2 style="margin:14px 0 8px;font-size:1.05rem">Outputs</h2>
+        <ul>
+          {item.outputs.map((output) => <li>{output}</li>)}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <pre id="prompt-body" hidden data-pagefind-ignore>{item.entryBody}</pre>
+
+  <script>
+    const button = document.getElementById('copy-prompt');
+    const status = document.getElementById('copy-status');
+    const body = document.getElementById('prompt-body');
+    if (button && body) {
+      button.addEventListener('click', async () => {
+        const text = body.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+          if (status) status.textContent = 'Copied. Paste into a new chat.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(body);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          if (status) status.textContent = 'Press Cmd+C or Ctrl+C to copy the selected text.';
+        }
+        window.setTimeout(() => {
+          if (status) status.textContent = '';
+        }, 4000);
+      });
+    }
+  </script>
+</Base>

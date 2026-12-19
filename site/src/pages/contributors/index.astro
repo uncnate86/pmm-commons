@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadContributors } from '../../lib/content';
+
+const contributors = loadContributors();
+---
+
+<Base
+  title="Contributors · pmm-commons"
+  description="People who built and tested the skills, workflows, and stack recipes in pmm-commons."
+>
+  <header>
+    <p class="eyebrow">Contributors</p>
+    <h1>Built in public by practitioners</h1>
+    <p class="lede">
+      Every author listed in an item's <code>meta.yaml</code> appears here. Avatars come from GitHub.
+      Founding contributors are credited here at launch.
+    </p>
+  </header>
+
+  <div class="grid" style="margin-top:24px">
+    {
+      contributors.map((contributor) => (
+        <article class="card">
+          <div class="contributor-row">
+            <img class="avatar" src={contributor.avatar} alt="" width="56" height="56" loading="lazy" />
+            <div>
+              <h3 style="margin:0">
+                <a href={`/contributors/${contributor.github.toLowerCase()}`}>
+                  {contributor.name ?? contributor.github}
+                </a>
+              </h3>
+              <p style="margin:2px 0 0">@{contributor.github}</p>
+            </div>
+          </div>
+          <p>
+            {[contributor.role, contributor.company].filter(Boolean).join(' · ') || 'Contributor'}
+          </p>
+          <p class="muted">
+            {contributor.items.length} item{contributor.items.length === 1 ? '' : 's'}:
+            {' '}
+            {contributor.items.map((item) => item.title).join(', ')}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="panel" style="margin-top:28px">
+    <h2 style="margin-top:0">Become a contributor</h2>
+    <p class="muted">
+      Add a skill, workflow, or stack recipe through a pull request. If you do not use git, open the submit form.
+    </p>
+    <div class="btn-row" style="margin-bottom:0">
+      <a class="btn btn-primary" href="/contribute">How to contribute</a>
+      <a class="btn" href="https://github.com/uncnate86/pmm-commons/issues/new?template=submit-skill.yml">Submit a skill form</a>
+    </div>
+  </div>
+</Base>

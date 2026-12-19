@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Search · pmm-commons" description="Search every skill, workflow, and stack recipe in pmm-commons.">
+  <header>
+    <p class="eyebrow">Search</p>
+    <h1>Search the library</h1>
+    <p class="lede">
+      Static full-text search built with Pagefind at deploy time. No server, no tracking.
+    </p>
+  </header>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div id="search"></div>
+  <noscript>
+    <p>
+      Search needs JavaScript. You can also browse the <a href="/library">library</a> or use the
+      filter box on the <a href="/library">library page</a> (filters need JavaScript for instant updates).
+    </p>
+  </noscript>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.PagefindUI) {
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          resetStyles: false,
+        });
+      } else {
+        var el = document.getElementById('search');
+        if (el) {
+          el.innerHTML =
+            '<p>Search index is not built in this preview. Run <code>npm run build</code> to generate it.</p>';
+        }
+      }
+    });
+  </script>
+</Base>

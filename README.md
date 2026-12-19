@@ -50,22 +50,39 @@ Then open a pull request. The PR template lists what reviewers check.
 |---|---|
 | `npm run validate` | Schema, required files, ids, status evidence, and safety checks |
 | `npm run validate -- --links` | The above plus a link check on URLs in item markdown |
-| `npm test` | Unit tests for every validation rule |
+| `npm test` | Unit tests for validation, grading, and issue-form parsing |
 | `npm run typecheck` | TypeScript check |
+| `npm run grade -- --all` | Static grader for every item (pass mark 80/100) |
+| `npm run grade -- skills/<id>` | Grade one item with per-criterion notes |
 | `npm run new -- <skill\|workflow\|stack> <id>` | Scaffold a new item from `templates/` |
-| `npm run grade -- <item-dir>` | Static grader (added in Phase 2) |
+| `npm run build` | Generate item zips, build the Astro site, and build the Pagefind index |
+| `npm run dev` | Local dev server for the website |
+| `npm run preview` | Serve the built site locally |
+
+## Website
+
+The Astro site lives in `site/` but builds from the repo root. `npm run build` writes the static site to `site/dist/`.
+
+- Pages: `/`, `/library`, `/library/<id>`, `/workflows`, `/contributors`, `/contributors/<github>`, `/contribute`, `/quality`, `/start`, `/search`.
+- Content is read from `skills/`, `workflows/`, and `stacks/` at build time and validated with the same Zod schema CI uses (`site/src/content/schema.ts`).
+- Tool install paths live in `site/src/data/tools.yaml`. Repo owner and site constants live in `site/src/data/site.ts` (placeholder owner `uncnate86`, repo `pmm-commons`).
+- Item zips are generated into `site/public/downloads/<id>.zip` during the build.
+- Search is static via Pagefind. Filters on `/library` use a small vanilla script and mirror to query params (`?job=competitive-intel&role=pmm`).
+
+Deployment is configured for GitHub Pages in `.github/workflows/deploy.yml`. Change hosting (for example Cloudflare Pages) in that file if you pick a different host.
 
 ## Layout
 
 ```
+astro.config.mjs     Astro config (srcDir site/src, outDir site/dist)
 taxonomy.yaml        job taxonomy read by the schema
 REVIEWERS.yaml       handles allowed to log reviews and sign off approvals
 templates/           starter folders and company-context.md
 skills/              skill items
 workflows/           workflow items
 stacks/              stack recipes
-tools/               validate.ts, grade.ts, new.ts
-site/                Astro website and content schema
+tools/               validate.ts, grade.ts, new.ts, build-zips.ts, issue-to-pr.ts
+site/                Astro website, content schema, content loader, pages
 ```
 
 ## License

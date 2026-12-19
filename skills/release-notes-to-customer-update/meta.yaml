@@ -1,0 +1,28 @@
+id: release-notes-to-customer-update
+type: skill
+title: Release Notes to Customer Update
+summary: Turn raw release notes into a customer update, in-app note, and short social post.
+version: 1.0.0
+status: graded
+roles: [pmm, content, pm]
+jobs: [content-production]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Raw release notes or changelog entries
+  - Audience list (for example, admins, end users, champions)
+  - Any known limitations or rollout timing
+outputs:
+  - Customer update email
+  - In-app announcement note
+  - Short social post
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

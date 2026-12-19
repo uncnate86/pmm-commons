@@ -1,0 +1,27 @@
+id: competitive-teardown
+type: skill
+title: Competitive Teardown
+summary: Turn public competitor evidence into a structured teardown brief with implications.
+version: 1.0.0
+status: graded
+roles: [pmm, ci, se]
+jobs: [competitive-intel]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Competitor name
+  - Public evidence (pricing page, release notes, job posts, docs, or call notes)
+  - Our product summary
+outputs:
+  - Teardown brief in markdown
+  - Open questions for sales or product
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

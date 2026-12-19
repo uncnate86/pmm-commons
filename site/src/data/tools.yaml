@@ -1,0 +1,29 @@
+# Tool install notes. One data file so install paths are easy to update when formats change.
+# Order here is the order of the install tabs on every item page.
+- id: claude
+  name: Claude
+  heading: Claude
+  install: Copy the folder to your skills directory, or download the zip and unzip it there.
+  path: ~/.claude/skills/<id>/
+  note: Uses the Agent Skills SKILL.md format.
+
+- id: codex
+  name: Codex
+  heading: Codex, Hermes, and other Agent Skills agents
+  install: Copy the folder into your agent's skills directory. Hermes and Codex read the same SKILL.md format.
+  path: ~/.codex/skills/<id>/ or your Hermes skills folder
+  note: For workflows and stacks, open the entry file in the repo and paste it into the agent session.
+
+- id: chatgpt
+  name: ChatGPT
+  heading: ChatGPT, Gemini, or any chat tool
+  install: Open the entry file below, press "Copy prompt", and paste it into a new chat with your company context attached.
+  path: No install step
+  note: Copy the prompt body, not the frontmatter.
+
+- id: generic
+  name: CLI
+  heading: CLI (Phase 4)
+  install: npx pmm-commons add <id> --tool claude
+  path: Coming in Phase 4
+  note: Planned command; not available yet.

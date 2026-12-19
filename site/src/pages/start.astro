@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { GITHUB_BASE } from '../data/site';
+import { loadLibrary } from '../lib/content';
+
+const items = loadLibrary();
+const byId = new Map(items.map((item) => [item.id, item]));
+const starterIds = ['positioning-canvas', 'messaging-house-check', 'competitive-teardown'];
+const starters = starterIds.map((id) => byId.get(id)).filter(Boolean);
+const workflow = byId.get('launch-in-a-box');
+---
+
+<Base
+  title="Start here · pmm-commons"
+  description="Your first 30 minutes with pmm-commons: fill in company context, install three starter skills, and run one workflow."
+>
+  <header>
+    <p class="eyebrow">Start here</p>
+    <h1>Your first 30 minutes</h1>
+    <p class="lede">
+      Fill in one file, install three starter skills, and run one workflow. No account, no setup call.
+    </p>
+  </header>
+
+  <ol class="steps" style="margin-top:26px">
+    <li>
+      <h3>Fill in company context (10 minutes)</h3>
+      <p>
+        Copy <a href={`${GITHUB_BASE}/blob/main/templates/company-context.md`}>templates/company-context.md</a>
+        into the folder where you work with your agent and fill in product, ICP, competitors, voice, and proof.
+        Every item marked "reads company context" reads this file first.
+      </p>
+      <p class="muted">Keep it out of public repos if it contains anything confidential.</p>
+    </li>
+    <li>
+      <h3>Install three starter skills (10 minutes)</h3>
+      <p>
+        Pick one install tab on each item page. Claude reads <code>~/.claude/skills/&lt;id&gt;/SKILL.md</code>;
+        Codex and Hermes read the same Agent Skills format; chat tools use "Copy prompt".
+      </p>
+      <ul>
+        {
+          starters.map((item) => (
+            <li>
+              <a href={`/library/${item.id}`}>{item.title}</a> — {item.summary}
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+    <li>
+      <h3>Run one workflow (10 minutes)</h3>
+      {
+        workflow && (
+          <p>
+            Open <a href={`/library/${workflow.id}`}>{workflow.title}</a> and follow its steps.
+            It chains the three starter skills with two human checkpoints: approve the positioning,
+            then approve the announcement copy.
+          </p>
+        )
+      }
+      <p class="muted">
+        Use a real launch you are working on, or the fictional example in the workflow folder.
+      </p>
+    </li>
+    <li>
+      <h3>Tell us what broke</h3>
+      <p>
+        Open an issue with the item id, the agent you used, and what went wrong.
+        If you improved the item, send a pull request and move it up the <a href="/quality">quality ladder</a>.
+      </p>
+    </li>
+  </ol>
+
+  <div class="btn-row" style="margin-top:24px">
+    <a class="btn btn-primary" href="/library">Browse the library</a>
+    <a class="btn" href="/contribute">Contribute an item</a>
+    <a class="btn" href={`${GITHUB_BASE}/issues`}>Open an issue</a>
+  </div>
+</Base>

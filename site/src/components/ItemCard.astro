@@ -1,0 +1,36 @@
+---
+import type { LibraryItem } from '../lib/content';
+
+interface Props {
+  item: LibraryItem;
+}
+
+const { item } = Astro.props;
+const hiddenByDefault = item.status === 'draft' || item.status === 'deprecated';
+---
+
+<article
+  class="card library-card"
+  data-type={item.type}
+  data-jobs={item.jobs.join(' ')}
+  data-roles={item.roles.join(' ')}
+  data-tools={item.tools.join(' ')}
+  data-status={item.status}
+  hidden={hiddenByDefault}
+>
+  <div class="meta-row" style="margin-top:0;padding-top:0">
+    <span class="badge badge-type">{item.type}</span>
+    <span class={`badge badge-status-${item.status}`}>{item.status}</span>
+    <span class="muted" style="font-size:0.78rem">v{item.version}</span>
+  </div>
+  <h3><a href={`/library/${item.id}`}>{item.title}</a></h3>
+  <p>{item.summary}</p>
+  <ul class="tag-list">
+    {item.jobLabels.map((label) => <li class="tag">{label}</li>)}
+  </ul>
+  <div class="meta-row">
+    <span class="muted" style="font-size:0.8rem">
+      {item.roles.join(', ')} · {item.tools.join(', ')}
+    </span>
+  </div>
+</article>
