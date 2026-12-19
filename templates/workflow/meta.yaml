@@ -1,0 +1,24 @@
+id: workflow-template
+type: workflow
+title: Your Workflow Title
+summary: One sentence on the outcome this workflow produces, start to finish.
+version: 1.0.0
+status: draft
+roles: [pmm]
+jobs: [gtm-launch]
+tools: [claude, codex, hermes]
+inputs:
+  - What the user must supply before the workflow starts
+outputs:
+  - What the workflow produces at the end
+context_file: true
+authors:
+  - github: your-handle
+    name: Your Name
+    role: Product Marketing Manager
+    company: Your Company
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []

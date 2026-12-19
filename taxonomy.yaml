@@ -1,0 +1,25 @@
+# Job taxonomy (v1). The site and the schema read this file.
+# Add a job with a one-line edit here.
+jobs:
+  - id: gtm-launch
+    label: GTM & launch
+  - id: positioning-messaging
+    label: Positioning & messaging
+  - id: competitive-intel
+    label: Competitive intelligence
+  - id: icp-persona
+    label: ICP & persona
+  - id: customer-research
+    label: Customer research
+  - id: sales-enablement
+    label: Sales enablement
+  - id: content-production
+    label: Content production
+  - id: pricing-packaging
+    label: Pricing & packaging
+  - id: analyst-relations
+    label: Analyst relations
+  - id: measurement-reporting
+    label: Measurement & reporting
+  - id: ai-ops
+    label: AI ops (setup, grading, skill-building)

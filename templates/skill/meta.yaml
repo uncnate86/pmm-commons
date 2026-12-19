@@ -1,0 +1,24 @@
+id: skill-template
+type: skill
+title: Your Skill Title
+summary: One sentence on what this skill does and the moment you would reach for it.
+version: 1.0.0
+status: draft
+roles: [pmm]
+jobs: [positioning-messaging]
+tools: [claude, codex, hermes]
+inputs:
+  - What the user must supply before the skill runs
+outputs:
+  - What the skill produces
+context_file: true
+authors:
+  - github: your-handle
+    name: Your Name
+    role: Product Marketing Manager
+    company: Your Company
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []

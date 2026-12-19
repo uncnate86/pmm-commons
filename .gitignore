@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+site/public/downloads/
+site/public/pagefind/
+*.log
+.env

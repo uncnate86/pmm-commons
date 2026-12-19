@@ -1,0 +1,24 @@
+id: stack-template
+type: stack
+title: Your Stack Recipe Title
+summary: One sentence on the tool setup and the job it gets done.
+version: 1.0.0
+status: draft
+roles: [pmm]
+jobs: [ai-ops]
+tools: [claude]
+inputs:
+  - What the user must supply or connect
+outputs:
+  - What the setup produces on a schedule or on demand
+context_file: false
+authors:
+  - github: your-handle
+    name: Your Name
+    role: Product Marketing Manager
+    company: Your Company
+depends_on: []
+license: CC-BY-4.0
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
