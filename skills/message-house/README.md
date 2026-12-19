@@ -2,7 +2,7 @@
 
 Format existing positioning into a one-page message house: a roof table with the core story and up to three value pillars beneath it.
 
-Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

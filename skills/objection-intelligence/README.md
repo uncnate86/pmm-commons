@@ -2,7 +2,7 @@
 
 Build a sourced, prioritized library of recurring buyer objections from calls, win/loss notes, and customer feedback.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

@@ -2,7 +2,7 @@
 
 Build a B2B category point of view that starts from the customer problem, passes a label audit, and turns into narrative, content pillars, distribution, and measurement.
 
-Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

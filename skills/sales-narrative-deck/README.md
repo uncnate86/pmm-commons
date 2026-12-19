@@ -2,7 +2,7 @@
 
 Outline a customer-facing sales narrative deck from buyer pain through teaching, solution, proof, demo, pricing, and next step.
 
-Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

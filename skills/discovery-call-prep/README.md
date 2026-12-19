@@ -2,7 +2,7 @@
 
 Plan a discovery call around one sourced buyer hypothesis, open questions, a fast disqualify line, and an outcome prompt.
 
-Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

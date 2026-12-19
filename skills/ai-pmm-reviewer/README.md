@@ -2,7 +2,7 @@
 
 Review an AI-assisted B2B marketing draft for strategic sharpness, proof, customer language, plain English, and AI tells.
 
-Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

@@ -25,6 +25,10 @@ No install? Use the run-it-now page at https://uncnate86.github.io/pmm-commons/l
 - `references/messaging-house-check.md` — claim map, verdict, scorecard, and rewrite instructions.
 - `references/banned-words.md` — shared plain-language list.
 
+## Credits
+
+Third-party adaptations in this bundle are credited in `THIRD_PARTY_NOTICES.md` inside the bundle.
+
 ## Source
 
 - Play page: https://uncnate86.github.io/pmm-commons/launch-in-a-box

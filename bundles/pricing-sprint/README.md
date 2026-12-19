@@ -21,6 +21,10 @@ One folder, one install. This bundle carries the pricing strategy, upgrade conve
 - `references/experiment-doc.md` — rigor score, sample size, and stop rules.
 - `references/banned-words.md` — shared plain-language list.
 
+## Credits
+
+Third-party adaptations in this bundle are credited in `THIRD_PARTY_NOTICES.md` inside the bundle.
+
 ## Source
 
 - Play page: https://uncnate86.github.io/pmm-commons/plays/pricing-sprint

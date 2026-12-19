@@ -21,6 +21,10 @@ One folder, one install. This bundle carries the market entry brief, ICP and buy
 - `references/competitor-profiling.md` — sourced profile and change register.
 - `references/banned-words.md` — shared plain-language list.
 
+## Credits
+
+Third-party adaptations in this bundle are credited in `THIRD_PARTY_NOTICES.md` inside the bundle.
+
 ## Source
 
 - Play page: https://uncnate86.github.io/pmm-commons/plays/market-entry-sprint

@@ -2,7 +2,7 @@
 
 Plan a launch by tier, audience, channel mix, timeline, assets, and post-launch review.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

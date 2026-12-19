@@ -2,7 +2,7 @@
 
 Define an ICP, buyer personas, a buying committee map, and an anti-persona. Built for PMMs, PMs, and founders who need personas that change a real decision.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

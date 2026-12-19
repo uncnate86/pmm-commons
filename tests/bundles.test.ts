@@ -19,7 +19,22 @@ test('every bundle builds a zip with its entry, README, and skill references', (
       assert.ok(names.includes(`${bundle.id}/references/${skillId}.md`), `${bundle.id} ${skillId}`);
     }
     assert.ok(names.includes(`${bundle.id}/references/banned-words.md`), `${bundle.id} banned words`);
+    assert.ok(names.includes(`${bundle.id}/THIRD_PARTY_NOTICES.md`), `${bundle.id} third-party notices`);
   }
+});
+
+test('bundle notices carry upstream copyright and avoid claiming originals are adapted', () => {
+  const bundles = loadBundles(root);
+  const launch = bundles.find((b) => b.id === 'launch-in-a-box');
+  const launchNotice = new TextDecoder().decode(buildBundleEntries(root, launch!)['launch-in-a-box/THIRD_PARTY_NOTICES.md']);
+  assert.match(launchNotice, /original to pmm-commons/);
+
+  const pricing = bundles.find((b) => b.id === 'pricing-sprint');
+  const pricingNotice = new TextDecoder().decode(buildBundleEntries(root, pricing!)['pricing-sprint/THIRD_PARTY_NOTICES.md']);
+  assert.match(pricingNotice, /mia-ppp\/PMM-Skills/);
+  assert.match(pricingNotice, /stefanoskarakasis\/Product-Marketing-Skills/);
+  assert.match(pricingNotice, /Copyright \(c\) 2025 Corey Haines/);
+  assert.match(pricingNotice, /Permission is hereby granted/);
 });
 
 test('launch-in-a-box bundle includes entry, workflow, and three skill references', () => {

@@ -2,7 +2,7 @@
 
 Recommend a value metric, tier structure, price range, and validation plan for a SaaS product.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

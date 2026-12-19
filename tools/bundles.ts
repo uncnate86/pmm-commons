@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { strToU8 } from 'fflate';
+import { bundleNotices } from './attribution.js';
 
 export interface BundleInput {
   label: string;
@@ -87,6 +88,14 @@ export function buildBundleEntries(root: string, bundle: BundleConfig): Record<s
   if (fs.existsSync(bannedWords)) {
     addText('references/banned-words.md', fs.readFileSync(bannedWords, 'utf8').trim() + '\n');
   }
+
+  const credits = bundle.skills.map((skillId) => {
+    const metaPath = path.join(root, 'skills', skillId, 'meta.yaml');
+    if (!fs.existsSync(metaPath)) return undefined;
+    const meta = parseYaml(fs.readFileSync(metaPath, 'utf8')) as { credit?: string } | null;
+    return meta?.credit;
+  });
+  addText('THIRD_PARTY_NOTICES.md', bundleNotices(credits));
 
   return entries;
 }

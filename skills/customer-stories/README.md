@@ -2,7 +2,7 @@
 
 Turn a customer win and raw notes into a sourced case study, interview questions, customer review pack, and quality gate.
 
-Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

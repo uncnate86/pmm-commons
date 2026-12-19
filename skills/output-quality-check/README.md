@@ -2,7 +2,7 @@
 
 Independently verify whether a PMM artifact meets the originating skill's own stated requirements, with PASS, FAIL, NOT_APPLICABLE, and UNVERIFIABLE rows.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

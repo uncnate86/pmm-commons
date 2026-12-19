@@ -2,7 +2,7 @@
 
 Define a North Star metric and a focused 8 to 16 metric scorecard that a team can maintain every one to two weeks.
 
-Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `stefanoskarakasis/Product-Marketing-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

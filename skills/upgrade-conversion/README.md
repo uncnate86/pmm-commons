@@ -2,7 +2,7 @@
 
 Design in-app paywalls, upgrade screens, and feature gates that ask after the user has seen value, and measure whether they work.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

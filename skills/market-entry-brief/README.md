@@ -2,7 +2,7 @@
 
 Evaluate a new segment or region and return a go, explore, or pass call with labeled market sizing, buyer delta, constraints, and entry risks.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

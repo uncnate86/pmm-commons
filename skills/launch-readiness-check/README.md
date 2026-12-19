@@ -2,7 +2,7 @@
 
 Grade every launch asset against the approved canon before go-live and return a go/no-go scorecard with launch-wide readiness items.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

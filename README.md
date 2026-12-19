@@ -10,7 +10,7 @@ Launch-ready PMM workflows you can run in any agent, fork, and improve in public
 
 Live site: https://uncnate86.github.io/pmm-commons/ · Repo: https://github.com/uncnate86/pmm-commons
 
-Items adapted from other open-source repos keep their MIT license and credit in `meta.yaml` and `README.md`; see `THIRD_PARTY_NOTICES.md`.
+Items adapted from other open-source repos keep their MIT license, a `credit` line in `meta.yaml`, an `ATTRIBUTION.md` inside the item folder, and a source line in `README.md`; bundle zips include a generated `THIRD_PARTY_NOTICES.md`. See `THIRD_PARTY_NOTICES.md` at the repo root.
 
 Every contribution is a folder of plain files in this repo. A build step turns those folders into the website, and CI checks every pull request. No database, no login, no backend.
 

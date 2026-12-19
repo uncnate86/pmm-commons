@@ -1,6 +1,6 @@
 # Third-party notices
 
-Some items under `skills/` are adaptations of MIT-licensed skills published in other open-source repositories. Each adapted item keeps the `license: MIT` field, carries a `credit` line in `meta.yaml`, and names its source in `README.md`. The original copyright and permission notices are reproduced below.
+Some items under `skills/` are adaptations of MIT-licensed skills published in other open-source repositories. Each adapted item keeps the `license: MIT` field, carries a `credit` line in `meta.yaml`, includes an `ATTRIBUTION.md` inside its own folder (so single-item zips carry the notice), and names its source in `README.md`. Bundle zips include a generated `THIRD_PARTY_NOTICES.md` covering the adapted skills they contain. The original copyright and permission notices are reproduced below.
 
 ## Adapted from `mia-ppp/PMM-Skills`
 

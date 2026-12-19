@@ -21,6 +21,10 @@ One folder, one install. This bundle carries the competitor profiling, teardown,
 - `references/battlecard-refresh.md` — dated battlecard refresh rules.
 - `references/banned-words.md` — shared plain-language list.
 
+## Credits
+
+Third-party adaptations in this bundle are credited in `THIRD_PARTY_NOTICES.md` inside the bundle.
+
 ## Source
 
 - Play page: https://uncnate86.github.io/pmm-commons/plays/competitive-takedown

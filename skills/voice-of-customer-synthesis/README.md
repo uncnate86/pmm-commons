@@ -2,7 +2,7 @@
 
 Turn customer notes, calls, and survey comments into structured pains, triggers, exact language, objections, and messaging implications.
 
-Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `adam-lagerhausen/b2b-marketing-skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 

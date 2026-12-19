@@ -21,6 +21,10 @@ One folder, one install. This bundle carries the positioning canvas, message hou
 - `references/messaging-house-check.md` — verdict, claim map, scorecard, and rewrite.
 - `references/banned-words.md` — shared plain-language list.
 
+## Credits
+
+Third-party adaptations in this bundle are credited in `THIRD_PARTY_NOTICES.md` inside the bundle.
+
 ## Source
 
 - Play page: https://uncnate86.github.io/pmm-commons/plays/positioning-sprint

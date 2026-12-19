@@ -2,7 +2,7 @@
 
 Plan a GTM partnership or co-marketing program with a joint value hypothesis, claim status, bilateral approvals, activation, and measurement.
 
-Adapted from `mia-ppp/PMM-Skills` (MIT). See the repo's `THIRD_PARTY_NOTICES.md`.
+Adapted from `mia-ppp/PMM-Skills` (MIT). See `ATTRIBUTION.md` in this folder and the repo's `THIRD_PARTY_NOTICES.md`.
 
 ## Inputs
 
