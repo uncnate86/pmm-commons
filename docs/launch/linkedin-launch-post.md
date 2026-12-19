@@ -2,7 +2,7 @@
 
 Status: draft, not published. Repo is live at https://github.com/uncnate86/pmm-commons and the site at https://uncnate86.github.io/pmm-commons/; confirm D4/D6 before posting.
 
-Voice: first person, plain declaratives, no invented scenes. Facts used: Nathan is a product marketer; he uses ChatGPT, Codex, Claude, and Hermes; the repo's first release has 10 items (8 skills, 1 workflow, 1 stack); CI validates and grades pull requests; items carry evidence-backed statuses. Do not add user counts or contributor names until they exist.
+Voice: first person, plain declaratives, no invented scenes. Facts used: Nathan is a product marketer; he uses ChatGPT, Codex, Claude, and Hermes; the repo's first release has 26 items (24 skills, 1 workflow, 1 stack); CI validates and grades pull requests; items carry evidence-backed statuses. Do not add user counts or contributor names until they exist.
 
 ## Post body
 
