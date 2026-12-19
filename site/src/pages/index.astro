@@ -2,7 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import { loadContributors, loadLibrary } from '../lib/content';
+import { loadPlays } from '../lib/plays';
 import { SITE, withBase } from '../data/site';
+
+const plays = loadPlays().filter((play) => play.id !== 'launch-in-a-box');
 
 const items = loadLibrary();
 const visible = items.filter((item) => item.status !== 'draft' && item.status !== 'deprecated');
@@ -63,6 +66,28 @@ const newsletterAction = SITE.newsletter.buttondownUsername
     </div>
     <div class="grid">
       {featured.map((item) => <ItemCard item={item} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="meta-row" style="display:flex;align-items:baseline;gap:12px">
+      <h2>More one-install plays</h2>
+      <a href={withBase('/plays')} style="font-size:0.9rem">See all plays →</a>
+    </div>
+    <div class="grid">
+      {
+        plays.map((play) => (
+          <article class="card">
+            <span class="badge badge-type">one-install play</span>
+            <h3><a href={withBase(`/plays/${play.id}`)}>{play.title}</a></h3>
+            <p>{play.summary}</p>
+            <div class="btn-row" style="margin:6px 0 0">
+              <a class="btn" href={withBase(`/plays/${play.id}`)}>Run this play</a>
+              <a class="btn" href={withBase(play.bundleUrl)} download>Download bundle</a>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 

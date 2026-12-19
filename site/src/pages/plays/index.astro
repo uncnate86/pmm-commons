@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadPlays } from '../../lib/plays';
+import { withBase } from '../../data/site';
+
+const plays = loadPlays();
+---
+
+<Base
+  title="Plays · pmm-commons"
+  description="One-install PMM plays: positioning, competitive takedown, launch, and enablement. Each bundle carries the workflow and skill references in one folder."
+>
+  <header class="hero">
+    <p class="eyebrow">One-install plays</p>
+    <h1>Run a PMM job end to end, not one prompt.</h1>
+    <p class="lede">
+      Each play is one folder with an entry skill, its workflow, and the skill instructions it chains.
+      Answer three questions to get a copy-ready prompt pack, or download the bundle and unzip it into your agent's skills folder.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase('/launch-in-a-box')}>Run Launch in a Box</a>
+      <a class="btn" href={withBase('/library')}>Browse all 30 items</a>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-top:24px">
+    {
+      plays.map((play) => (
+        <article class="card">
+          <span class="badge badge-type">one-install play</span>
+          <h3>
+            <a href={withBase(play.id === 'launch-in-a-box' ? '/launch-in-a-box' : `/plays/${play.id}`)}>
+              {play.title}
+            </a>
+          </h3>
+          <p>{play.summary}</p>
+          <p class="muted" style="font-size:0.86rem">
+            Includes {play.skills.length} skills: {play.skills.join(', ')}
+          </p>
+          <div class="btn-row" style="margin:6px 0 0">
+            <a class="btn btn-primary" href={withBase(play.id === 'launch-in-a-box' ? '/launch-in-a-box' : `/plays/${play.id}`)}>Run this play</a>
+            <a class="btn" href={withBase(play.bundleUrl)} download>Download bundle</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="panel" style="margin-top:28px">
+    <h2 style="margin-top:0">How a one-install bundle works</h2>
+    <pre class="install-command"><code>unzip &lt;play&gt;-bundle.zip -d ~/.claude/skills/</code></pre>
+    <p class="muted">
+      The zip creates one <code>&lt;play&gt;/</code> folder with <code>SKILL.md</code> and a <code>references/</code> folder containing the
+      workflow and skill instructions. For Codex, Hermes, or another Agent Skills tool, unzip into that agent's skills folder.
+      No install is needed to run the prompt pack from a play page.
+    </p>
+  </section>
+</Base>

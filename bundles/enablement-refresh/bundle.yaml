@@ -1,0 +1,18 @@
+id: enablement-refresh
+title: Enablement Refresh
+summary: Build a sourced objection library, a sales narrative deck outline, and a discovery call plan for the next buyer conversation.
+inputs:
+  - label: "1. What are you selling, and who is the buyer?"
+    placeholder: "Product or feature, ICP, buying roles, and the sales motion (first call, demo, enterprise, or trial)."
+  - label: "2. What are you hearing in sales calls?"
+    placeholder: "Call notes, win/loss notes, objections, discovery notes, and demo areas. Note who said each item: buyer or seller."
+  - label: "3. What positioning, proof, and current sales assets do you have?"
+    placeholder: "Approved positioning, proof points, current deck or one-pager, pricing motion, and known gaps."
+outputs:
+  - Sourced objection library with evidence, priority, conflicts, and handoffs
+  - Sales narrative deck outline with slide messages, talk tracks, and demo moment
+  - Discovery call plan with lead hypothesis, open questions, and fast disqualify line
+skills:
+  - objection-intelligence
+  - sales-narrative-deck
+  - discovery-call-prep

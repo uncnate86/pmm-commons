@@ -1,0 +1,18 @@
+id: competitive-takedown
+title: Competitive Takedown
+summary: Build a sourced competitor profile, a teardown brief, and a refreshed sales battlecard from public evidence.
+inputs:
+  - label: "1. Which competitor or alternative are you covering, and by when?"
+    placeholder: "Competitor name, alternatives buyers compare, and the date window. Example: Acme Insights, checked this quarter."
+  - label: "2. Who is your buyer, and how do you win today?"
+    placeholder: "Your ICP, positioning, proof points, and the main objections sales hears about this competitor."
+  - label: "3. What public sources, win/loss notes, or existing battlecard do you have?"
+    placeholder: "Pricing pages, docs, release notes, reviews, call notes, and the last battlecard. Mark what is missing."
+outputs:
+  - Sourced competitor profile with change register and evidence gaps
+  - Competitive teardown with evidence log, claims, and implications
+  - Refreshed battlecard with dated evidence, objections, and talk tracks
+skills:
+  - competitor-profiling
+  - competitive-teardown
+  - battlecard-refresh

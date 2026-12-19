@@ -1,0 +1,18 @@
+id: positioning-sprint
+title: Positioning Sprint
+summary: Turn customer evidence into an evidence-backed positioning canvas, a message house, and an audited launch draft in one run.
+inputs:
+  - label: "1. What are you positioning, and what triggers the search?"
+    placeholder: "Product or feature, buyer trigger, and any launch date. Example: Harbor Metrics weekly NRR digest, trigger is a board request for weekly NRR."
+  - label: "2. Who is it for, and what do they use today?"
+    placeholder: "Buyer and user roles, company size, and the alternatives or competitors you know."
+  - label: "3. What customer evidence, product notes, and proof do you have?"
+    placeholder: "Call notes, win/loss notes, product notes, proof points, and any draft copy to audit. Mark what is missing; the skills will ask or mark it."
+outputs:
+  - Positioning canvas with readback, evidence, 3 attributes, 35-word statement, and risk
+  - Message house with roof and up to three pillars
+  - Messaging audit with verdict, claim map, scorecard, and rewrite
+skills:
+  - positioning-canvas
+  - message-house
+  - messaging-house-check

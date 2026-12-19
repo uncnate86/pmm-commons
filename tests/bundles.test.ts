@@ -7,6 +7,21 @@ import { buildBundleEntries, loadBundles } from '../tools/bundles.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('every bundle builds a zip with its entry, README, and skill references', () => {
+  const bundles = loadBundles(root);
+  assert.ok(bundles.length >= 4);
+  for (const bundle of bundles) {
+    const entries = buildBundleEntries(root, bundle);
+    const names = Object.keys(entries);
+    assert.ok(names.includes(`${bundle.id}/SKILL.md`), `${bundle.id} SKILL.md`);
+    assert.ok(names.includes(`${bundle.id}/README.md`), `${bundle.id} README.md`);
+    for (const skillId of bundle.skills) {
+      assert.ok(names.includes(`${bundle.id}/references/${skillId}.md`), `${bundle.id} ${skillId}`);
+    }
+    assert.ok(names.includes(`${bundle.id}/references/banned-words.md`), `${bundle.id} banned words`);
+  }
+});
+
 test('launch-in-a-box bundle includes entry, workflow, and three skill references', () => {
   const bundles = loadBundles(root);
   const bundle = bundles.find((b) => b.id === 'launch-in-a-box');
@@ -22,6 +37,7 @@ test('launch-in-a-box bundle includes entry, workflow, and three skill reference
   assert.ok(names.includes('launch-in-a-box/references/launch-brief.md'));
   assert.ok(names.includes('launch-in-a-box/references/messaging-house-check.md'));
   assert.ok(names.includes('launch-in-a-box/references/banned-words.md'));
+  assert.ok(!names.some((name) => name.startsWith('/')));
 
   const skill = new TextDecoder().decode(entries['launch-in-a-box/SKILL.md']);
   assert.match(skill, /^---\nname: launch-in-a-box\ndescription:/);

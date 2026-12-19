@@ -1,5 +1,18 @@
 id: launch-in-a-box
 title: Launch in a Box
+summary: Turn a product or feature launch into an evidence-backed positioning canvas, launch brief, audited announcement, and readiness checklist.
+inputs:
+  - label: "1. What are you launching, and when?"
+    placeholder: "Feature or product, launch date, hard deadlines. Example: Weekly NRR digest, launching 2027-02-10, board season starts 2027-02-18."
+  - label: "2. Who is it for, and what do they use today?"
+    placeholder: "Buyer role, company size, trigger, and the alternatives or competitors you know."
+  - label: "3. What proof or notes can you use?"
+    placeholder: "Cleared customer proof, links, numbers, team constraints, and what you cannot say. Unknowns are fine and will be marked [to verify]."
+outputs:
+  - Positioning canvas with readback, evidence, 3 attributes, 35-word statement, and risk
+  - Launch brief with tier, audience, message, channels, owners, timeline, risks, and readiness handoff
+  - Announcement copy plus messaging audit with verdict and claim map
+  - Readiness checklist with status, owner, and due date
 workflow: launch-in-a-box
 skills:
   - positioning-canvas

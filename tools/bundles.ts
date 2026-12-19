@@ -3,11 +3,19 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { strToU8 } from 'fflate';
 
+export interface BundleInput {
+  label: string;
+  placeholder?: string;
+}
+
 export interface BundleConfig {
   id: string;
   title: string;
-  workflow: string;
+  summary?: string;
+  workflow?: string;
   skills: string[];
+  inputs?: BundleInput[];
+  outputs?: string[];
 }
 
 const BUNDLES_DIR = 'bundles';
@@ -21,14 +29,17 @@ export function loadBundles(root: string): BundleConfig[] {
     const file = path.join(dir, entry.name, 'bundle.yaml');
     if (!fs.existsSync(file)) continue;
     const raw = parseYaml(fs.readFileSync(file, 'utf8')) as Partial<BundleConfig> | null;
-    if (!raw?.id || !raw.workflow || !Array.isArray(raw.skills) || raw.skills.length === 0) {
+    if (!raw?.id || !Array.isArray(raw.skills) || raw.skills.length === 0) {
       throw new Error(`Invalid bundle.yaml in ${BUNDLES_DIR}/${entry.name}`);
     }
     bundles.push({
       id: raw.id,
       title: raw.title ?? raw.id,
+      summary: raw.summary,
       workflow: raw.workflow,
       skills: raw.skills,
+      inputs: Array.isArray(raw.inputs) ? raw.inputs : undefined,
+      outputs: Array.isArray(raw.outputs) ? raw.outputs : undefined,
     });
   }
   return bundles;
@@ -57,10 +68,13 @@ export function buildBundleEntries(root: string, bundle: BundleConfig): Record<s
 
   addText('SKILL.md', readRequired(root, `${BUNDLES_DIR}/${bundle.id}/SKILL.md`).trim() + '\n');
   addText('README.md', readRequired(root, `${BUNDLES_DIR}/${bundle.id}/README.md`).trim() + '\n');
-  addText(
-    'references/workflow.md',
-    stripFrontmatter(readRequired(root, `workflows/${bundle.workflow}/WORKFLOW.md`)) + '\n'
-  );
+
+  const workflowPath = bundle.workflow
+    ? `workflows/${bundle.workflow}/WORKFLOW.md`
+    : `${BUNDLES_DIR}/${bundle.id}/WORKFLOW.md`;
+  if (fs.existsSync(path.join(root, workflowPath))) {
+    addText('references/workflow.md', stripFrontmatter(readRequired(root, workflowPath)) + '\n');
+  }
 
   for (const skillId of bundle.skills) {
     addText(

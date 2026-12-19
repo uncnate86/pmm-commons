@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPlayPromptData, loadPlays, type Play } from '../../lib/plays';
+import { GITHUB_BASE, withBase } from '../../data/site';
+import { loadLibrary } from '../../lib/content';
+
+export function getStaticPaths() {
+  return loadPlays()
+    .filter((play) => play.id !== 'launch-in-a-box')
+    .map((play) => ({ params: { id: play.id }, props: { play } }));
+}
+
+const { play } = Astro.props as { play: Play };
+const promptData = getPlayPromptData(play);
+const library = loadLibrary();
+const byId = new Map(library.map((item) => [item.id, item]));
+const skillItems = play.skills.map((id) => byId.get(id)).filter(Boolean);
+---
+
+<Base title={`${play.title} · Plays · pmm-commons`} description={play.summary}>
+  <header class="hero">
+    <p class="eyebrow">Play · {play.title}</p>
+    <h1>{play.title}</h1>
+    <p class="lede">{play.summary}</p>
+    <p class="muted">
+      One-install bundle · {play.skills.length} skills · runs in Claude, Codex, Hermes, ChatGPT, and Gemini
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase(play.bundleUrl)} download>Download one-install bundle</a>
+      <a class="btn" href={withBase('/plays')}>All plays</a>
+    </div>
+  </header>
+
+  <section class="panel" style="margin-top:8px">
+    <h2 style="margin-top:0">Install once: one zip, one folder</h2>
+    <p>
+      The bundle carries the play and all {play.skills.length} skill instructions inside one <code>{play.id}/</code> folder.
+      Unzip it into your agent's skills folder:
+    </p>
+    <pre class="install-command"><code>unzip {play.id}-bundle.zip -d ~/.claude/skills/</code></pre>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase(play.bundleUrl)} download>Download {play.id}-bundle.zip</a>
+      <a class="btn" href={`${GITHUB_BASE}/tree/main/bundles/${play.id}`}>Bundle source on GitHub</a>
+    </div>
+  </section>
+
+  <div class="play-layout">
+    <section class="panel">
+      <h2 style="margin-top:0">Three inputs</h2>
+      <form id="play-form" class="play-form">
+        {
+          play.inputs.map((input, index) => (
+            <div class="field">
+              <label for={`play-input-${index}`}>{input.label}</label>
+              <textarea
+                id={`play-input-${index}`}
+                name={`input-${index}`}
+                class="play-input"
+                rows="4"
+                required
+                placeholder={input.placeholder ?? ''}
+              />
+            </div>
+          ))
+        }
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn btn-primary" type="submit">Build my prompt pack</button>
+        </div>
+        <p class="muted form-note">
+          Nothing is sent anywhere. This page builds the prompt in your browser from the public bundle files.
+        </p>
+        <p id="play-error" class="play-error" role="alert" hidden>Fill in all inputs to build the prompt pack.</p>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2 style="margin-top:0">What you get</h2>
+      <p class="muted">One markdown file with these sections:</p>
+      <ol class="output-list">
+        {play.outputs.map((output) => <li>{output}</li>)}
+      </ol>
+      <p class="muted" style="margin-top:14px">
+        Human checkpoints are listed in the play instructions; the agent stops for approval unless you override the stops.
+      </p>
+    </aside>
+  </div>
+
+  <section id="result" class="panel play-result" hidden>
+    <div class="result-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom:4px">Prompt pack ready</p>
+        <h2 style="margin:0">Paste this into your agent</h2>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn btn-primary" type="button" id="copy-prompt">Copy prompt</button>
+        <button class="btn" type="button" id="download-prompt">Download .md</button>
+      </div>
+    </div>
+    <p class="muted" id="prompt-meta"></p>
+    <label class="skip-link" for="prompt-output">Generated prompt</label>
+    <textarea id="prompt-output" class="prompt-output" rows="18" readonly></textarea>
+    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    <div class="next-steps">
+      <h3>Run it now</h3>
+      <p>Paste the prompt into Claude, Codex, Hermes, ChatGPT, or Gemini. No install is needed for this run.</p>
+      <h3>Install for repeat use</h3>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={withBase(play.bundleUrl)} download>Download one-install bundle</a>
+        <a class="btn" href={withBase('/plays')}>All plays</a>
+      </div>
+      <p class="muted">
+        Skills this play chains:
+        {skillItems.map((item, index) => (
+          <>
+            {index > 0 && ', '}
+            <a href={withBase(`/library/${item!.id}`)}>{item!.title}</a>
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <script type="application/json" id="play-data" data-play-id={play.id} set:html={JSON.stringify(promptData).replace(/</g, '\\u003c')}></script>
+  <script>
+    import { buildPlayPrompt } from '../../lib/play-prompt';
+    const dataEl = document.getElementById('play-data');
+    const form = document.getElementById('play-form');
+    const errorEl = document.getElementById('play-error');
+    const resultEl = document.getElementById('result');
+    const outputEl = document.getElementById('prompt-output');
+    const metaEl = document.getElementById('prompt-meta');
+    const statusEl = document.getElementById('copy-status');
+    const inputs = Array.from(document.querySelectorAll('.play-input'));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const answers = inputs.map((el) => (el.value || '').trim());
+      if (answers.some((answer) => !answer)) {
+        errorEl.hidden = false;
+        resultEl.hidden = true;
+        return;
+      }
+      errorEl.hidden = true;
+      const data = JSON.parse(dataEl.textContent || '{}');
+      const prompt = buildPlayPrompt(data, answers);
+      outputEl.value = prompt;
+      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the play and ${data.skills.length} skill instructions`;
+      statusEl.textContent = '';
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('copy-prompt').addEventListener('click', async () => {
+      const text = outputEl.value;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          outputEl.focus();
+          outputEl.select();
+          document.execCommand('copy');
+        }
+        statusEl.textContent = 'Copied. Paste it into your agent to start the play.';
+      } catch {
+        outputEl.focus();
+        outputEl.select();
+        statusEl.textContent = 'Select the text above and copy it with Cmd/Ctrl+C.';
+      }
+    });
+
+    document.getElementById('download-prompt').addEventListener('click', () => {
+      const blob = new Blob([outputEl.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${dataEl.dataset.playId || 'play'}-prompt.md`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      statusEl.textContent = 'Downloaded prompt pack.';
+    });
+  </script>
+</Base>
