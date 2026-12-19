@@ -1,0 +1,278 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../data/site';
+---
+
+<Base
+  title="Company context builder · pmm-commons"
+  description="Fill in product, ICP, competitors, voice, proof, and positioning once. Download company-context.md so any pmm-commons item can read it first."
+>
+  <header class="hero">
+    <p class="eyebrow">Company context builder</p>
+    <h1>Fill it in once. Every skill reads it first.</h1>
+    <p class="lede">
+      Answer the fields below and download <code>company-context.md</code>. Items marked "reads company context" use it
+      for your product, ICP, competitors, voice, and proof, so you do not repeat the same background in every prompt.
+    </p>
+    <p class="muted">
+      Nothing is sent anywhere. Drafts stay in this browser until you clear them. Keep real customer data and secrets out of files you share.
+    </p>
+  </header>
+
+  <form id="context-form" class="panel play-form" style="margin-top:22px">
+    <fieldset class="context-fieldset">
+      <legend>Product</legend>
+      <div class="field">
+        <label for="productName">Product name</label>
+        <input id="productName" name="productName" type="text" placeholder="Harbor Metrics" />
+      </div>
+      <div class="field">
+        <label for="productSentence">What it does (one sentence)</label>
+        <textarea id="productSentence" name="productSentence" rows="2" placeholder="Weekly NRR reporting for B2B SaaS finance teams, built from billing and CRM exports finance owns."></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="buyer">Who buys it</label>
+          <input id="buyer" name="buyer" type="text" placeholder="VP Finance and Head of RevOps at B2B SaaS companies, 50 to 500 employees" />
+        </div>
+        <div class="field">
+          <label for="pricing">How it is priced</label>
+          <input id="pricing" name="pricing" type="text" placeholder="Starter $99/mo; Growth $499/mo; Enterprise custom" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="context-fieldset">
+      <legend>ICP</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label for="segment">Primary segment</label>
+          <input id="segment" name="segment" type="text" placeholder="B2B SaaS, 50 to 500 employees, US" />
+        </div>
+        <div class="field">
+          <label for="trigger">Trigger event (what makes a buyer look)</label>
+          <input id="trigger" name="trigger" type="text" placeholder="The board asks for a weekly net revenue retention view" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="jobs">Jobs to be done</label>
+        <textarea id="jobs" name="jobs" rows="2" placeholder="Give finance a weekly NRR number they can defend without a data-team project."></textarea>
+      </div>
+      <div class="field">
+        <label for="objections">Common objections</label>
+        <textarea id="objections" name="objections" rows="2" placeholder="We already have a warehouse; security review; price versus a spreadsheet."></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="context-fieldset">
+      <legend>Competitors</legend>
+      <div class="competitor-grid competitor-head" aria-hidden="true">
+        <span>Competitor</span><span>Category</span><span>Strength</span><span>Weakness</span>
+      </div>
+      {
+        [0, 1, 2].map((index) => (
+          <div class="competitor-grid">
+            <label class="skip-link" for={`competitor-${index}-name`}>Competitor {index + 1} name</label>
+            <input id={`competitor-${index}-name`} name={`competitor-${index}-name`} type="text" placeholder={index === 0 ? 'Acme Insights' : 'Competitor or alternative'} />
+            <label class="skip-link" for={`competitor-${index}-category`}>Competitor {index + 1} category</label>
+            <input id={`competitor-${index}-category`} name={`competitor-${index}-category`} type="text" placeholder="Enterprise BI" />
+            <label class="skip-link" for={`competitor-${index}-strength`}>Competitor {index + 1} strength</label>
+            <input id={`competitor-${index}-strength`} name={`competitor-${index}-strength`} type="text" placeholder="Deep BI suite" />
+            <label class="skip-link" for={`competitor-${index}-weakness`}>Competitor {index + 1} weakness</label>
+            <input id={`competitor-${index}-weakness`} name={`competitor-${index}-weakness`} type="text" placeholder="Data team must join" />
+          </div>
+        ))
+      }
+    </fieldset>
+
+    <fieldset class="context-fieldset">
+      <legend>Voice and proof</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label for="voice">Voice (three adjectives)</label>
+          <input id="voice" name="voice" type="text" placeholder="plain, direct, practical" />
+        </div>
+        <div class="field">
+          <label for="wordsUse">Words we use</label>
+          <input id="wordsUse" name="wordsUse" type="text" placeholder="weekly NRR, finance-owned, invoice trace" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="wordsAvoid">Words we avoid</label>
+        <textarea id="wordsAvoid" name="wordsAvoid" rows="2" placeholder="leverage, seamless, best-in-class, dashboard"></textarea>
+      </div>
+      <div class="field">
+        <label for="proof">Proof points (metrics, logos, quotes that are public)</label>
+        <textarea id="proof" name="proof" rows="3" placeholder="One 140-person SaaS company cut monthly close reporting from nine days to two. Scope: monthly close only."></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="context-fieldset">
+      <legend>Positioning</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label for="category">Category we compete in</label>
+          <input id="category" name="category" type="text" placeholder="Revenue reporting for finance teams" />
+        </div>
+        <div class="field">
+          <label for="alternative">Primary alternative (including "do nothing")</label>
+          <input id="alternative" name="alternative" type="text" placeholder="A RevOps-owned spreadsheet" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="wedge">Our wedge (one sentence)</label>
+        <textarea id="wedge" name="wedge" rows="2" placeholder="Weekly NRR from the billing and CRM exports finance already owns."></textarea>
+      </div>
+      <div class="field">
+        <label for="message">Message we repeat everywhere</label>
+        <textarea id="message" name="message" rows="2" placeholder="Weekly NRR, in your inbox Monday."></textarea>
+      </div>
+    </fieldset>
+
+    <div class="btn-row" style="margin-bottom:0">
+      <button class="btn btn-primary" type="submit">Build company-context.md</button>
+      <button class="btn" type="button" id="clear-context">Clear draft</button>
+    </div>
+    <p class="muted form-note">Drafts are saved only in this browser. Download the file and place it next to the work where you run your agent.</p>
+  </form>
+
+  <section id="result" class="panel play-result" hidden>
+    <div class="result-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom:4px">Context ready</p>
+        <h2 style="margin:0">Download company-context.md</h2>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn btn-primary" type="button" id="copy-context">Copy file</button>
+        <button class="btn" type="button" id="download-context">Download .md</button>
+      </div>
+    </div>
+    <label class="skip-link" for="context-output">Generated company context</label>
+    <textarea id="context-output" class="prompt-output" rows="18" readonly></textarea>
+    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    <p class="muted">
+      Next: open a <a href={withBase('/plays')}>play</a>, paste the context into your agent workspace, and run the play.
+      Every item marked "reads company context" will use it first.
+    </p>
+  </section>
+
+  <script>
+    import { buildCompanyContext, EMPTY_COMPANY_CONTEXT, type CompanyContextFields } from '../lib/company-context';
+
+    const STORAGE_KEY = 'pmm-company-context-v1';
+    const form = document.getElementById('context-form') as HTMLFormElement;
+    const result = document.getElementById('result') as HTMLElement;
+    const output = document.getElementById('context-output') as HTMLTextAreaElement;
+    const status = document.getElementById('copy-status') as HTMLElement;
+
+    function readForm(): CompanyContextFields {
+      const data = new FormData(form);
+      const value = (name: string) => String(data.get(name) || '');
+      return {
+        productName: value('productName'),
+        productSentence: value('productSentence'),
+        buyer: value('buyer'),
+        pricing: value('pricing'),
+        segment: value('segment'),
+        trigger: value('trigger'),
+        jobs: value('jobs'),
+        objections: value('objections'),
+        competitors: [0, 1, 2].map((index) => ({
+          name: value(`competitor-${index}-name`),
+          category: value(`competitor-${index}-category`),
+          strength: value(`competitor-${index}-strength`),
+          weakness: value(`competitor-${index}-weakness`),
+        })),
+        voice: value('voice'),
+        wordsUse: value('wordsUse'),
+        wordsAvoid: value('wordsAvoid'),
+        proof: value('proof'),
+        category: value('category'),
+        wedge: value('wedge'),
+        alternative: value('alternative'),
+        message: value('message'),
+      };
+    }
+
+    function restoreDraft(): void {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const draft = JSON.parse(raw) as CompanyContextFields;
+        const set = (name: string, value: string | undefined) => {
+          const el = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+          if (el) el.value = value ?? '';
+        };
+        for (const key of ['productName', 'productSentence', 'buyer', 'pricing', 'segment', 'trigger', 'jobs', 'objections', 'voice', 'wordsUse', 'wordsAvoid', 'proof', 'category', 'wedge', 'alternative', 'message'] as const) {
+          set(key, draft[key]);
+        }
+        draft.competitors?.forEach((competitor, index) => {
+          set(`competitor-${index}-name`, competitor.name);
+          set(`competitor-${index}-category`, competitor.category);
+          set(`competitor-${index}-strength`, competitor.strength);
+          set(`competitor-${index}-weakness`, competitor.weakness);
+        });
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function saveDraft(): void {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(readForm()));
+    }
+
+    restoreDraft();
+    form.addEventListener('input', saveDraft);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = readForm();
+      const markdown = buildCompanyContext(fields);
+      output.value = markdown;
+      status.textContent = '';
+      result.hidden = false;
+      saveDraft();
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('clear-context')?.addEventListener('click', () => {
+      form.reset();
+      localStorage.removeItem(STORAGE_KEY);
+      result.hidden = true;
+      output.value = '';
+      status.textContent = 'Draft cleared.';
+    });
+
+    document.getElementById('copy-context')?.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(output.value);
+        } else {
+          output.focus();
+          output.select();
+          document.execCommand('copy');
+        }
+        status.textContent = 'Copied. Save it as company-context.md next to your agent work.';
+      } catch {
+        output.focus();
+        output.select();
+        status.textContent = 'Select the text above and copy it with Cmd/Ctrl+C.';
+      }
+    });
+
+    document.getElementById('download-context')?.addEventListener('click', () => {
+      const blob = new Blob([output.value], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'company-context.md';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = 'Downloaded company-context.md.';
+    });
+
+    void EMPTY_COMPANY_CONTEXT;
+  </script>
+</Base>

@@ -1,6 +1,6 @@
 {
   "name": "pmm-commons",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "description": "The open-source workbench for product marketers: tested AI workflows you can fork, run in any agent, and improve in public.",

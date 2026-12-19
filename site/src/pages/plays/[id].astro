@@ -68,6 +68,7 @@ const skillItems = play.skills.map((id) => byId.get(id)).filter(Boolean);
         </div>
         <p class="muted form-note">
           Nothing is sent anywhere. This page builds the prompt in your browser from the public bundle files.
+          Need a company context file? <a href={withBase('/company-context')}>Build company-context.md</a>.
         </p>
         <p id="play-error" class="play-error" role="alert" hidden>Fill in all inputs to build the prompt pack.</p>
       </form>

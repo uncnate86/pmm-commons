@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadLibrary, loadTools, type LibraryItem } from '../../lib/content';
+import { loadPlays } from '../../lib/plays';
 import { GITHUB_BASE, withBase } from '../../data/site';
 
 export function getStaticPaths() {
@@ -14,6 +15,9 @@ const { item } = Astro.props as { item: LibraryItem };
 const tools = loadTools();
 const installTools = tools.filter((tool) => tool.id !== 'generic');
 const cliTool = tools.find((tool) => tool.id === 'generic');
+const usedInPlays = loadPlays().filter(
+  (play) => play.id === item.id || play.workflow === item.id || play.skills.includes(item.id)
+);
 ---
 
 <Base title={`${item.title} · pmm-commons`} description={item.summary}>
@@ -186,7 +190,10 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
           <li><strong>Updated</strong>{item.updated}</li>
           <li><strong>License</strong><a href={`${GITHUB_BASE}/blob/main/${item.folder}/meta.yaml`}>{item.license}</a></li>
           {item.credit && <li><strong>Credit</strong>{item.credit}</li>}
-          <li><strong>Context file</strong>{item.context_file ? 'Reads company-context.md first' : 'Not required'}</li>
+          <li>
+            <strong>Context file</strong>
+            {item.context_file ? <a href={withBase('/company-context')}>Reads company-context.md first</a> : 'Not required'}
+          </li>
           <li>
             <strong>Jobs</strong>
             {item.jobLabels.join(', ')}
@@ -208,6 +215,24 @@ const cliTool = tools.find((tool) => tool.id === 'generic');
           }
         </ul>
       </div>
+
+      {
+        usedInPlays.length > 0 && (
+          <div class="panel">
+            <h2 style="margin:0 0 8px;font-size:1.05rem">Used in plays</h2>
+            <ul style="margin:0;padding-left:18px">
+              {usedInPlays.map((play) => (
+                <li style="margin-bottom:6px">
+                  <a href={withBase(play.id === 'launch-in-a-box' ? '/launch-in-a-box' : `/plays/${play.id}`)}>{play.title}</a>
+                  {' · '}
+                  <a href={withBase(play.bundleUrl)} download>bundle</a>
+                </li>
+              ))}
+            </ul>
+            <p class="muted" style="font-size:0.84rem;margin:8px 0 0">A play installs this item with the skills it chains in one folder.</p>
+          </div>
+        )
+      }
 
       <div class="panel">
         <h2 style="margin:0 0 8px;font-size:1.05rem">Inputs</h2>

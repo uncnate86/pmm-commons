@@ -1,12 +1,16 @@
 # pmm-commons CLI
 
-Install a pmm-commons item into your agent from the command line.
+Install a pmm-commons item or one-install play into your agent from the command line.
 
 ```bash
 npx pmm-commons add positioning-canvas --tool claude
 npx pmm-commons add launch-in-a-box --tool codex --dir ./skills
 npx pmm-commons add competitive-teardown --tool chatgpt
+npx pmm-commons add-play launch-in-a-box --tool claude
+npx pmm-commons add-play pricing-sprint --tool hermes
 ```
+
+`add-play` downloads `<play>-bundle.zip` and installs one folder containing `SKILL.md` and its `references/`. It supports `claude`, `codex`, and `hermes`; for ChatGPT or Gemini, use the play page prompt pack.
 
 ## Options
 

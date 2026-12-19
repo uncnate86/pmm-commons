@@ -4,8 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 import { unzipSync } from 'fflate';
 
-const VERSION = '0.1.0';
-const DEFAULT_SOURCE = process.env.PMM_COMMONS_SOURCE || 'https://pmm-commons.pages.dev/downloads';
+const VERSION = '1.8.0';
+const DEFAULT_SOURCE = process.env.PMM_COMMONS_SOURCE || 'https://uncnate86.github.io/pmm-commons/downloads';
+const SITE_URL = 'https://uncnate86.github.io/pmm-commons';
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const TOOL_TARGETS = {
@@ -21,19 +22,21 @@ function usage() {
   console.log(`pmm-commons ${VERSION}
 
 Usage:
-  pmm-commons add <id> --tool <claude|codex|hermes|chatgpt|gemini|generic> [options]
+  pmm-commons add <item-id> --tool <claude|codex|hermes|chatgpt|gemini|generic> [options]
+  pmm-commons add-play <play-id> --tool <claude|codex|hermes> [options]
 
 Options:
   --tool <name>     Target tool (default: claude)
   --dir <path>      Install directory (overrides the tool default)
-  --source <value>  Item zip base URL or local folder (default: ${DEFAULT_SOURCE})
-  --force           Overwrite an existing item folder
+  --source <value>  Zip base URL or local downloads folder (default: ${DEFAULT_SOURCE})
+  --force           Overwrite an existing folder
   --help, --version
 
 Examples:
   npx pmm-commons add positioning-canvas --tool claude
   npx pmm-commons add launch-in-a-box --tool codex --dir ./skills
-  npx pmm-commons add competitive-teardown --tool chatgpt
+  npx pmm-commons add-play launch-in-a-box --tool claude
+  npx pmm-commons add-play pricing-sprint --tool hermes
 `);
 }
 
@@ -52,20 +55,58 @@ function parseArgs(argv) {
   return { command, id, options };
 }
 
-async function loadZip(id, source) {
+async function loadZip(filename, source) {
   if (/^https?:\/\//i.test(source)) {
-    const url = `${source.replace(/\/+$/, '')}/${id}.zip`;
+    const url = `${source.replace(/\/+$/, '')}/${filename}`;
     const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) {
       throw new Error(`Could not download ${url} (HTTP ${response.status})`);
     }
     return new Uint8Array(await response.arrayBuffer());
   }
-  const file = path.join(path.resolve(source), `${id}.zip`);
+  const file = path.join(path.resolve(source), filename);
   if (!fs.existsSync(file)) {
     throw new Error(`Zip not found: ${file}. Pass --source with the downloads folder or site URL.`);
   }
   return new Uint8Array(fs.readFileSync(file));
+}
+
+function unzipEntries(id, filename, zipBytes) {
+  try {
+    return unzipSync(zipBytes);
+  } catch (error) {
+    throw new Error(`Could not unzip ${filename} for ${id}: ${error.message}`);
+  }
+}
+
+function stripRootFolder(entries) {
+  const files = new Map();
+  for (const [name, data] of Object.entries(entries)) {
+    if (name.endsWith('/')) continue;
+    const relative = name.includes('/') ? name.slice(name.indexOf('/') + 1) : name;
+    if (relative) files.set(relative, data);
+  }
+  return files;
+}
+
+function writeFiles(id, tool, options, files, label) {
+  const home = os.homedir();
+  const target = options.dir ? path.resolve(options.dir) : TOOL_TARGETS[tool](id, home);
+  if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
+    if (!options.force) {
+      throw new Error(`${target} already exists. Re-run with --force to overwrite.`);
+    }
+  }
+  for (const [relative, data] of files) {
+    const destination = path.join(target, relative);
+    if (!destination.startsWith(target + path.sep)) {
+      throw new Error(`Refusing to write outside the target folder: ${relative}`);
+    }
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, data);
+  }
+  console.log(`Installed ${label} ${id} to ${target}`);
+  console.log(`Files: ${[...files.keys()].join(', ')}`);
 }
 
 function stripFrontmatter(markdown) {
@@ -81,21 +122,11 @@ async function addItem(id, options) {
     throw new Error(`Unknown tool "${tool}". Use one of: ${[...Object.keys(TOOL_TARGETS), ...CHAT_TOOLS].join(', ')}`);
   }
 
-  const zipBytes = await loadZip(id, options.source);
-  let entries;
-  try {
-    entries = unzipSync(zipBytes);
-  } catch (error) {
-    throw new Error(`Could not unzip ${id}.zip: ${error.message}`);
-  }
+  const zipBytes = await loadZip(`${id}.zip`, options.source);
+  const entries = unzipEntries(id, `${id}.zip`, zipBytes);
 
   // Strip the leading "<id>/" folder so files install directly into the target.
-  const files = new Map();
-  for (const [name, data] of Object.entries(entries)) {
-    if (name.endsWith('/')) continue;
-    const relative = name.includes('/') ? name.slice(name.indexOf('/') + 1) : name;
-    if (relative) files.set(relative, data);
-  }
+  const files = stripRootFolder(entries);
   if (files.size === 0) {
     throw new Error(`Zip for ${id} is empty`);
   }
@@ -110,26 +141,30 @@ async function addItem(id, options) {
     return;
   }
 
-  const home = os.homedir();
-  const target = options.dir ? path.resolve(options.dir) : TOOL_TARGETS[tool](id, home);
+  writeFiles(id, tool, options, files, 'item');
+}
 
-  if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
-    if (!options.force) {
-      throw new Error(`${target} already exists. Re-run with --force to overwrite.`);
-    }
+async function addPlay(id, options) {
+  if (!ID_RE.test(id)) {
+    throw new Error(`Invalid play id "${id}": use kebab-case (lowercase letters, digits, single hyphens)`);
   }
-
-  for (const [relative, data] of files) {
-    const destination = path.join(target, relative);
-    if (!destination.startsWith(target + path.sep)) {
-      throw new Error(`Refusing to write outside the target folder: ${relative}`);
-    }
-    fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.writeFileSync(destination, data);
+  const tool = options.tool;
+  if (CHAT_TOOLS.has(tool)) {
+    throw new Error(
+      `add-play installs one Agent Skills folder for claude, codex, or hermes. For ${tool}, open ${SITE_URL}/plays/${id} to copy the prompt pack.`
+    );
   }
-
-  console.log(`Installed ${id} to ${target}`);
-  console.log(`Files: ${[...files.keys()].join(', ')}`);
+  if (!TOOL_TARGETS[tool]) {
+    throw new Error(`Unknown tool "${tool}". Use one of: ${Object.keys(TOOL_TARGETS).join(', ')}`);
+  }
+  const filename = `${id}-bundle.zip`;
+  const zipBytes = await loadZip(filename, options.source);
+  const entries = unzipEntries(id, filename, zipBytes);
+  const files = stripRootFolder(entries);
+  if (!files.has('SKILL.md')) {
+    throw new Error(`Bundle for ${id} has no SKILL.md`);
+  }
+  writeFiles(id, tool, options, files, 'play');
 }
 
 async function main() {
@@ -143,13 +178,18 @@ async function main() {
     return;
   }
   const { command, id, options } = parseArgs(argv);
-  if (command !== 'add') {
-    throw new Error(`Unknown command "${command}". Try: pmm-commons add <id> --tool claude`);
+  if (command !== 'add' && command !== 'add-play') {
+    throw new Error(`Unknown command "${command}". Try: pmm-commons add <id> --tool claude or pmm-commons add-play <play> --tool claude`);
   }
   if (!id) {
-    throw new Error('Missing item id. Example: pmm-commons add positioning-canvas --tool claude');
+    throw new Error(
+      command === 'add-play'
+        ? 'Missing play id. Example: pmm-commons add-play launch-in-a-box --tool claude'
+        : 'Missing item id. Example: pmm-commons add positioning-canvas --tool claude'
+    );
   }
-  await addItem(id, options);
+  if (command === 'add-play') await addPlay(id, options);
+  else await addItem(id, options);
 }
 
 main().catch((error) => {
