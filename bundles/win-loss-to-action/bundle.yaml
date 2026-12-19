@@ -1,0 +1,18 @@
+id: win-loss-to-action
+title: Win/Loss to Action
+summary: Turn five or more win/loss interview notes into patterns, an objection library, and a discovery call plan that tests the findings.
+inputs:
+  - label: "1. Which deals are in the sample, and what period do they cover?"
+    placeholder: "At least five anonymized win/loss notes or interview summaries with outcome, segment, competitor, and date."
+  - label: "2. What do the notes say about why buyers chose or left?"
+    placeholder: "Paste buyer words and call notes. Label seller summaries separately; do not send customer names or personal data."
+  - label: "3. What positioning, proof, and next-call context should we use?"
+    placeholder: "Approved positioning, ICP, proof points, and the buyer role or deal the next discovery plan should target."
+outputs:
+  - Win/loss synthesis with sample table, top patterns, quotes, actions, and limits
+  - Objection library with buyer vs seller evidence and ranked priority
+  - Discovery call plan with lead hypothesis, open questions, fast disqualify line, and outcome prompt
+skills:
+  - win-loss-synthesizer
+  - objection-intelligence
+  - discovery-call-prep

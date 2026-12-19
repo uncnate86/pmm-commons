@@ -4,7 +4,7 @@ Launch-ready PMM workflows you can run in any agent, fork, and improve in public
 
 **Run Launch in a Box:** https://uncnate86.github.io/pmm-commons/launch-in-a-box — answer three questions, get a filled prompt pack for Claude, Codex, Hermes, ChatGPT, or Gemini. One-install bundle: https://uncnate86.github.io/pmm-commons/downloads/launch-in-a-box-bundle.zip
 
-**Plays:** https://uncnate86.github.io/pmm-commons/plays — four one-install plays (Launch in a Box, Positioning Sprint, Competitive Takedown, Enablement Refresh) with run-it-now prompt packs and bundles.
+**Plays:** https://uncnate86.github.io/pmm-commons/plays — eight one-install plays (Launch in a Box, Positioning Sprint, Competitive Takedown, Enablement Refresh, Win/Loss to Action, Pricing Sprint, Market Entry Sprint, Customer Story Engine) with run-it-now prompt packs and bundles.
 
 **Public proof run:** https://uncnate86.github.io/pmm-commons/proof/launch-in-a-box — one prompt across Claude Code, Codex CLI, and Hermes Agent, with raw outputs and a public rubric.
 

@@ -1,0 +1,18 @@
+id: customer-story-engine
+title: Customer Story Engine
+summary: Turn customer notes into a sourced case study and review pack, with a PMM-grade audit before customer review.
+inputs:
+  - label: "1. Which customer and result is this story about?"
+    placeholder: "Customer name or anonymized label, product used, and the result you want to tell."
+  - label: "2. What raw material and proof do you have?"
+    placeholder: "Call notes, transcripts, approved stats and quotes, permissions, and any cannot-say list."
+  - label: "3. Where will the story run, and who approves it?"
+    placeholder: "Channel, depth or length, customer approver, and any claims or words to avoid."
+outputs:
+  - Voice-of-customer synthesis with exact language, objections, and messaging implications
+  - Customer story with source packet, customer review pack, and quality gate
+  - AI PMM review with scorecard, issues, rewrite, and remaining evidence gaps
+skills:
+  - voice-of-customer-synthesis
+  - customer-stories
+  - ai-pmm-reviewer

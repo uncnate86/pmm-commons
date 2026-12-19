@@ -1,0 +1,18 @@
+id: pricing-sprint
+title: Pricing Sprint
+summary: Build a pricing recommendation, an in-product upgrade brief, and an experiment plan to test the change.
+inputs:
+  - label: "1. What is the product, current pricing, and business goal?"
+    placeholder: "Plans, prices, packaging, conversion, ARPU, churn, and the goal: growth, revenue, or profit."
+  - label: "2. Who buys, what value does it deliver, and what alternatives exist?"
+    placeholder: "ICP, value metric candidates, competitors and their pricing, buyer feedback."
+  - label: "3. What limits or upgrade moments exist, and what traffic do you have?"
+    placeholder: "Plan limits, feature gates, current upgrade path, trial starts or account volume for a test."
+outputs:
+  - Pricing recommendation with value metric, tiers, price range, risks, and validation plan
+  - Upgrade conversion brief with trigger, screen, copy variants, and measurement
+  - Experiment doc with rigor score, sample size, success criteria, and stop rules
+skills:
+  - pricing-strategy
+  - upgrade-conversion
+  - experiment-doc

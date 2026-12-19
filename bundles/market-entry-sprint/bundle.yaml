@@ -1,0 +1,18 @@
+id: market-entry-sprint
+title: Market Entry Sprint
+summary: Decide whether to enter a new segment or region, define the buyer, and map the competitors you would face.
+inputs:
+  - label: "1. What market are you in today, and which new segment or region is this?"
+    placeholder: "Current market, candidate segment or region, goal, timeline, and what worth it means."
+  - label: "2. What data do you have?"
+    placeholder: "CRM counts, ACV, win rates, sourced market reports, pricing, constraints. Missing data is fine; it will be marked Gap."
+  - label: "3. Who is the buyer today, and what proof or competitors do you know?"
+    placeholder: "Current ICP, proof points, and known competitors or alternatives in the new market."
+outputs:
+  - Market entry brief with Go, Explore, or Pass call and labeled TAM, SAM, and SOM
+  - ICP and buyer personas with buying committee, anti-persona, and validation plan
+  - Competitor profile with evidence types, change register, and evidence gaps
+skills:
+  - market-entry-brief
+  - icp-and-buyer-personas
+  - competitor-profiling
