@@ -14,7 +14,8 @@ export function buildPrompt(
   data: PlayData,
   product: string,
   audience: string,
-  proof: string
+  proof: string,
+  companyContext?: string
 ): string {
   const lines: string[] = [];
   lines.push('# Launch in a Box — prompt pack');
@@ -34,6 +35,12 @@ export function buildPrompt(
   lines.push('**3. What proof or notes can you use?**');
   lines.push(proof);
   lines.push('');
+  if (companyContext && companyContext.trim()) {
+    lines.push('## Company context (from your builder)');
+    lines.push('');
+    lines.push(companyContext.trim());
+    lines.push('');
+  }
   lines.push('## How to run this');
   lines.push('');
   lines.push(

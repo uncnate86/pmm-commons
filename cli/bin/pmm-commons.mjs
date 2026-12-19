@@ -4,7 +4,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { unzipSync } from 'fflate';
 
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const DEFAULT_SOURCE = process.env.PMM_COMMONS_SOURCE || 'https://uncnate86.github.io/pmm-commons/downloads';
 const SITE_URL = 'https://uncnate86.github.io/pmm-commons';
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

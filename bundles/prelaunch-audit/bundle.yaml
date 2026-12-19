@@ -1,0 +1,18 @@
+id: prelaunch-audit
+title: Pre-Launch Audit
+summary: Audit readiness, messaging, and copy quality before a launch draft goes to customers.
+inputs:
+  - label: "1. What are you launching, when, and to whom?"
+    placeholder: "Product or feature, launch date, tier, audience, and the action customers should take."
+  - label: "2. Paste the draft announcement, landing page, or email copy to audit."
+    placeholder: "Paste the full draft copy. If it is short, add links or context in the third field."
+  - label: "3. What approved positioning, message house, proof, and launch checklist do you have?"
+    placeholder: "Approved canvas or message house, cleared proof, open launch items, and your cannot-say list."
+outputs:
+  - Launch readiness audit with gate statuses, blockers, owners, due dates, and a Go / Go with conditions / No-go call
+  - Messaging audit with verdict, claim map, quoted scorecard evidence, rewrite, and issue table
+  - AI PMM review with ten-area scorecard, issues by layer, and rewrite that adds no new claims
+skills:
+  - launch-readiness-check
+  - messaging-house-check
+  - ai-pmm-reviewer

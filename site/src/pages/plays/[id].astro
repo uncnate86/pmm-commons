@@ -63,6 +63,9 @@ const skillItems = play.skills.map((id) => byId.get(id)).filter(Boolean);
             </div>
           ))
         }
+        <p id="context-option" class="form-check" hidden>
+          <label><input type="checkbox" id="include-context" checked /> Include my saved company context (from the <a href={withBase('/company-context')}>builder</a>)</label>
+        </p>
         <div class="btn-row" style="margin-bottom:6px">
           <button class="btn btn-primary" type="submit">Build my prompt pack</button>
         </div>
@@ -124,6 +127,25 @@ const skillItems = play.skills.map((id) => byId.get(id)).filter(Boolean);
   <script type="application/json" id="play-data" data-play-id={play.id} set:html={JSON.stringify(promptData).replace(/</g, '\\u003c')}></script>
   <script>
     import { buildPlayPrompt } from '../../lib/play-prompt';
+    import { buildCompanyContext } from '../../lib/company-context';
+    const contextOption = document.getElementById('context-option');
+    const includeContextEl = document.getElementById('include-context');
+    function savedContext(): string | undefined {
+      try {
+        if (contextOption && !contextOption.hidden && includeContextEl && includeContextEl.checked) {
+          const raw = localStorage.getItem('pmm-company-context-v1');
+          if (raw) return buildCompanyContext(JSON.parse(raw));
+        }
+      } catch {
+        return undefined;
+      }
+      return undefined;
+    }
+    try {
+      if (contextOption && localStorage.getItem('pmm-company-context-v1')) contextOption.hidden = false;
+    } catch {
+      // localStorage can be unavailable in private windows; keep the option hidden.
+    }
     const dataEl = document.getElementById('play-data');
     const form = document.getElementById('play-form');
     const errorEl = document.getElementById('play-error');
@@ -143,9 +165,10 @@ const skillItems = play.skills.map((id) => byId.get(id)).filter(Boolean);
       }
       errorEl.hidden = true;
       const data = JSON.parse(dataEl.textContent || '{}');
-      const prompt = buildPlayPrompt(data, answers);
+      const companyContext = savedContext();
+      const prompt = buildPlayPrompt(data, answers, companyContext);
       outputEl.value = prompt;
-      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the play and ${data.skills.length} skill instructions`;
+      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the play and ${data.skills.length} skill instructions${companyContext ? ' and your company context' : ''}`;
       statusEl.textContent = '';
       resultEl.hidden = false;
       resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });

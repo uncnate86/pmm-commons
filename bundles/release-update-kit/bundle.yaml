@@ -1,0 +1,18 @@
+id: release-update-kit
+title: Release Update Kit
+summary: Turn internal release notes into a customer update, a channel plan, and a PMM review before it ships.
+inputs:
+  - label: "1. What changed, for whom, and when is it available?"
+    placeholder: "Release notes, GA or beta date, affected customers, and the action they should take."
+  - label: "2. What approved positioning, proof, and customer-facing assets do you have?"
+    placeholder: "Approved messages, screenshots, docs, proof points, and your cannot-say list."
+  - label: "3. Where will it run: in-app, email, blog, support, or sales?"
+    placeholder: "Channels, owners, character limits, and approval steps."
+outputs:
+  - Product communications plan with audience, channels, approvals, and risks
+  - Customer update in channel-ready form with source notes and open items
+  - AI PMM review with scorecard, issues, rewrite, and remaining evidence gaps
+skills:
+  - product-communications
+  - release-notes-to-customer-update
+  - ai-pmm-reviewer

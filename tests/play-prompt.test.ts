@@ -25,3 +25,11 @@ test('buildPlayPrompt embeds answers, play instructions, skills, and outputs', (
   assert.match(prompt, /1\. Artifact one\n2\. Artifact two/);
   assert.match(prompt, /\[to verify\]/);
 });
+
+test('buildPlayPrompt includes a saved company context section only when supplied', () => {
+  const without = buildPlayPrompt(data, ['a', 'b', 'c']);
+  assert.doesNotMatch(without, /## Company context/);
+  const withContext = buildPlayPrompt(data, ['a', 'b', 'c'], '# Company Context\n\n- **Product name:** Harbor Metrics');
+  assert.match(withContext, /## Company context \(from your builder\)/);
+  assert.match(withContext, /Harbor Metrics/);
+});

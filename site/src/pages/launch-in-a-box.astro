@@ -101,6 +101,9 @@ const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/outp
             placeholder="Cleared customer proof, links, numbers, team constraints, and what you cannot say. Unknowns are fine and will be marked [to verify]."
           ></textarea>
         </div>
+        <p id="context-option" class="form-check" hidden>
+          <label><input type="checkbox" id="include-context" checked /> Include my saved company context (from the <a href={withBase('/company-context')}>builder</a>)</label>
+        </p>
         <div class="btn-row" style="margin-bottom:6px">
           <button class="btn btn-primary" type="submit">Build my launch pack prompt</button>
         </div>
@@ -181,7 +184,17 @@ const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/outp
   <script type="application/json" id="play-data" set:html={JSON.stringify(playData).replace(/</g, '\\u003c')}></script>
   <script>
     import { buildPrompt } from '../lib/launch-play';
+    import { buildCompanyContext } from '../lib/company-context';
     const dataEl = document.getElementById('play-data');
+    const contextOption = document.getElementById('context-option');
+    function hasSavedContext() {
+      try {
+        return Boolean(localStorage.getItem('pmm-company-context-v1'));
+      } catch {
+        return false;
+      }
+    }
+    if (contextOption && hasSavedContext()) contextOption.hidden = false;
     const form = document.getElementById('launch-pack-form');
     const errorEl = document.getElementById('play-error');
     const resultEl = document.getElementById('result');
@@ -202,9 +215,23 @@ const exampleOutput = marked.parse(read('workflows/launch-in-a-box/examples/outp
       }
       errorEl.hidden = true;
       const data = JSON.parse(dataEl.textContent || '{}');
-      const prompt = buildPrompt(data, product, audience, proof);
+      const contextEl = document.getElementById('context-option');
+      const includeEl = document.getElementById('include-context');
+      let companyContext: string | undefined;
+      if (contextEl && !contextEl.hidden && includeEl && includeEl.checked) {
+        try {
+          const raw = localStorage.getItem('pmm-company-context-v1');
+          if (raw) {
+            const fields = JSON.parse(raw);
+            companyContext = buildCompanyContext(fields);
+          }
+        } catch {
+          companyContext = undefined;
+        }
+      }
+      const prompt = buildPrompt(data, product, audience, proof, companyContext);
       outputEl.value = prompt;
-      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the workflow and 3 skill instructions`;
+      metaEl.textContent = `${prompt.length.toLocaleString()} characters · includes the workflow and 3 skill instructions${companyContext ? ' and your company context' : ''}`;
       statusEl.textContent = '';
       resultEl.hidden = false;
       resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -20,7 +20,7 @@ export interface PlayPromptData {
 }
 
 /** Build a copy-ready prompt pack for any one-install play. */
-export function buildPlayPrompt(data: PlayPromptData, answers: string[]): string {
+export function buildPlayPrompt(data: PlayPromptData, answers: string[], companyContext?: string): string {
   const lines: string[] = [];
   lines.push(`# ${data.title} — prompt pack`);
   lines.push('');
@@ -38,9 +38,15 @@ export function buildPlayPrompt(data: PlayPromptData, answers: string[]): string
   lines.push('## How to run this');
   lines.push('');
   lines.push(
-    'If a `company-context.md` file exists in this workspace, read it first and let it fill gaps in the inputs above. If a required input is missing, ask once and wait. Do not invent metrics, customers, quotes, sources, dates, or owners; mark unknowns `[to verify]` or a bracketed gap. Stop at every human checkpoint and wait for explicit approval unless the caller explicitly overrides the stops.'
+    `${companyContext && companyContext.trim() ? 'Use the company context below' : 'If a `company-context.md` file exists in this workspace, read it'} and let it fill gaps in the inputs above. If a required input is missing, ask once and wait. Do not invent metrics, customers, quotes, sources, dates, or owners; mark unknowns \`[to verify]\` or a bracketed gap. Stop at every human checkpoint and wait for explicit approval unless the caller explicitly overrides the stops.`
   );
   lines.push('');
+  if (companyContext && companyContext.trim()) {
+    lines.push('## Company context (from your builder)');
+    lines.push('');
+    lines.push(companyContext.trim());
+    lines.push('');
+  }
   lines.push(`## Play instructions: ${data.title}`);
   lines.push('');
   lines.push(data.body);

@@ -802,6 +802,15 @@ details.example summary {
   outline-offset: 1px;
 }
 
+.form-check {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+.form-check input[type='checkbox'] {
+  margin-right: 6px;
+}
+
 .context-fieldset {
   border: 1px solid var(--line);
   border-radius: var(--radius);

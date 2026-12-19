@@ -1,0 +1,18 @@
+id: analyst-briefing-kit
+title: Analyst Briefing Kit
+summary: Prepare a sourced competitor profile, a communications plan, and an analyst briefing pack for one briefing date.
+inputs:
+  - label: "1. Which analyst firm, topic, and briefing date?"
+    placeholder: "Firm, analyst role, topic, format, date, and what success looks like."
+  - label: "2. What product, positioning, and proof will you brief?"
+    placeholder: "Positioning, shareable roadmap highlights, approved proof, embargo rules, and cannot-say list."
+  - label: "3. What public competitor evidence and sources do you have?"
+    placeholder: "Competitor pages, docs, pricing, announcements, reviews, and known gaps. Mark sources you cannot access."
+outputs:
+  - Sourced competitor profile with evidence types, dates, change register, and gaps
+  - Product communications plan with narrative, messages, channels, approvals, and risks
+  - Analyst briefing prep with objectives, narrative arc, proof, questions, and risks
+skills:
+  - competitor-profiling
+  - product-communications
+  - analyst-briefing-prep
