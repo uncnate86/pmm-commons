@@ -1,0 +1,29 @@
+id: message-house
+type: skill
+title: Message House
+summary: Format existing positioning into a one-page message house with a roof and up to three pillars.
+version: 1.0.0
+status: graded
+roles: [pmm, enablement, pm]
+jobs: [positioning-messaging]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Positioning statement, tagline, and up to three differentiators
+  - Proof points and customer examples with sources
+  - Target audience, user persona, and buyer persona
+  - Company context when available
+outputs:
+  - Roof table with product, descriptions, positioning, audience, and personas
+  - Value pillars table with promise, pain, proof, and still-needed gaps
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [positioning-canvas]
+credit: "Adapted from stefanoskarakasis/Product-Marketing-Skills (MIT), copyright Stefanos Karakasis"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

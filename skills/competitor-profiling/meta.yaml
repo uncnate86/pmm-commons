@@ -1,0 +1,28 @@
+id: competitor-profiling
+type: skill
+title: Competitor Profiling
+summary: Build a sourced competitor profile, alternative landscape, or dated view of what changed.
+version: 1.0.0
+status: graded
+roles: [pmm, ci, pm]
+jobs: [competitive-intel]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Named competitor, alternative universe, or a question about what changed
+  - Public URLs, supplied research, pricing pages, docs, and release notes
+  - Dated baseline profile when checking changes
+outputs:
+  - Sourced competitor profile or comparison with evidence types and dates
+  - Change register, top evidence gaps, and handoffs
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

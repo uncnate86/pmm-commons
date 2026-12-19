@@ -1,0 +1,28 @@
+id: sales-narrative-deck
+type: skill
+title: Sales Narrative Deck
+summary: Outline a customer-facing sales deck from buyer pain through proof, demo, pricing, and next step.
+version: 1.0.0
+status: graded
+roles: [pmm, enablement, se]
+jobs: [sales-enablement]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Target buyer, pains, current solutions, and sales motion
+  - Product, differentiation, proof, pricing motion, and objections
+  - Deck length, required slides, and demo areas
+outputs:
+  - Slide-by-slide sales narrative outline with talk tracks and discovery questions
+  - Demo plan, proof gaps, recap, CTA, and optional appendix
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from adam-lagerhausen/b2b-marketing-skills (MIT), copyright Adam Lagerhausen"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

@@ -54,7 +54,7 @@ Repo: `~/Documents/GitHub/pmm-commons` (local git only; nothing pushed, no GitHu
 
 ## Prepopulation from open-source repos (2026-12-19)
 
-Eight skills were adapted from MIT-licensed public repos and added under `skills/`, bringing the library to 18 items (16 skills, 1 workflow, 1 stack):
+Sixteen skills were adapted from MIT-licensed public repos and added under `skills/`, bringing the library to 26 items (24 skills, 1 workflow, 1 stack):
 
 | Item | Source repo | Upstream copyright | Jobs covered |
 |---|---|---|---|
@@ -62,10 +62,18 @@ Eight skills were adapted from MIT-licensed public repos and added under `skills
 | `pricing-strategy` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | pricing-packaging |
 | `launch-readiness-check` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | gtm-launch |
 | `objection-intelligence` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | sales-enablement |
+| `competitor-profiling` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | competitive-intel |
+| `launch-strategy` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | gtm-launch |
+| `product-communications` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | content-production, analyst-relations |
+| `output-quality-check` | `mia-ppp/PMM-Skills` | Corey Haines, Unhashed | ai-ops |
 | `pmm-metrics` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | measurement-reporting |
 | `customer-stories` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | content-production |
+| `message-house` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | positioning-messaging |
+| `discovery-call-prep` | `stefanoskarakasis/Product-Marketing-Skills` | Stefanos Karakasis | sales-enablement |
 | `voice-of-customer-synthesis` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | customer-research |
 | `ai-pmm-reviewer` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | ai-ops, content-production |
+| `category-point-of-view` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | positioning-messaging, content-production |
+| `sales-narrative-deck` | `adam-lagerhausen/b2b-marketing-skills` | Adam Lagerhausen | sales-enablement |
 
 Each adapted item was rewritten into the pmm-commons format (meta.yaml, README, examples input/output, eval), scored 100/100 by the static grader, and set to `graded`. Upstream credits and MIT notices live in `THIRD_PARTY_NOTICES.md`.
 

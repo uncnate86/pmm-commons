@@ -1,0 +1,28 @@
+id: discovery-call-prep
+type: skill
+title: Discovery Call Prep
+summary: Plan a discovery call around one sourced buyer hypothesis, open questions, and a fast disqualify line.
+version: 1.0.0
+status: graded
+roles: [pmm, se, enablement]
+jobs: [sales-enablement]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Buyer company, title, call length, and call number (first or follow-up)
+  - Account notes, call transcript, or CRM stage when available
+  - Approved proof points and competitive notes
+outputs:
+  - One-page call plan with hypothesis, stages, questions, and fast disqualify line
+  - Outcome prompt to log what happened after the call
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from stefanoskarakasis/Product-Marketing-Skills (MIT), copyright Stefanos Karakasis"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

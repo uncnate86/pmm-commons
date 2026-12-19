@@ -1,0 +1,28 @@
+id: category-point-of-view
+type: skill
+title: Category Point of View
+summary: Build a B2B category point of view from the customer problem through narrative, content, and measurement.
+version: 1.0.0
+status: graded
+roles: [pmm, founder, content]
+jobs: [positioning-messaging, content-production]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Product description, current category labels, and alternatives
+  - Target audience, practitioner pains, and leader-level consequences
+  - Proof, customer language, and constraints or claims to avoid
+outputs:
+  - Category POV with problem, market shift, category strategy, and narrative
+  - Content pillars, distribution plan, measurement plan, and pressure-test results
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: [positioning-canvas]
+credit: "Adapted from adam-lagerhausen/b2b-marketing-skills (MIT), copyright Adam Lagerhausen"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

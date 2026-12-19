@@ -1,0 +1,28 @@
+id: product-communications
+type: skill
+title: Product Communications
+summary: Plan a product announcement narrative, newsworthiness check, spokesperson brief, and approval path.
+version: 1.0.0
+status: graded
+roles: [pmm, content, devrel]
+jobs: [content-production, analyst-relations]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Announcement type, objective, audience, and channel
+  - Approved positioning, product truth, claims, and proof
+  - Spokesperson names, approval owners, constraints, and timing
+outputs:
+  - Newsworthiness verdict and announcement narrative with message hierarchy
+  - Spokesperson points, quote status, FAQ, asset owners, and measurement plan
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

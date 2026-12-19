@@ -1,0 +1,28 @@
+id: launch-strategy
+type: skill
+title: Launch Strategy
+summary: Choose release tier, audience, channels, phases, KPIs, and a post-launch learning plan for a launch.
+version: 1.0.0
+status: graded
+roles: [pmm, pm, founder]
+jobs: [gtm-launch]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Product or feature description, release date, and availability
+  - Audience segments, objectives, and existing channels
+  - Assets in progress, owners, budget, and constraints
+outputs:
+  - Launch plan with tier, audience, KPIs, channel mix, phases, and owners
+  - Post-launch review plan and risks
+context_file: true
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

@@ -1,0 +1,28 @@
+id: output-quality-check
+type: skill
+title: Output Quality Check
+summary: Audit an item's output against the originating skill's stated requirements with PASS, FAIL, and UNVERIFIABLE rows.
+version: 1.0.0
+status: graded
+roles: [pmm, content, pm]
+jobs: [ai-ops]
+tools: [claude, codex, hermes, chatgpt, gemini]
+inputs:
+  - Complete artifact to verify
+  - Name or copy of the originating skill's SKILL.md
+  - Any sources or inputs needed to confirm claims
+outputs:
+  - Requirement table with PASS, FAIL, NOT_APPLICABLE, or UNVERIFIABLE results
+  - Prioritized required corrections and a separate unverifiable list
+context_file: false
+authors:
+  - github: uncnate86
+    name: Nathan Neely
+    role: Product Marketing Manager
+depends_on: []
+credit: "Adapted from mia-ppp/PMM-Skills (MIT), copyright Corey Haines and Unhashed"
+license: MIT
+created: 2026-12-19
+updated: 2026-12-19
+reviews: []
+grader_score: 100

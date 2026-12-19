@@ -5,7 +5,7 @@ Some items under `skills/` are adaptations of MIT-licensed skills published in o
 ## Adapted from `mia-ppp/PMM-Skills`
 
 Source: https://github.com/mia-ppp/PMM-Skills
-Items: `icp-and-buyer-personas`, `pricing-strategy`, `launch-readiness-check`, `objection-intelligence`
+Items: `icp-and-buyer-personas`, `pricing-strategy`, `launch-readiness-check`, `objection-intelligence`, `competitor-profiling`, `launch-strategy`, `product-communications`, `output-quality-check`
 
 ```
 MIT License
@@ -17,7 +17,7 @@ Copyright (c) 2026 Unhashed
 ## Adapted from `stefanoskarakasis/Product-Marketing-Skills`
 
 Source: https://github.com/stefanoskarakasis/Product-Marketing-Skills
-Items: `pmm-metrics`, `customer-stories`
+Items: `pmm-metrics`, `customer-stories`, `message-house`, `discovery-call-prep`
 
 ```
 MIT License
@@ -28,7 +28,7 @@ Copyright (c) 2026 Stefanos Karakasis
 ## Adapted from `adam-lagerhausen/b2b-marketing-skills`
 
 Source: https://github.com/adam-lagerhausen/b2b-marketing-skills
-Items: `voice-of-customer-synthesis`, `ai-pmm-reviewer`
+Items: `voice-of-customer-synthesis`, `ai-pmm-reviewer`, `category-point-of-view`, `sales-narrative-deck`
 
 ```
 MIT License
