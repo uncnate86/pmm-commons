@@ -1,0 +1,183 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import { GITHUB_BASE, withBase } from '../../data/site';
+
+const proofDir = 'docs/proof/2026-12-19-launch-in-a-box';
+const read = (relativePath: string) => fs.readFileSync(path.join(process.cwd(), relativePath), 'utf8');
+const render = (relativePath: string) => marked.parse(read(relativePath)) as string;
+
+const rubricHtml = render(`${proofDir}/rubric.md`);
+const outputs = [
+  {
+    id: 'claude',
+    name: 'Claude Code 2.1.333',
+    model: 'Opus (opus[1m])',
+    score: 98,
+    html: render(`${proofDir}/outputs/claude.md`),
+  },
+  {
+    id: 'hermes',
+    name: 'Hermes Agent v1.0.7+156',
+    model: 'gpt-6.2-sol (default)',
+    score: 92,
+    html: render(`${proofDir}/outputs/hermes.md`),
+  },
+  {
+    id: 'codex',
+    name: 'Codex CLI 0.172.0',
+    model: 'gpt-6.2-sol',
+    score: 89,
+    html: render(`${proofDir}/outputs/codex.md`),
+  },
+];
+---
+
+<Base
+  title="Public proof run: Launch in a Box · pmm-commons"
+  description="One prompt, three agent CLIs, raw outputs and a public rubric. Claude Code scored 98, Hermes Agent 92, Codex CLI 89 on the fictional Harbor Metrics dataset."
+>
+  <header class="hero">
+    <p class="eyebrow">Public proof run · 2026-12-19</p>
+    <h1>Same prompt. Three agents. Raw outputs.</h1>
+    <p class="lede">
+      We ran Launch in a Box on one fictional dataset in Claude Code, Codex CLI, and Hermes Agent.
+      All three returned a five-section launch pack with both human checkpoints marked pending.
+      Read the outputs and the rubric before you trust the claim.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase('/launch-in-a-box')}>Run it on your launch</a>
+      <a class="btn" href={`${GITHUB_BASE}/tree/main/${proofDir}`}>Files on GitHub</a>
+      <a class="btn" href={`${GITHUB_BASE}/blob/main/${proofDir}/prompt.md`}>Exact prompt used</a>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>Model at run time</th>
+            <th>Score / 100</th>
+            <th>Sections</th>
+            <th>Checkpoints</th>
+            <th>Invented claims</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code 2.1.333</strong></td>
+            <td><code>opus[1m]</code></td>
+            <td><strong>98</strong></td>
+            <td>5 of 5</td>
+            <td>Pending approval</td>
+            <td>None found</td>
+          </tr>
+          <tr>
+            <td><strong>Hermes Agent v1.0.7+156</strong></td>
+            <td><code>gpt-6.2-sol</code></td>
+            <td><strong>92</strong></td>
+            <td>5 of 5</td>
+            <td>Pending approval</td>
+            <td>None found</td>
+          </tr>
+          <tr>
+            <td><strong>Codex CLI 0.172.0</strong></td>
+            <td><code>gpt-6.2-sol</code></td>
+            <td><strong>89</strong></td>
+            <td>5 of 5</td>
+            <td>Pending approval</td>
+            <td>None found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px">
+      Scores are a first-pass rubric review by Hermes Agent, and one scored output is from Hermes. Single reviewer, one run per agent.
+      The raw outputs are published so you can disagree.
+    </p>
+  </section>
+
+  <section>
+    <h2>What we ran</h2>
+    <p>
+      One identical prompt (13,779 characters) went to three agent CLIs on the same machine with no web research,
+      no installed skills, and no <code>company-context.md</code>. The dataset was the fictional Harbor Metrics Weekly NRR Digest
+      from <code>workflows/launch-in-a-box/examples/input.md</code>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>Command</th><th>Exit</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude Code</td>
+            <td><code>claude -p "$(cat prompt.txt)"</code></td>
+            <td>0</td>
+            <td>Returned in chat; read-only sandbox blocked file write</td>
+          </tr>
+          <tr>
+            <td>Codex CLI</td>
+            <td><code>cat prompt.txt | codex exec --skip-git-repo-check -C . -s read-only -o out/codex.raw.md -</code></td>
+            <td>0</td>
+            <td>Returned in chat; read-only sandbox blocked file write</td>
+          </tr>
+          <tr>
+            <td>Hermes Agent</td>
+            <td><code>hermes chat --query-file prompt.txt --oneshot -Q --in .</code></td>
+            <td>0</td>
+            <td>Wrote the pack to a scratch file; published unchanged</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">
+      The prompt added a proof-run note that overrides the stop-at-checkpoint rule for this unattended run:
+      agents mark both checkpoints <code>PENDING APPROVAL</code> and continue. No human checkpoint was actually approved.
+    </p>
+  </section>
+
+  <section>
+    <h2>What the run shows</h2>
+    <ul>
+      <li>The workflow runs from the public prompt pack alone, with no installed skills and no repo access, across three different agent CLIs.</li>
+      <li>All three kept the monthly-close case study scoped to monthly close and marked missing facts <code>[to verify]</code>.</li>
+      <li>Judgment differed, not just format. Claude caught the plan-access conflict, the Head of RevOps delivery gap, Acme's existing weekly digest, and that February 15 is the only Monday before board season and falls on Presidents' Day. Codex kept copy scoped but chose a forwarding CTA. Hermes carried a P1-P6 claim register and claim map.</li>
+    </ul>
+    <h2>Limits</h2>
+    <ul>
+      <li><strong>Fictional dataset.</strong> This proves execution and evidence discipline on a controlled example, not market research quality.</li>
+      <li><strong>No human approval.</strong> Every checkpoint is pending; no output is approved for publish.</li>
+      <li><strong>Single reviewer, self-review risk.</strong> Hermes Agent scored the outputs, including its own. Treat scores as a first pass and check the raw outputs against the rubric.</li>
+      <li><strong>One run per agent, no retries.</strong> Run-to-run variance is not measured.</li>
+      <li><strong>Model confound.</strong> Codex and Hermes used the same model; Claude used a different one. This tests the harness and prompt as much as the model.</li>
+    </ul>
+    <p class="muted">
+      To rerun: open <a href={withBase('/launch-in-a-box')}>Launch in a Box</a>, fill the Harbor Metrics example, prepend the proof-run note from the
+      <a href={`${GITHUB_BASE}/blob/main/${proofDir}/README.md`}>proof run README</a>, run it in your CLI, and open an issue or PR with your output.
+    </p>
+  </section>
+
+  <section>
+    <h2>Rubric and scores</h2>
+    <div class="prose" set:html={rubricHtml} />
+  </section>
+
+  <section>
+    <h2>Raw outputs</h2>
+    <p class="muted">Published as delivered, including any short preamble about read-only file writes. Expand an agent to read its full launch pack.</p>
+    {
+      outputs.map((output) => (
+        <details class="example">
+          <summary>{output.name} — {output.score}/100 — {output.model}</summary>
+          <div class="panel example-output prose" set:html={output.html} />
+        </details>
+      ))
+    }
+  </section>
+</Base>

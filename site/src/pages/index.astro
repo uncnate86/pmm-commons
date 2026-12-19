@@ -89,6 +89,20 @@ const newsletterAction = SITE.newsletter.buttondownUsername
   </section>
 
   <section class="panel" style="margin-top:40px">
+    <p class="eyebrow">Public proof run · 2026-12-19</p>
+    <h2 style="margin-top:0">Same prompt. Three agents. Raw outputs.</h2>
+    <p class="muted">
+      We ran Launch in a Box on the fictional Harbor Metrics dataset in Claude Code, Codex CLI, and Hermes Agent.
+      All three returned a five-section launch pack with both checkpoints marked pending. Claude scored 98, Hermes 92, Codex 89
+      on the public rubric. Read the raw outputs and the rubric before you trust the claim.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={withBase('/proof/launch-in-a-box')}>See the proof run</a>
+      <a class="btn" href={withBase('/launch-in-a-box')}>Run it yourself</a>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:40px">
     <h2 style="margin-top:0">Monthly workflow teardown</h2>
     <p class="muted">{SITE.newsletter.note}</p>
     {

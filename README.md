@@ -4,6 +4,8 @@ Launch-ready PMM workflows you can run in any agent, fork, and improve in public
 
 **Run Launch in a Box:** https://uncnate86.github.io/pmm-commons/launch-in-a-box — answer three questions, get a filled prompt pack for Claude, Codex, Hermes, ChatGPT, or Gemini.
 
+**Public proof run:** https://uncnate86.github.io/pmm-commons/proof/launch-in-a-box — one prompt across Claude Code, Codex CLI, and Hermes Agent, with raw outputs and a public rubric.
+
 Live site: https://uncnate86.github.io/pmm-commons/ · Repo: https://github.com/uncnate86/pmm-commons
 
 Items adapted from other open-source repos keep their MIT license and credit in `meta.yaml` and `README.md`; see `THIRD_PARTY_NOTICES.md`.
